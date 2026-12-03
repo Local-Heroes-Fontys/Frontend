@@ -6,6 +6,8 @@
 @theme {
   --color-brand: #0a38ab;
   --color-brand-dark: #071e4f;
+  /* The middle card of "Hoe werkt het?" (brand guide: "Card blue"). */
+  --color-brand-card: #1647bd;
   --color-accent: #ee5f17;
   --color-accent-hover: #d4520f;
   --color-surface: #edf3ff;
