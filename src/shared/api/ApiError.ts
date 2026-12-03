@@ -18,6 +18,17 @@ export class ApiError extends Error {
   }
 }
 
+/**
+ * The request got no answer at all: the server is down or unreachable (no internet, wrong
+ * VITE_API_BASE_URL, CORS). Kept apart from ApiError, which always has a status from the server.
+ */
+export class NetworkError extends Error {
+  constructor(cause: unknown) {
+    super('The server could not be reached', { cause });
+    this.name = 'NetworkError';
+  }
+}
+
 export function isApiError(error: unknown, status?: number): error is ApiError {
   return error instanceof ApiError && (status === undefined || error.status === status);
 }

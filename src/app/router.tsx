@@ -16,7 +16,6 @@ import { LoginPage } from '../features/auth/pages/LoginPage';
 import { SignupPage } from '../features/auth/pages/SignupPage';
 import type { Role } from '../features/auth/types';
 import { ChildEditorPage } from '../features/children/pages/ChildEditorPage';
-import { ChildrenPage } from '../features/children/pages/ChildrenPage';
 import { SignupChildStepPage } from '../features/children/pages/SignupChildStepPage';
 import { ClubActivityEditorPage } from '../features/club/pages/ClubActivityEditorPage';
 import { ClubDashboardPage } from '../features/club/pages/ClubDashboardPage';
@@ -60,7 +59,6 @@ export const router = createBrowserRouter([
       { path: paths.signupChildStep, element: parent(<SignupChildStepPage />) },
       { path: paths.questionnaire, element: parent(<QuestionnairePage />) },
       { path: paths.profile, element: parent(<ProfilePage />) },
-      { path: paths.children, element: parent(<ChildrenPage />) },
       { path: paths.newChild, element: parent(<ChildEditorPage />) },
       { path: paths.editChild(':id'), element: parent(<ChildEditorPage />) },
       { path: paths.savedActivities(':childId'), element: parent(<SavedActivitiesPage />) },

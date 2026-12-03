@@ -3,12 +3,17 @@ import { Link } from 'react-router';
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
+import { MONTH_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { childLabel, childrenApi } from '../api';
+import type { Child } from '../api';
 
-/** The parent's children: add, edit, delete, and each child's saved activities. */
-export function ChildrenPage() {
+/**
+ * The parent's children on the profile page: add, edit, delete, and per child the saved
+ * activities and the activity list filtered for them.
+ */
+export function ChildrenSection() {
   const children = useAsync(childrenApi.list, 'children');
   const remove = useSubmit(async (id: number) => {
     await childrenApi.remove(id);
@@ -17,8 +22,9 @@ export function ChildrenPage() {
 
   return (
     <section>
-      <h1>Mijn kinderen</h1>
+      <h2>Mijn kinderen</h2>
       <p>
+        Met de leeftijd en favoriete sporten van je kind laten we activiteiten zien die passen.{' '}
         <Link to={paths.newChild}>Kind toevoegen</Link>
       </p>
       <ErrorMessage error={remove.error} />
@@ -30,11 +36,9 @@ export function ChildrenPage() {
             <ul>
               {list.map((child) => (
                 <li key={child.id}>
-                  {childLabel(child)}, geboren {child.birthMonth ?? '?'}-{child.birthYear}. Sporten:{' '}
-                  {child.favouriteSports.map((sport) => sport.name).join(', ') || 'geen voorkeur'}{' '}
-                  <Link to={paths.editChild(child.id)}>Wijzigen</Link>{' '}
+                  {describe(child)} <Link to={paths.editChild(child.id)}>Wijzigen</Link>{' '}
+                  <Link to={paths.activitiesForChild(child.id)}>Activiteiten voor dit kind</Link>{' '}
                   <Link to={paths.savedActivities(child.id)}>Opgeslagen activiteiten</Link>{' '}
-                  <Link to={`${paths.activities}?childId=${child.id}`}>Activiteiten voor dit kind</Link>{' '}
                   <button
                     type="button"
                     disabled={remove.submitting}
@@ -54,4 +58,12 @@ export function ChildrenPage() {
       </AsyncContent>
     </section>
   );
+}
+
+function describe(child: Child): string {
+  const born = child.birthMonth
+    ? `${MONTH_LABELS[child.birthMonth - 1].toLowerCase()} ${child.birthYear}`
+    : String(child.birthYear);
+  const sports = child.favouriteSports.map((sport) => sport.name).join(', ') || 'geen voorkeur';
+  return `${childLabel(child)}, geboren ${born}. Sporten: ${sports}.`;
 }

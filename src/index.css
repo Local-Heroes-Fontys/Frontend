@@ -1,5 +1,7 @@
-@import "tailwindcss";
+/* The font import must come first: `@import "tailwindcss"` expands into rules, and CSS ignores
+   an @import that comes after a rule. */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap');
+@import "tailwindcss";
 
 @theme {
   --color-brand: #0A38AB;

@@ -6,6 +6,7 @@ import { paths, readRedirect, withRedirect } from '../../../app/paths';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { parentLandingPage } from '../../activities/parentLanding';
 import { SelectField, TextField } from '../../../shared/ui/form';
 import type { Account, Role } from '../types';
 import { useAuth } from '../useAuth';
@@ -41,7 +42,12 @@ export function LoginPage() {
     if (!account) return;
     // A temporary password has to be changed first, whatever page the login came from.
     const mustChange = account.role === 'club_representative' && account.mustChangePassword;
-    navigate(mustChange ? paths.changePassword : readRedirect(searchParams, startPageFor(account)));
+    if (mustChange) {
+      navigate(paths.changePassword);
+      return;
+    }
+    const target = readRedirect(searchParams, startPageFor(account));
+    navigate(account.role === 'parent' ? await parentLandingPage(target) : target);
   }
 
   return (

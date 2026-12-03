@@ -4,6 +4,8 @@ export const paths = {
   home: '/',
   activities: '/activiteiten',
   activity: (id: number | string) => `/activiteiten/${id}`,
+  /** The list filtered by one child's age and favourite sports. */
+  activitiesForChild: (childId: number) => `/activiteiten?childId=${childId}`,
   jeugdfonds: '/jeugdfonds',
   questionnaire: '/jeugdfonds/vragenlijst',
 
@@ -12,9 +14,8 @@ export const paths = {
   signupChildStep: '/aanmelden/kind',
   changePassword: '/wachtwoord',
 
-  // Parent
+  // Parent. The profile page also lists the children.
   profile: '/mijn/profiel',
-  children: '/mijn/kinderen',
   newChild: '/mijn/kinderen/nieuw',
   editChild: (id: number | string) => `/mijn/kinderen/${id}`,
   savedActivities: (childId: number | string) => `/mijn/kinderen/${childId}/opgeslagen`,

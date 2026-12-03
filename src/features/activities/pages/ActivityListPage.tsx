@@ -1,10 +1,12 @@
-import { Link } from 'react-router';
+import { useState } from 'react';
+import { Link, useLocation } from 'react-router';
 
-import { paths, withRedirect } from '../../../app/paths';
+import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
-import { useAccountOfRole } from '../../auth/useAuth';
+import { SignupDialog } from '../../auth/SignupDialog';
+import { useAccountOfRole, useAuth } from '../../auth/useAuth';
 import { childrenApi } from '../../children/api';
 import { useSports } from '../../sports/api';
 import { activitiesApi } from '../api';
@@ -14,12 +16,16 @@ import { useActivityFilters } from '../useActivityFilters';
 
 /**
  * BPMN process 1, "Explore activities". A visitor gets a preview from the Backend (the first two;
- * the rest is only counted) and sees the rest as locked rows with "Sign up to see more". A logged-in
- * parent sees everything and can filter for one of their children.
+ * the rest is only counted), shown as blurred rows. Clicking an activity or "See more" opens the
+ * pop-up "Please sign up first", which returns here afterwards. A logged-in account sees
+ * everything; a parent can filter for one of their children.
  */
 export function ActivityListPage() {
+  const { account } = useAuth();
   const parent = useAccountOfRole('parent');
+  const location = useLocation();
   const [filters, setFilters] = useActivityFilters();
+  const [askToSignUp, setAskToSignUp] = useState(false);
   const sports = useSports();
   const children = useAsync(
     () => (parent ? childrenApi.list() : Promise.resolve([])),
@@ -40,21 +46,30 @@ export function ActivityListPage() {
         {(list) => (
           <ActivityResults
             list={list}
+            // A visitor's clicks open the pop-up instead of the details.
+            onLockedClick={account ? undefined : () => setAskToSignUp(true)}
             onPageChange={(page) => setFilters({ ...filters, page })}
           />
         )}
       </AsyncContent>
+      <SignupDialog
+        open={askToSignUp}
+        onClose={() => setAskToSignUp(false)}
+        back={location.pathname + location.search}
+        message="Maak een gratis account aan om alle activiteiten en de details te zien."
+      />
     </section>
   );
 }
 
-function ActivityResults({
-  list,
-  onPageChange,
-}: {
+interface ResultsProps {
   list: ActivityList;
+  /** Set for a visitor: what happens when they click an activity or "See more". */
+  onLockedClick?: () => void;
   onPageChange: (page: number) => void;
-}) {
+}
+
+function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
   const hidden = list.pagination.total - list.data.length;
   if (list.pagination.total === 0) return <p>Geen activiteiten gevonden.</p>;
 
@@ -62,13 +77,15 @@ function ActivityResults({
     <>
       <ul>
         {list.data.map((activity) => (
-          <ActivityRow key={activity.id} activity={activity} />
+          <ActivityRow key={activity.id} activity={activity} onLockedClick={onLockedClick} />
         ))}
-        {/* The design team shows these as blurred cards. The Backend sends no data for them. */}
+        {/* "The rest blurred": the Backend sends no data for them, so these are placeholders. */}
         {list.preview &&
           Array.from({ length: hidden }, (_, index) => (
-            <li key={`locked-${index}`} aria-hidden>
-              [verborgen activiteit]
+            <li key={`locked-${index}`}>
+              <span aria-hidden className="blur-sm select-none">
+                Verborgen activiteit (sport, leeftijd, club)
+              </span>
             </li>
           ))}
       </ul>
@@ -76,7 +93,9 @@ function ActivityResults({
         hidden > 0 && (
           <p>
             Nog {hidden} activiteiten.{' '}
-            <Link to={withRedirect(paths.signup, paths.activities)}>Meld je aan om meer te zien</Link>
+            <button type="button" onClick={onLockedClick}>
+              Meld je aan om meer te zien
+            </button>
           </p>
         )
       ) : (
@@ -86,12 +105,18 @@ function ActivityResults({
   );
 }
 
-function ActivityRow({ activity }: { activity: Activity }) {
+function ActivityRow({ activity, onLockedClick }: { activity: Activity; onLockedClick?: () => void }) {
+  const summary = `(${activity.sport.name}, ${activity.minAge}-${activity.maxAge} jaar, ${activity.club.name})`;
   return (
     <li>
-      {/* "Click an activity for details": a visitor gets the sign-up prompt on the detail page. */}
-      <Link to={paths.activity(activity.id)}>{activity.name}</Link> ({activity.sport.name},{' '}
-      {activity.minAge}-{activity.maxAge} jaar, {activity.club.name})
+      {onLockedClick ? (
+        <button type="button" onClick={onLockedClick}>
+          {activity.name}
+        </button>
+      ) : (
+        <Link to={paths.activity(activity.id)}>{activity.name}</Link>
+      )}{' '}
+      {summary}
     </li>
   );
 }

@@ -8,7 +8,13 @@ interface ImportMetaEnvVariables {
 const variables = import.meta.env as ImportMetaEnvVariables;
 
 /**
- * Where the Backend API lives. Defaults to `/api`: in development Vite forwards it to the Backend
- * (see `server.proxy` in vite.config.ts), so the browser never needs CORS.
+ * The Backend's address, e.g. `http://localhost:3000`; the API is under its `/api`. Leave it unset
+ * to use the same origin: in development Vite forwards `/api` to the Backend (see `server.proxy`
+ * in vite.config.ts), so the browser never needs CORS. A trailing slash is ignored.
  */
-export const API_BASE_URL = variables.VITE_API_BASE_URL ?? '/api';
+const BACKEND_URL = (variables.VITE_API_BASE_URL ?? '').replace(/\/+$/, '');
+
+export const API_BASE_URL = `${BACKEND_URL}/api`;
+
+/** True in `npm run dev`: error messages then add a hint for developers. */
+export const IS_DEVELOPMENT = import.meta.env.DEV;

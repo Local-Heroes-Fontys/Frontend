@@ -17,8 +17,9 @@ cd ../Backend && docker compose up -d && npm run dev
 cd ../Frontend && npm install && npm run dev   # http://localhost:5173
 ```
 
-Vite proxies `/api` to `http://localhost:3000`, so no CORS setup is needed in development. To use
-another API, set `VITE_API_BASE_URL` (see `.env.example`; put it in `.env.local`, never commit it).
+`VITE_API_BASE_URL` in `.env` is the Backend's address (e.g. `http://localhost:3000`, without
+`/api`; see `.env.example`). Left unset, the app calls `/api` on its own origin and Vite proxies
+that to `http://localhost:3000`. `.env` is git-ignored: never commit it.
 
 Demo accounts come from the Backend seed (`npm run db:seed` there): the administrator
 `beheerder@localheroes.nl` with the seed's demo password. Club accounts are created by the

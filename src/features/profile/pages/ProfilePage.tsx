@@ -8,17 +8,25 @@ import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { TextField } from '../../../shared/ui/form';
 import { useAuth } from '../../auth/useAuth';
+import { ChildrenSection } from '../../children/components/ChildrenSection';
 import type { Profile } from '../api';
 import { profileApi } from '../api';
 
-/** The parent's contact details, which a club sees after the parent shows interest. */
+/**
+ * The parent's profile: the children (BPMN: a child is added after sign-up or here) and the
+ * contact details a club sees after the parent shows interest.
+ */
 export function ProfilePage() {
   const profile = useAsync(profileApi.get, 'profile');
   return (
-    <section>
-      <h1>Mijn gegevens</h1>
-      <AsyncContent state={profile}>{(loaded) => <ProfileForm profile={loaded} />}</AsyncContent>
-    </section>
+    <>
+      <h1>Mijn profiel</h1>
+      <ChildrenSection />
+      <section>
+        <h2>Mijn contactgegevens</h2>
+        <AsyncContent state={profile}>{(loaded) => <ProfileForm profile={loaded} />}</AsyncContent>
+      </section>
+    </>
   );
 }
 

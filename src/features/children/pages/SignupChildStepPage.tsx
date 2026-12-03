@@ -5,8 +5,10 @@ import { childrenApi } from '../api';
 import { ChildForm } from '../components/ChildForm';
 
 /**
- * BPMN process 2, after the account is created: "Add a child now? (optional)". Either way the
- * parent goes back to the page they started from ("Parent is logged in and sees all content").
+ * BPMN process 2, step 2: "Add a child now? (optional)". Either way the parent goes back to the
+ * page they started from ("Parent is logged in and sees all content"). Coming from the activity
+ * list, it opens filtered for the new child (process 1: "filtered by the child's age and
+ * favourite sports").
  */
 export function SignupChildStepPage() {
   const navigate = useNavigate();
@@ -15,17 +17,21 @@ export function SignupChildStepPage() {
 
   return (
     <section>
+      <p>Stap 2 van 2: je kind (optioneel)</p>
       <h1>Je account is aangemaakt</h1>
-      <p>Voeg nu een kind toe, dan zie je activiteiten die bij de leeftijd en favoriete sporten passen.</p>
+      <p>
+        Voeg nu je kind toe. Dan laten we activiteiten zien die passen bij de leeftijd en de sporten
+        die je kind leuk vindt. Je kunt dit ook later doen via <strong>Mijn profiel</strong>.
+      </p>
       <ChildForm
-        submitLabel="Kind toevoegen"
+        submitLabel="Kind toevoegen en verder"
         onSubmit={async (input) => {
-          await childrenApi.create(input);
-          navigate(next);
+          const child = await childrenApi.create(input);
+          navigate(next === paths.activities ? paths.activitiesForChild(child.id) : next);
         }}
       />
       <p>
-        <Link to={next}>Later</Link>
+        <Link to={next}>Nu overslaan, later toevoegen</Link>
       </p>
     </section>
   );

@@ -20,7 +20,7 @@ export function SavedActivitiesPage() {
     <section>
       <h1>Opgeslagen activiteiten</h1>
       <p>
-        <Link to={paths.children}>Terug naar mijn kinderen</Link>
+        <Link to={paths.profile}>Terug naar mijn profiel</Link>
       </p>
       <ErrorMessage error={remove.error} />
       <AsyncContent state={saved}>

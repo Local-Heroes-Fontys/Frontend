@@ -17,7 +17,13 @@ interface Props {
   onSubmit: (input: ChildInput) => Promise<unknown>;
 }
 
-const MONTH_OPTIONS = MONTH_LABELS.map((label, index) => ({ value: String(index + 1), label }));
+// Read once when the app loads; only a hint for the input, the Backend checks the real limit.
+const CURRENT_YEAR = new Date().getFullYear();
+
+const MONTH_OPTIONS = [
+  { value: '', label: 'Kies een maand' },
+  ...MONTH_LABELS.map((label, index) => ({ value: String(index + 1), label })),
+];
 
 /**
  * BPMN process 2: "Add a child: birth month and year, favourite sports, name (optional)". Used for
@@ -27,7 +33,7 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
   const sports = useSports();
   const [name, setName] = useState(initial?.name ?? '');
   const [birthYear, setBirthYear] = useState(String(initial?.birthYear ?? ''));
-  const [birthMonth, setBirthMonth] = useState(String(initial?.birthMonth ?? 1));
+  const [birthMonth, setBirthMonth] = useState(String(initial?.birthMonth ?? ''));
   const [sportIds, setSportIds] = useState<number[]>(
     initial?.favouriteSports.map((sport) => sport.id) ?? [],
   );
@@ -49,29 +55,32 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <TextField
-        label="Naam (optioneel)"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        error={fieldError(error, 'name')}
-      />
-      <TextField
-        label="Geboortejaar"
-        type="number"
-        value={birthYear}
-        onChange={(e) => setBirthYear(e.target.value)}
-        error={fieldError(error, 'birthYear')}
-        required
-      />
-      <SelectField
-        label="Geboortemaand"
-        value={birthMonth}
-        options={MONTH_OPTIONS}
-        onChange={(e) => setBirthMonth(e.target.value)}
-        error={fieldError(error, 'birthMonth')}
-      />
       <fieldset>
-        <legend>Favoriete sporten (optioneel)</legend>
+        <legend>Wanneer is je kind geboren?</legend>
+        {/* Rule 8 in the Backend: never the day of birth, so the child can't be identified. */}
+        <p>We vragen alleen de maand en het jaar, niet de dag. Zo weten we de leeftijd van je kind.</p>
+        <SelectField
+          label="Geboortemaand"
+          value={birthMonth}
+          options={MONTH_OPTIONS}
+          onChange={(e) => setBirthMonth(e.target.value)}
+          error={fieldError(error, 'birthMonth')}
+          required
+        />
+        <TextField
+          label="Geboortejaar (bijv. 2017)"
+          type="number"
+          min={2000}
+          max={CURRENT_YEAR}
+          value={birthYear}
+          onChange={(e) => setBirthYear(e.target.value)}
+          error={fieldError(error, 'birthYear')}
+          required
+        />
+      </fieldset>
+      <fieldset>
+        <legend>Welke sporten vindt je kind leuk? (optioneel)</legend>
+        <p>Kies er één of meer. Dan laten we activiteiten van deze sporten zien.</p>
         <AsyncContent state={sports}>
           {(list) =>
             list.map((sport) => (
@@ -84,6 +93,15 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
             ))
           }
         </AsyncContent>
+      </fieldset>
+      <fieldset>
+        <legend>Naam (optioneel)</legend>
+        <TextField
+          label="Naam of bijnaam, zodat je je kinderen uit elkaar houdt"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          error={fieldError(error, 'name')}
+        />
       </fieldset>
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>

@@ -6,11 +6,11 @@ import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { childrenApi } from '../api';
 import { ChildForm } from '../components/ChildForm';
 
-/** `/mijn/kinderen/nieuw` adds a child; `/mijn/kinderen/:id` edits one. */
+/** `/mijn/kinderen/nieuw` adds a child; `/mijn/kinderen/:id` edits one. Both return to the profile. */
 export function ChildEditorPage() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const goBack = () => navigate(paths.children);
+  const goBack = () => navigate(paths.profile);
 
   if (!id) {
     return (

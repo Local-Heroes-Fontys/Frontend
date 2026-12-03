@@ -1,0 +1,96 @@
+@reference "../../index.css";
+
+/*
+ * Temporary structure for the functional skeleton: spacing, stacked fields, bordered buttons and
+ * lists, greys only. It styles plain elements inside `.skeleton`, so the pages need no classes.
+ * The design team replaces this file; the landing sections (`.landing`) are left alone.
+ */
+
+@layer components {
+  .skeleton :is(h1):not(.landing *) {
+    @apply mb-4 text-2xl font-bold;
+  }
+  .skeleton :is(h2):not(.landing *) {
+    @apply mt-6 mb-3 text-xl font-semibold;
+  }
+  .skeleton :is(h3):not(.landing *) {
+    @apply mt-4 mb-2 font-semibold;
+  }
+  .skeleton :is(p):not(.landing *) {
+    @apply my-2;
+  }
+  .skeleton :is(section, article):not(.landing *) {
+    @apply mb-6;
+  }
+
+  /* Lists of records: one row per item, with the buttons in the row. */
+  .skeleton :is(ul, ol):not(.landing *) {
+    @apply my-3 divide-y divide-gray-200 rounded border border-gray-300;
+  }
+  .skeleton :is(li):not(.landing *) {
+    @apply flex flex-wrap items-center gap-2 px-3 py-2;
+  }
+  /* A list inside an error message or a detail block stays compact. */
+  .skeleton :is([role='alert'] ul, li ul):not(.landing *) {
+    @apply my-1 border-0 divide-y-0;
+  }
+  .skeleton :is([role='alert'] li, li li):not(.landing *) {
+    @apply px-0 py-0;
+  }
+
+  /* Forms: label above the control, one field per line. */
+  .skeleton :is(form):not(.landing *) {
+    @apply my-4 flex max-w-xl flex-col gap-3;
+  }
+  .skeleton :is(fieldset):not(.landing *) {
+    @apply flex flex-col gap-3 rounded border border-gray-300 p-3;
+  }
+  .skeleton :is(legend):not(.landing *) {
+    @apply px-1 font-semibold;
+  }
+  .skeleton :is(form > div, fieldset > div):not(.landing *) {
+    @apply flex flex-col gap-1;
+  }
+  .skeleton :is(label):not(.landing *) {
+    @apply text-sm font-medium;
+  }
+  .skeleton
+    :is(input:not([type='checkbox'], [type='radio']), select, textarea):not(.landing *) {
+    @apply w-full rounded border border-gray-400 bg-white px-2 py-1;
+  }
+  .skeleton :is(textarea):not(.landing *) {
+    @apply min-h-24;
+  }
+  /* A checkbox or radio sits next to its label. */
+  .skeleton :is(div:has(> input[type='checkbox']), div:has(> input[type='radio'])):not(.landing *) {
+    @apply flex-row items-center gap-2;
+  }
+
+  .skeleton :is(button):not(.landing *) {
+    @apply cursor-pointer rounded border border-gray-500 bg-gray-100 px-3 py-1 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .skeleton :is(form > button):not(.landing *) {
+    @apply self-start;
+  }
+  .skeleton :is(main a):not(.landing *) {
+    @apply underline;
+  }
+
+  /* Errors are the one place that keeps a colour: they must stand out while testing. */
+  .skeleton :is([role='alert']):not(.landing *) {
+    @apply text-sm text-red-700;
+  }
+  .skeleton :is(div[role='alert']):not(.landing *) {
+    @apply rounded border border-red-300 p-2;
+  }
+}
+
+@layer components {
+  /* The "Please sign up first" pop-up (SignupDialog). */
+  .skeleton dialog {
+    @apply m-auto max-w-md rounded border border-gray-400 bg-white p-6 shadow-lg;
+  }
+  .skeleton dialog::backdrop {
+    @apply bg-black/40;
+  }
+}

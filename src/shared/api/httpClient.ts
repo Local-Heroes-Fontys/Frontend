@@ -1,5 +1,5 @@
 import { API_BASE_URL } from '../config/env';
-import { ApiError } from './ApiError';
+import { ApiError, NetworkError } from './ApiError';
 import type { ApiErrorBody } from './types';
 import { getToken, setToken } from './tokenStore';
 
@@ -20,11 +20,17 @@ async function request<T>(method: string, path: string, options: RequestOptions 
   if (options.body !== undefined) headers['Content-Type'] = 'application/json';
   if (token) headers.Authorization = `Bearer ${token}`;
 
-  const response = await fetch(buildUrl(path, options.query), {
-    method,
-    headers,
-    body: options.body === undefined ? undefined : JSON.stringify(options.body),
-  });
+  let response: Response;
+  try {
+    response = await fetch(buildUrl(path, options.query), {
+      method,
+      headers,
+      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+    });
+  } catch (error) {
+    // fetch only rejects when there is no response at all.
+    throw new NetworkError(error);
+  }
 
   if (!response.ok) {
     // An expired or revoked login: forget it, so the app shows the logged-out state.
