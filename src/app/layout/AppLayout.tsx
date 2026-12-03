@@ -31,6 +31,7 @@ const ROLE_LINKS: Record<Role, NavItem[]> = {
     { to: paths.adminActivities, label: 'Activiteiten beoordelen' },
     { to: paths.adminClubs, label: 'Clubs' },
     { to: paths.adminParents, label: 'Ouders' },
+    { to: paths.adminSports, label: 'Sporten' },
     { to: paths.adminFunds, label: 'Fondsen' },
   ],
 };

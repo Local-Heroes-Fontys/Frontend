@@ -36,6 +36,7 @@ export const paths = {
   adminActivity: (id: number | string) => `/beheer/activiteiten/${id}`,
   adminParents: '/beheer/ouders',
   adminFunds: '/beheer/fondsen',
+  adminSports: '/beheer/sporten',
 } as const;
 
 const REDIRECT_PARAM = 'terug';

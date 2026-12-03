@@ -8,6 +8,7 @@ import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
 import { SelectField } from '../../../shared/ui/form';
 import { activitiesApi } from '../../activities/api';
 import type { ApprovalStatus } from '../../activities/types';
@@ -46,8 +47,11 @@ export function OwnActivitiesPage() {
             <ul>
               {data.map((activity) => (
                 <li key={activity.id}>
-                  {activity.name}: {APPROVAL_STATUS_LABELS[activity.approvalStatus]}
-                  {activity.reviewNote && <> (opmerking: {activity.reviewNote})</>}{' '}
+                  <strong className="grow">{activity.name}</strong>
+                  <ApprovalBadge status={activity.approvalStatus} />
+                  {activity.reviewNote && (
+                    <p className="m-0 w-full text-sm">Opmerking van de beheerder: {activity.reviewNote}</p>
+                  )}
                   <Link to={paths.editClubActivity(activity.id)}>
                     {activity.approvalStatus === 'NEEDS_CHANGES' ? 'Aanpassen en opnieuw versturen' : 'Wijzigen'}
                   </Link>{' '}

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { BlockedBadge } from '../../../shared/ui/StatusBadge';
 import { SelectField, TextField } from '../../../shared/ui/form';
 import type { AdminParentFilters } from '../api';
 import { adminApi } from '../api';
@@ -44,8 +45,13 @@ export function AdminParentsPage() {
             <ul>
               {data.map((parent) => (
                 <li key={parent.id}>
-                  {parent.email}
-                  {parent.blocked && ' (geblokkeerd)'}{' '}
+                  <span className="grow">
+                    {parent.email}
+                    <span className="block text-sm text-gray-600">
+                      Account sinds {new Date(parent.createdAt).toLocaleDateString('nl-NL')}
+                    </span>
+                  </span>
+                  <BlockedBadge blocked={parent.blocked} />
                   <BlockToggle
                     subject={parent.email}
                     blocked={parent.blocked}

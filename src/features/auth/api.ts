@@ -5,21 +5,13 @@ import type {
   Credentials,
   LoginResponse,
   ParentSignupInput,
-  Role,
 } from './types';
-
-// Each role has its own login URL on the Backend.
-const LOGIN_PATHS: Record<Role, string> = {
-  parent: '/auth/parents/login',
-  club_representative: '/auth/club-representatives/login',
-  administrator: '/auth/administrators/login',
-};
 
 export const authApi = {
   signupParent: (input: ParentSignupInput) =>
     http.post<LoginResponse>('/auth/parents/signup', input),
-  login: (role: Role, credentials: Credentials) =>
-    http.post<LoginResponse>(LOGIN_PATHS[role], credentials),
+  /** One login for every role: an email belongs to one account, and the response says its role. */
+  login: (credentials: Credentials) => http.post<LoginResponse>('/auth/login', credentials),
   getMe: () => http.get<Account>('/auth/me'),
   changePassword: (input: ChangePasswordInput) => http.put<void>('/auth/password', input),
 };

@@ -6,6 +6,7 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
 import { SelectField } from '../../../shared/ui/form';
 import type { ApprovalStatus } from '../../activities/types';
 import { adminApi } from '../api';
@@ -42,8 +43,15 @@ export function AdminActivitiesPage() {
             <ul>
               {data.map((activity) => (
                 <li key={activity.id}>
-                  <Link to={paths.adminActivity(activity.id)}>{activity.name}</Link> ({activity.club.name}):{' '}
-                  {APPROVAL_STATUS_LABELS[activity.approvalStatus]}
+                  <span className="grow">
+                    <Link to={paths.adminActivity(activity.id)}>{activity.name}</Link>
+                    <span className="block text-sm text-gray-600">
+                      {activity.club.name} · {activity.sport.name} · bijgewerkt{' '}
+                      {new Date(activity.updatedAt).toLocaleDateString('nl-NL')}
+                    </span>
+                  </span>
+                  <ApprovalBadge status={activity.approvalStatus} />
+                  <Link to={paths.adminActivity(activity.id)}>Beoordelen</Link>
                 </li>
               ))}
             </ul>

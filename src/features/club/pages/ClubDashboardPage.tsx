@@ -6,6 +6,7 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Card } from '../../../shared/ui/Card';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import type { Club } from '../api';
 import { clubApi } from '../api';
@@ -18,17 +19,17 @@ export function ClubDashboardPage() {
   return (
     <section>
       <h1>Clubdashboard</h1>
-      <ul>
-        <li>
-          <Link to={paths.clubActivities}>Mijn activiteiten</Link>
-        </li>
-        <li>
-          <Link to={paths.newClubActivity}>Nieuwe activiteit</Link>
-        </li>
-        <li>
-          <Link to={paths.clubInterests}>Interesse van ouders</Link>
-        </li>
-      </ul>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <Card title={<Link to={paths.clubActivities}>Mijn activiteiten</Link>}>
+          <p>Bekijk de status van je activiteiten en wat de beheerder heeft gevraagd.</p>
+        </Card>
+        <Card title={<Link to={paths.newClubActivity}>Nieuwe activiteit</Link>}>
+          <p>Voeg een activiteit toe. De beheerder keurt haar goed voordat ouders haar zien.</p>
+        </Card>
+        <Card title={<Link to={paths.clubInterests}>Interesse van ouders</Link>}>
+          <p>Ouders die interesse hebben getoond, met hun contactgegevens.</p>
+        </Card>
+      </div>
       <h2>Clubgegevens</h2>
       <AsyncContent state={club}>{(loaded) => <OwnClubForm club={loaded} />}</AsyncContent>
     </section>

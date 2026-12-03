@@ -6,6 +6,7 @@ import { INTEREST_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { InterestBadge } from '../../../shared/ui/StatusBadge';
 import { SelectField } from '../../../shared/ui/form';
 import type { ClubInterest, ClubInterestFilters, InterestStatus } from '../api';
 import { interestsApi } from '../api';
@@ -27,6 +28,7 @@ export function ClubInterestsPage() {
   return (
     <section>
       <h1>Interesse van ouders</h1>
+      <p>Neem contact op met de ouder en houd hier bij hoe het ging.</p>
       <SelectField
         label="Status"
         value={filters.status ?? ''}
@@ -72,23 +74,34 @@ function InterestItem({
 }) {
   const { parent, child } = interest;
   return (
-    <li>
-      <p>
-        {interest.activity.name}, {new Date(interest.createdAt).toLocaleDateString('nl-NL')}
-      </p>
-      <p>
-        Ouder: {parent.name ?? '(naam niet gedeeld)'}, {parent.email}, {parent.phone ?? '(geen telefoon)'}
-      </p>
-      <p>
-        Kind:{' '}
-        {child
-          ? `${child.name ?? '(naam niet gedeeld)'}, ${child.age} jaar, sporten: ${
-              child.favouriteSports.join(', ') || 'geen voorkeur'
-            }`
-          : 'niet gekozen'}
-      </p>
+    <li className="flex-col items-stretch">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <strong>{interest.activity.name}</strong>
+        <span className="flex items-center gap-2 text-sm text-gray-600">
+          {new Date(interest.createdAt).toLocaleDateString('nl-NL')}
+          <InterestBadge status={interest.status} />
+        </span>
+      </div>
+      <dl className="m-0 grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1 text-sm">
+        <dt className="text-gray-500">Ouder</dt>
+        <dd>{parent.name ?? '(naam niet gedeeld)'}</dd>
+        <dt className="text-gray-500">E-mail</dt>
+        <dd>
+          <a href={`mailto:${parent.email}`}>{parent.email}</a>
+        </dd>
+        <dt className="text-gray-500">Telefoon</dt>
+        <dd>{parent.phone ?? '(niet gedeeld)'}</dd>
+        <dt className="text-gray-500">Kind</dt>
+        <dd>
+          {child
+            ? `${child.name ?? '(naam niet gedeeld)'}, ${child.age} jaar, sporten: ${
+                child.favouriteSports.join(', ') || 'geen voorkeur'
+              }`
+            : 'niet gekozen'}
+        </dd>
+      </dl>
       <SelectField
-        label="Status"
+        label="Status bijwerken"
         value={interest.status}
         options={STATUS_OPTIONS}
         disabled={disabled}

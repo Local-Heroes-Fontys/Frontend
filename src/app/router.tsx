@@ -10,6 +10,7 @@ import { AdminClubsPage } from '../features/admin/pages/AdminClubsPage';
 import { AdminFundsPage } from '../features/admin/pages/AdminFundsPage';
 import { AdminNewClubPage } from '../features/admin/pages/AdminNewClubPage';
 import { AdminParentsPage } from '../features/admin/pages/AdminParentsPage';
+import { AdminSportsPage } from '../features/admin/pages/AdminSportsPage';
 import { RequireRole } from '../features/auth/RequireRole';
 import { ChangePasswordPage } from '../features/auth/pages/ChangePasswordPage';
 import { LoginPage } from '../features/auth/pages/LoginPage';
@@ -28,6 +29,7 @@ import { MyInterestsPage } from '../features/interests/pages/MyInterestsPage';
 import { ProfilePage } from '../features/profile/pages/ProfilePage';
 import { SavedActivitiesPage } from '../features/savedActivities/pages/SavedActivitiesPage';
 import { AppLayout } from './layout/AppLayout';
+import { RouteErrorPage } from './layout/RouteErrorPage';
 import { paths } from './paths';
 
 const ANY_ACCOUNT: Role[] = ['parent', 'club_representative', 'administrator'];
@@ -43,6 +45,8 @@ const admin = (page: ReactNode) => only(['administrator'], page);
 export const router = createBrowserRouter([
   {
     element: <AppLayout />,
+    // Any error while showing a page: a plain message instead of React Router's developer screen.
+    errorElement: <RouteErrorPage />,
     children: [
       // Public: a visitor can browse (with a preview of the activity list) and read about help.
       { path: paths.home, element: <HomePage /> },
@@ -76,6 +80,7 @@ export const router = createBrowserRouter([
       { path: paths.adminNewClub, element: admin(<AdminNewClubPage />) },
       { path: paths.adminClub(':id'), element: admin(<AdminClubPage />) },
       { path: paths.adminParents, element: admin(<AdminParentsPage />) },
+      { path: paths.adminSports, element: admin(<AdminSportsPage />) },
       { path: paths.adminFunds, element: admin(<AdminFundsPage />) },
 
       { path: '*', element: <p>Deze pagina bestaat niet.</p> },

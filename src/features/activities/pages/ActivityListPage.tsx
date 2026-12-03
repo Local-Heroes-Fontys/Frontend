@@ -10,6 +10,7 @@ import { useAccountOfRole, useAuth } from '../../auth/useAuth';
 import { childrenApi } from '../../children/api';
 import { useSports } from '../../sports/api';
 import { activitiesApi } from '../api';
+import { ActivityCard } from '../components/ActivityCard';
 import { ActivityFiltersForm } from '../components/ActivityFiltersForm';
 import type { Activity, ActivityList } from '../types';
 import { useActivityFilters } from '../useActivityFilters';
@@ -75,28 +76,31 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
 
   return (
     <>
-      <ul>
+      <p className="text-sm text-gray-600">{list.pagination.total} activiteiten gevonden</p>
+      <ul className="sm:grid-cols-2">
         {list.data.map((activity) => (
           <ActivityRow key={activity.id} activity={activity} onLockedClick={onLockedClick} />
         ))}
         {/* "The rest blurred": the Backend sends no data for them, so these are placeholders. */}
         {list.preview &&
           Array.from({ length: hidden }, (_, index) => (
-            <li key={`locked-${index}`}>
-              <span aria-hidden className="blur-sm select-none">
-                Verborgen activiteit (sport, leeftijd, club)
-              </span>
+            <li key={`locked-${index}`} aria-hidden className="flex-col items-stretch">
+              <div className="blur-sm select-none">
+                <h3 className="m-0 text-lg">Verborgen activiteit</h3>
+                <p>Leeftijd, club, waar en wanneer</p>
+                <p>Kosten</p>
+              </div>
             </li>
           ))}
       </ul>
       {list.preview ? (
         hidden > 0 && (
-          <p>
-            Nog {hidden} activiteiten.{' '}
+          <div className="my-4 rounded-lg border border-dashed border-gray-500 bg-white p-5 text-center">
+            <p>Er zijn nog {hidden} activiteiten. Maak een gratis account aan om alles te zien.</p>
             <button type="button" onClick={onLockedClick}>
               Meld je aan om meer te zien
             </button>
-          </p>
+          </div>
         )
       ) : (
         <PaginationControls pagination={list.pagination} onPageChange={onPageChange} />
@@ -106,17 +110,13 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
 }
 
 function ActivityRow({ activity, onLockedClick }: { activity: Activity; onLockedClick?: () => void }) {
-  const summary = `(${activity.sport.name}, ${activity.minAge}-${activity.maxAge} jaar, ${activity.club.name})`;
-  return (
-    <li>
-      {onLockedClick ? (
-        <button type="button" onClick={onLockedClick}>
-          {activity.name}
-        </button>
-      ) : (
-        <Link to={paths.activity(activity.id)}>{activity.name}</Link>
-      )}{' '}
-      {summary}
-    </li>
+  const title = onLockedClick ? (
+    // A visitor sees the name, but the details need an account: this opens the pop-up.
+    <button type="button" onClick={onLockedClick}>
+      {activity.name}
+    </button>
+  ) : (
+    <Link to={paths.activity(activity.id)}>{activity.name}</Link>
   );
+  return <ActivityCard activity={activity} title={title} />;
 }

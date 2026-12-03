@@ -23,7 +23,8 @@ that to `http://localhost:3000`. `.env` is git-ignored: never commit it.
 
 Demo accounts come from the Backend seed (`npm run db:seed` there): the administrator
 `beheerder@localheroes.nl` with the seed's demo password. Club accounts are created by the
-administrator under **Clubs**; parents sign up themselves.
+administrator under **Clubs**; parents sign up themselves. There is one login form for every role:
+the Backend knows from the email which account it is.
 
 | Script            | What it does                               |
 | ----------------- | ------------------------------------------ |
@@ -89,6 +90,7 @@ Features: `auth` (login per role, parent sign-up, password change, `RequireRole`
 | Club: temporary password, dashboard, activities, interests | `/wachtwoord`, `/club/...`               |
 | Admin: review (approve / needs changes / reject)           | `/beheer/activiteiten`                   |
 | Admin: create clubs, representatives, block clubs/parents  | `/beheer/clubs`, `/beheer/ouders`        |
+| Admin: sports (used by activities and children's favourites) | `/beheer/sporten`                      |
 | Admin: funds                                               | `/beheer/fondsen`                        |
 
 Not built (missing in the Backend too): notifications, the privacy statement at sign-up, keeping

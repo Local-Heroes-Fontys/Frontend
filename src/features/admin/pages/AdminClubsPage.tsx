@@ -6,6 +6,7 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { APPROVAL_STATUS_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { ApprovalBadge, BlockedBadge } from '../../../shared/ui/StatusBadge';
 import { SelectField } from '../../../shared/ui/form';
 import type { ClubApprovalStatus } from '../api';
 import { adminApi } from '../api';
@@ -50,9 +51,12 @@ export function AdminClubsPage() {
             <ul>
               {data.map((club) => (
                 <li key={club.id}>
-                  <Link to={paths.adminClub(club.id)}>{club.name}</Link>:{' '}
-                  {APPROVAL_STATUS_LABELS[club.approvalStatus]}
-                  {club.blocked && ' (geblokkeerd)'}{' '}
+                  <span className="grow">
+                    <Link to={paths.adminClub(club.id)}>{club.name}</Link>
+                    <span className="block text-sm text-gray-600">{club.address}</span>
+                  </span>
+                  <ApprovalBadge status={club.approvalStatus} />
+                  <BlockedBadge blocked={club.blocked} />
                   <BlockToggle
                     subject={`club "${club.name}"`}
                     blocked={club.blocked}

@@ -3,9 +3,9 @@ import { Link } from 'react-router';
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
-import { INTEREST_STATUS_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { InterestBadge } from '../../../shared/ui/StatusBadge';
 import { childLabel } from '../../children/api';
 import { interestsApi } from '../api';
 
@@ -20,6 +20,7 @@ export function MyInterestsPage() {
   return (
     <section>
       <h1>Mijn interesses</h1>
+      <p>De club neemt contact met je op en houdt hier de status bij.</p>
       <ErrorMessage error={withdraw.error} />
       <AsyncContent state={interests}>
         {(list) =>
@@ -29,10 +30,14 @@ export function MyInterestsPage() {
             <ul>
               {list.map((interest) => (
                 <li key={interest.id}>
-                  <Link to={paths.activity(interest.activity.id)}>{interest.activity.name}</Link> (
-                  {interest.activity.club.name}) voor{' '}
-                  {interest.child ? childLabel(interest.child) : 'geen kind gekozen'}. Status:{' '}
-                  {INTEREST_STATUS_LABELS[interest.status]}{' '}
+                  <span className="grow">
+                    <Link to={paths.activity(interest.activity.id)}>{interest.activity.name}</Link>
+                    <span className="block text-sm text-gray-600">
+                      {interest.activity.club.name} · voor{' '}
+                      {interest.child ? childLabel(interest.child) : 'geen kind gekozen'}
+                    </span>
+                  </span>
+                  <InterestBadge status={interest.status} />
                   <button
                     type="button"
                     disabled={withdraw.submitting}

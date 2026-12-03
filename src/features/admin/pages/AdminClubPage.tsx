@@ -4,9 +4,10 @@ import { useParams } from 'react-router';
 
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
-import { APPROVAL_STATUS_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Card } from '../../../shared/ui/Card';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { ApprovalBadge, BlockedBadge } from '../../../shared/ui/StatusBadge';
 import type { Representative } from '../api';
 import { adminApi, EMPTY_REPRESENTATIVE } from '../api';
 import { BlockToggle } from '../components/BlockToggle';
@@ -23,24 +24,37 @@ export function AdminClubPage() {
         {(loaded) => (
           <>
             <h1>{loaded.name}</h1>
-            <p>Status: {APPROVAL_STATUS_LABELS[loaded.approvalStatus]}</p>
-            <p>Adres: {loaded.address}</p>
-            {loaded.description && <p>{loaded.description}</p>}
-            <p>
-              Contact: {loaded.contactName ?? '-'}, {loaded.contactPhone ?? '-'},{' '}
-              {loaded.contactEmail ?? '-'}
-            </p>
-            <p>
-              {loaded.blocked ? 'Geblokkeerd. ' : 'Niet geblokkeerd. '}
-              <BlockToggle
-                subject={`club "${loaded.name}"`}
-                blocked={loaded.blocked}
-                onChange={async (blocked) => {
-                  await adminApi.setClubBlocked(id, blocked);
-                  club.reload();
-                }}
-              />
-            </p>
+            <Card
+              title="Clubgegevens"
+              aside={
+                <span className="flex gap-2">
+                  <ApprovalBadge status={loaded.approvalStatus} />
+                  <BlockedBadge blocked={loaded.blocked} />
+                </span>
+              }
+              actions={
+                <BlockToggle
+                  subject={`club "${loaded.name}"`}
+                  blocked={loaded.blocked}
+                  onChange={async (blocked) => {
+                    await adminApi.setClubBlocked(id, blocked);
+                    club.reload();
+                  }}
+                />
+              }
+            >
+              {loaded.description && <p>{loaded.description}</p>}
+              <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-1">
+                <dt className="text-gray-500">Adres</dt>
+                <dd>{loaded.address}</dd>
+                <dt className="text-gray-500">Contactpersoon</dt>
+                <dd>{loaded.contactName ?? '-'}</dd>
+                <dt className="text-gray-500">Telefoon</dt>
+                <dd>{loaded.contactPhone ?? '-'}</dd>
+                <dt className="text-gray-500">E-mail</dt>
+                <dd>{loaded.contactEmail ?? '-'}</dd>
+              </dl>
+            </Card>
           </>
         )}
       </AsyncContent>

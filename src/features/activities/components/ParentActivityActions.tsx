@@ -6,6 +6,7 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { toOptionalNumber } from '../../../shared/lib/forms';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Card } from '../../../shared/ui/Card';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { SelectField } from '../../../shared/ui/form';
 import type { Child } from '../../children/api';
@@ -20,14 +21,22 @@ export function ParentActivityActions({ activityId }: { activityId: number }) {
     <AsyncContent state={children}>
       {(list) => (
         <section>
-          <h2>Interesse?</h2>
-          {list.length > 0 && <SaveForChild activityId={activityId} childList={list} />}
-          <ShowInterest activityId={activityId} childList={list} />
-          {list.length === 0 && (
-            <p>
-              <Link to={paths.newChild}>Voeg een kind toe</Link> om activiteiten per kind op te slaan.
-            </p>
-          )}
+          <h2>Wat wil je doen?</h2>
+          <div className="grid gap-4 md:grid-cols-2">
+            <Card title="Bewaren voor later">
+              {list.length > 0 ? (
+                <SaveForChild activityId={activityId} childList={list} />
+              ) : (
+                <p>
+                  <Link to={paths.newChild}>Voeg een kind toe</Link> om activiteiten per kind te
+                  bewaren.
+                </p>
+              )}
+            </Card>
+            <Card title="Interesse tonen">
+              <ShowInterest activityId={activityId} childList={list} />
+            </Card>
+          </div>
         </section>
       )}
     </AsyncContent>

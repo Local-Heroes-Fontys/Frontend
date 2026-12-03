@@ -58,8 +58,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       account,
       initializing,
       refresh,
-      async login(role, credentials) {
-        const response = await authApi.login(role, credentials);
+      async login(credentials) {
+        const response = await authApi.login(credentials);
         setToken(response.token);
         setAccount(response.account);
         return response.account;

@@ -6,6 +6,7 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Card } from '../../../shared/ui/Card';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { FundList } from '../../funds/components/FundList';
 import type { EligibilityQuestion } from '../api';
@@ -63,15 +64,14 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
       </form>
 
       {result && (
-        <section>
-          <h2>{result.eligible ? 'Je komt waarschijnlijk in aanmerking' : 'Waarschijnlijk niet'}</h2>
+        <Card
+          title={result.eligible ? 'Je komt waarschijnlijk in aanmerking' : 'Waarschijnlijk niet'}
+          actions={<Link to={paths.activities}>Verder: activiteiten ontdekken</Link>}
+        >
           <p>{result.message}</p>
           <h3>Zo vraag je het aan</h3>
           <FundList funds={result.funds} />
-          <p>
-            <Link to={paths.activities}>Activiteiten ontdekken</Link>
-          </p>
-        </section>
+        </Card>
       )}
     </>
   );
