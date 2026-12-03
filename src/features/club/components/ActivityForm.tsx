@@ -71,7 +71,7 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
     <form onSubmit={handleSubmit}>
       <p>Na het opslaan beoordeelt de beheerder de activiteit. Tot die tijd zien ouders haar niet.</p>
       <TextField label="Naam" value={name} onChange={(e) => setName(e.target.value)} error={fieldError(error, 'name')} required />
-      <TextAreaField label="Omschrijving" value={description} onChange={setDescription} error={fieldError(error, 'description')} />
+      <TextAreaField label="Omschrijving" required value={description} onChange={setDescription} error={fieldError(error, 'description')} />
       <SelectField
         label="Sport"
         value={sportId}
@@ -104,8 +104,8 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
               options={toOptions(WEEKDAY_LABELS)}
               onChange={(e) => update({ dayOfWeek: e.target.value as Weekday })}
             />
-            <TextField label="Van" type="time" value={slot.startTime} onChange={(e) => update({ startTime: e.target.value })} error={fieldError(error, `schedules.${index}.startTime`)} />
-            <TextField label="Tot" type="time" value={slot.endTime} onChange={(e) => update({ endTime: e.target.value })} error={fieldError(error, `schedules.${index}.endTime`)} />
+            <TextField label="Van" type="time" required value={slot.startTime} onChange={(e) => update({ startTime: e.target.value })} error={fieldError(error, `schedules.${index}.startTime`)} />
+            <TextField label="Tot" type="time" required value={slot.endTime} onChange={(e) => update({ endTime: e.target.value })} error={fieldError(error, `schedules.${index}.endTime`)} />
           </>
         )}
       />
@@ -119,9 +119,9 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
         errorField="costItems"
         renderItem={(item, update, index) => (
           <>
-            <TextField label="Soort (bijv. Contributie)" value={item.type} onChange={(e) => update({ type: e.target.value })} error={fieldError(error, `costItems.${index}.type`)} />
+            <TextField label="Soort (bijv. Contributie)" required value={item.type} onChange={(e) => update({ type: e.target.value })} error={fieldError(error, `costItems.${index}.type`)} />
             {/* Kept as text: amounts are exact strings like "12.50", never JavaScript numbers. */}
-            <TextField label="Bedrag (€)" inputMode="decimal" value={item.amount} onChange={(e) => update({ amount: e.target.value })} error={fieldError(error, `costItems.${index}.amount`)} />
+            <TextField label="Bedrag (€)" inputMode="decimal" required value={item.amount} onChange={(e) => update({ amount: e.target.value })} error={fieldError(error, `costItems.${index}.amount`)} />
             <SelectField
               label="Hoe vaak"
               value={item.frequency}

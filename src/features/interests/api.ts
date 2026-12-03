@@ -24,7 +24,8 @@ export interface ClubInterest {
   createdAt: string;
   activity: { id: number; name: string };
   parent: { email: string; name: string | null; phone: string | null };
-  child: { name: string | null; birthYear: number; age: number; favouriteSports: string[] } | null;
+  /** Never the favourite sports: those are personal (Backend docs/interests.md#privacy). */
+  child: { name: string | null; birthYear: number; age: number } | null;
 }
 
 export interface ClubInterestFilters {

@@ -48,16 +48,21 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <p>E-mail: {profile.email}</p>
-      <p>Een club ziet deze gegevens als je interesse toont, zodat de club contact kan opnemen.</p>
+      <TextField label="E-mail (van je account)" type="email" value={profile.email} readOnly />
+      <p>
+        Als je interesse toont in een activiteit, krijgt de club altijd je e-mail, zodat de club
+        contact kan opnemen. Je naam en telefoonnummer krijgt de club alleen als je ze hier invult.
+      </p>
       <TextField
-        label="Naam (optioneel)"
+        label="Naam"
+        optional
         value={name}
         onChange={(e) => setName(e.target.value)}
         error={fieldError(error, 'name')}
       />
       <TextField
-        label="Telefoon (optioneel)"
+        label="Telefoon"
+        optional
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
         error={fieldError(error, 'phone')}

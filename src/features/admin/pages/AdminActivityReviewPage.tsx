@@ -64,11 +64,9 @@ function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) 
       />
       {decision !== 'APPROVED' && (
         <TextAreaField
-          label={
-            decision === 'NEEDS_CHANGES'
-              ? 'Wat moet de club aanpassen? (verplicht)'
-              : 'Reden voor de club (optioneel)'
-          }
+          label={decision === 'NEEDS_CHANGES' ? 'Wat moet de club aanpassen?' : 'Reden voor de club'}
+          optional={decision === 'REJECTED'}
+          required={decision === 'NEEDS_CHANGES'}
           value={note}
           onChange={setNote}
           error={fieldError(error, 'reviewNote')}

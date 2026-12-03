@@ -79,7 +79,9 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
         />
       </fieldset>
       <fieldset>
-        <legend>Welke sporten vindt je kind leuk? (optioneel)</legend>
+        <legend>
+          Welke sporten vindt je kind leuk?<span className="font-normal text-gray-500"> (optioneel)</span>
+        </legend>
         <p>Kies er één of meer. Dan laten we activiteiten van deze sporten zien.</p>
         <AsyncContent state={sports}>
           {(list) =>
@@ -95,9 +97,10 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
         </AsyncContent>
       </fieldset>
       <fieldset>
-        <legend>Naam (optioneel)</legend>
+        <legend>Naam</legend>
         <TextField
           label="Naam of bijnaam, zodat je je kinderen uit elkaar houdt"
+          optional
           value={name}
           onChange={(e) => setName(e.target.value)}
           error={fieldError(error, 'name')}

@@ -106,7 +106,7 @@ function FundForm({ initial, onSaved, onCancel }: FundFormProps) {
   return (
     <form onSubmit={handleSubmit}>
       <TextField label="Naam" value={values.name} onChange={(e) => set('name', e.target.value)} error={fieldError(error, 'name')} required />
-      <TextAreaField label="Omschrijving" value={values.description} onChange={(value) => set('description', value)} error={fieldError(error, 'description')} />
+      <TextAreaField label="Omschrijving" required value={values.description} onChange={(value) => set('description', value)} error={fieldError(error, 'description')} />
       <SelectField
         label="Wie vraagt aan"
         value={values.applicant}

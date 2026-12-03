@@ -20,11 +20,11 @@ export function ClubFields({ values, onChange, error, errorPrefix = '' }: Props)
     <fieldset>
       <legend>Club</legend>
       <TextField label="Naam" value={values.name} onChange={(e) => set('name')(e.target.value)} error={err('name')} required />
-      <TextAreaField label="Omschrijving (optioneel)" value={values.description} onChange={set('description')} error={err('description')} />
+      <TextAreaField label="Omschrijving" optional value={values.description} onChange={set('description')} error={err('description')} />
       <TextField label="Adres" value={values.address} onChange={(e) => set('address')(e.target.value)} error={err('address')} required />
-      <TextField label="Contactpersoon (optioneel)" value={values.contactName} onChange={(e) => set('contactName')(e.target.value)} error={err('contactName')} />
-      <TextField label="Telefoon (optioneel)" value={values.contactPhone} onChange={(e) => set('contactPhone')(e.target.value)} error={err('contactPhone')} />
-      <TextField label="E-mail (optioneel)" type="email" value={values.contactEmail} onChange={(e) => set('contactEmail')(e.target.value)} error={err('contactEmail')} />
+      <TextField label="Contactpersoon" optional value={values.contactName} onChange={(e) => set('contactName')(e.target.value)} error={err('contactName')} />
+      <TextField label="Telefoon" optional value={values.contactPhone} onChange={(e) => set('contactPhone')(e.target.value)} error={err('contactPhone')} />
+      <TextField label="E-mail" optional type="email" value={values.contactEmail} onChange={(e) => set('contactEmail')(e.target.value)} error={err('contactEmail')} />
     </fieldset>
   );
 }

@@ -70,6 +70,10 @@
   .skeleton :is(textarea):not(.landing *) {
     @apply min-h-24;
   }
+  /* Shown but not editable (e.g. the account's email): must not look like a field to fill in. */
+  .skeleton input[readonly]:not(.landing *) {
+    @apply border-gray-200 bg-gray-100 text-gray-600;
+  }
   /* A checkbox or radio sits next to its label. */
   .skeleton :is(div:has(> input[type='checkbox']), div:has(> input[type='radio'])):not(.landing *) {
     @apply flex-row items-center gap-2;

@@ -93,11 +93,7 @@ function InterestItem({
         <dd>{parent.phone ?? '(niet gedeeld)'}</dd>
         <dt className="text-gray-500">Kind</dt>
         <dd>
-          {child
-            ? `${child.name ?? '(naam niet gedeeld)'}, ${child.age} jaar, sporten: ${
-                child.favouriteSports.join(', ') || 'geen voorkeur'
-              }`
-            : 'niet gekozen'}
+          {child ? `${child.name ?? '(naam niet gedeeld)'}, ${child.age} jaar` : 'niet gekozen'}
         </dd>
       </dl>
       <SelectField
