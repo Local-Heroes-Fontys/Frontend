@@ -37,15 +37,7 @@ export function ClubActivityEditorPage() {
   );
 }
 
-function EditActivity({
-  id,
-  sports,
-  onDone,
-}: {
-  id: number;
-  sports: Sport[];
-  onDone: () => void;
-}) {
+function EditActivity({ id, sports, onDone }: { id: number; sports: Sport[]; onDone: () => void }) {
   // The club's own list has every status (the public GET /activities/:id only has approved ones).
   const activity = useAsync(() => findOwnActivity(id), String(id));
   return (

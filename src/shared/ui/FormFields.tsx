@@ -107,7 +107,12 @@ export function CheckboxField({
   const id = useId();
   return (
     <div>
-      <input id={id} type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)} />{' '}
+      <input
+        id={id}
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+      />{' '}
       <label htmlFor={id}>{label}</label>
     </div>
   );

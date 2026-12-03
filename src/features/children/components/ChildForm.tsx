@@ -6,7 +6,7 @@ import { blankToNull, fieldError } from '../../../shared/lib/forms';
 import { MONTH_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { CheckboxField, SelectField, TextField } from '../../../shared/ui/form';
+import { CheckboxField, SelectField, TextField } from '../../../shared/ui/FormFields';
 import { useSports } from '../../sports/api';
 import type { Child, ChildInput } from '../api';
 
@@ -58,7 +58,9 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
       <fieldset>
         <legend>Wanneer is je kind geboren?</legend>
         {/* Rule 8 in the Backend: never the day of birth, so the child can't be identified. */}
-        <p>We vragen alleen de maand en het jaar, niet de dag. Zo weten we de leeftijd van je kind.</p>
+        <p>
+          We vragen alleen de maand en het jaar, niet de dag. Zo weten we de leeftijd van je kind.
+        </p>
         <SelectField
           label="Geboortemaand"
           value={birthMonth}
@@ -80,7 +82,8 @@ export function ChildForm({ initial, submitLabel, onSubmit }: Props) {
       </fieldset>
       <fieldset>
         <legend>
-          Welke sporten vindt je kind leuk?<span className="font-normal text-gray-500"> (optioneel)</span>
+          Welke sporten vindt je kind leuk?
+          <span className="font-normal text-gray-500"> (optioneel)</span>
         </legend>
         <p>Kies er één of meer. Dan laten we activiteiten van deze sporten zien.</p>
         <AsyncContent state={sports}>

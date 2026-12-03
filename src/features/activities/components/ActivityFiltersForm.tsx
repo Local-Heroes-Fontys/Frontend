@@ -1,5 +1,5 @@
 import { toOptionalNumber } from '../../../shared/lib/forms';
-import { SelectField, TextField } from '../../../shared/ui/form';
+import { SelectField, TextField } from '../../../shared/ui/FormFields';
 import type { Child } from '../../children/api';
 import { childLabel } from '../../children/api';
 import type { Sport } from '../../sports/api';

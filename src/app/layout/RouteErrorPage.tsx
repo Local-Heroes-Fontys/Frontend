@@ -20,7 +20,9 @@ export function RouteErrorPage() {
           site en laad de pagina opnieuw.
         </p>
       ) : (
-        <p className="mb-4">Laad de pagina opnieuw. Blijft het gebeuren, probeer het dan later nog eens.</p>
+        <p className="mb-4">
+          Laad de pagina opnieuw. Blijft het gebeuren, probeer het dan later nog eens.
+        </p>
       )}
       <p className="mb-6 flex gap-4">
         <button

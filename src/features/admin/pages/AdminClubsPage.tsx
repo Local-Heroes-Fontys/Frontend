@@ -7,7 +7,7 @@ import { APPROVAL_STATUS_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge, BlockedBadge } from '../../../shared/ui/StatusBadge';
-import { SelectField } from '../../../shared/ui/form';
+import { SelectField } from '../../../shared/ui/FormFields';
 import type { ClubApprovalStatus } from '../api';
 import { adminApi } from '../api';
 import { BlockToggle } from '../components/BlockToggle';

@@ -7,7 +7,7 @@ import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
-import { SelectField } from '../../../shared/ui/form';
+import { SelectField } from '../../../shared/ui/FormFields';
 import type { ApprovalStatus } from '../../activities/types';
 import { adminApi } from '../api';
 

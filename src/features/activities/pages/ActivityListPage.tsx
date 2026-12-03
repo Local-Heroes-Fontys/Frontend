@@ -109,7 +109,13 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
   );
 }
 
-function ActivityRow({ activity, onLockedClick }: { activity: Activity; onLockedClick?: () => void }) {
+function ActivityRow({
+  activity,
+  onLockedClick,
+}: {
+  activity: Activity;
+  onLockedClick?: () => void;
+}) {
   const title = onLockedClick ? (
     // A visitor sees the name, but the details need an account: this opens the pop-up.
     <button type="button" onClick={onLockedClick}>

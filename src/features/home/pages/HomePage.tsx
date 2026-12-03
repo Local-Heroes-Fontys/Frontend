@@ -1,22 +1,22 @@
 import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
-import About from '../../../components/About';
-import CallToAction from '../../../components/CallToAction';
-import Financial from '../../../components/Financial';
-import Hero from '../../../components/Hero';
-import Sports from '../../../components/Sports';
-import Steps from '../../../components/Steps';
+import { AboutSection } from '../components/landing/AboutSection';
+import { CallToActionSection } from '../components/landing/CallToActionSection';
+import { FinancialSection } from '../components/landing/FinancialSection';
+import { HeroSection } from '../components/landing/HeroSection';
+import { SportsSection } from '../components/landing/SportsSection';
+import { StepsSection } from '../components/landing/StepsSection';
 
-/**
- * BPMN process 1, the start: "Explore activities" or "Jeugdfonds info". The two plain links are
- * the working flow; the landing sections below are the design team's (their links are not wired
- * yet).
- */
 // The two big start buttons from the BPMN. Structure only; the design team styles them.
 const START_BUTTON =
   'block rounded border-2 border-gray-800 bg-white p-6 text-xl font-semibold no-underline hover:bg-gray-100';
 
+/**
+ * BPMN process 1, the start: "Explore activities" or "Jeugdfonds info". The two plain links are
+ * the working flow; the landing sections below are the design team's (their links are not wired
+ * yet, and their content is placeholder text).
+ */
 export function HomePage() {
   return (
     <>
@@ -36,12 +36,12 @@ export function HomePage() {
       </section>
       {/* `.landing` keeps the skeleton layout off the design team's sections. */}
       <div className="landing -mx-4">
-        <Hero />
-        <About />
-        <Steps />
-        <Financial />
-        <Sports />
-        <CallToAction />
+        <HeroSection />
+        <AboutSection />
+        <StepsSection />
+        <FinancialSection />
+        <SportsSection />
+        <CallToActionSection />
       </div>
     </>
   );

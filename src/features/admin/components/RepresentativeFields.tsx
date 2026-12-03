@@ -1,5 +1,5 @@
 import { fieldError } from '../../../shared/lib/forms';
-import { TextField } from '../../../shared/ui/form';
+import { TextField } from '../../../shared/ui/FormFields';
 import type { NewRepresentativeInput } from '../api';
 
 interface Props {
@@ -19,8 +19,21 @@ export function RepresentativeFields({ values, onChange, error, errorPrefix = ''
   return (
     <fieldset>
       <legend>Vertegenwoordiger</legend>
-      <TextField label="Naam" value={values.name} onChange={(e) => set('name')(e.target.value)} error={err('name')} required />
-      <TextField label="E-mail" type="email" value={values.email} onChange={(e) => set('email')(e.target.value)} error={err('email')} required />
+      <TextField
+        label="Naam"
+        value={values.name}
+        onChange={(e) => set('name')(e.target.value)}
+        error={err('name')}
+        required
+      />
+      <TextField
+        label="E-mail"
+        type="email"
+        value={values.email}
+        onChange={(e) => set('email')(e.target.value)}
+        error={err('email')}
+        required
+      />
       <TextField
         label="Tijdelijk wachtwoord (moet bij de eerste keer inloggen worden gewijzigd)"
         value={values.temporaryPassword}

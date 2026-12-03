@@ -1,10 +1,10 @@
 const steps = [
-  { number: "01", title: "Ontdek een sport", cta: "Bekijk sporten" },
-  { number: "02", title: "Bekijk de mogelijkheden", cta: "Bekijk financiele hulp" },
-  { number: "03", title: "Meld je kind aan", cta: "Bekijk sporten" },
+  { number: '01', title: 'Ontdek een sport', cta: 'Bekijk sporten' },
+  { number: '02', title: 'Bekijk de mogelijkheden', cta: 'Bekijk financiele hulp' },
+  { number: '03', title: 'Meld je kind aan', cta: 'Bekijk sporten' },
 ];
 
-export default function Steps() {
+export function StepsSection() {
   return (
     <section className="py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-6">
@@ -32,7 +32,9 @@ export default function Steps() {
                 className="text-brand font-semibold text-sm flex items-center gap-2 hover:underline"
               >
                 {step.cta}
-                <span className="bg-brand text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">&rarr;</span>
+                <span className="bg-brand text-white rounded-full w-6 h-6 flex items-center justify-center text-xs">
+                  &rarr;
+                </span>
               </a>
             </div>
           ))}

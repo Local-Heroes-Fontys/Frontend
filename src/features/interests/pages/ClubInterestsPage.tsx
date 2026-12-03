@@ -7,15 +7,16 @@ import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { InterestBadge } from '../../../shared/ui/StatusBadge';
-import { SelectField } from '../../../shared/ui/form';
+import { SelectField } from '../../../shared/ui/FormFields';
 import type { ClubInterest, ClubInterestFilters, InterestStatus } from '../api';
 import { interestsApi } from '../api';
 
 const STATUS_OPTIONS = toOptions(INTEREST_STATUS_LABELS);
 
 /**
- * BPMN process 5: the club sees "the parent's contact info and the child's age and interests",
- * calls or emails the parent, and marks the result ("Trial arranged" / "Not a match").
+ * BPMN process 5: the club sees "the parent's contact info and the child's age", calls or emails
+ * the parent, and marks the result ("Trial arranged" / "Not a match"). The BPMN also mentions the
+ * child's interests, but the favourite sports are private: the Backend doesn't send them to clubs.
  */
 export function ClubInterestsPage() {
   const [filters, setFilters] = useState<ClubInterestFilters>({ page: 1 });
@@ -34,7 +35,10 @@ export function ClubInterestsPage() {
         value={filters.status ?? ''}
         options={[{ value: '', label: 'Alle' }, ...STATUS_OPTIONS]}
         onChange={(e) =>
-          setFilters({ page: 1, status: (e.target.value || undefined) as InterestStatus | undefined })
+          setFilters({
+            page: 1,
+            status: (e.target.value || undefined) as InterestStatus | undefined,
+          })
         }
       />
       <ErrorMessage error={update.error} />

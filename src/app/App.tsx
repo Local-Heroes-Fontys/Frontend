@@ -1,9 +1,9 @@
 import { RouterProvider } from 'react-router';
 
-import { router } from './app/router';
-import { AuthProvider } from './features/auth/AuthProvider';
+import { AuthProvider } from '../features/auth/AuthProvider';
+import { router } from './router';
 
-export default function App() {
+export function App() {
   return (
     <AuthProvider>
       <RouterProvider router={router} />

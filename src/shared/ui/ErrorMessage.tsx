@@ -12,7 +12,8 @@ export function ErrorMessage({ error }: Props) {
     return (
       <p role="alert">
         De server is niet bereikbaar. Controleer je internetverbinding of probeer het later opnieuw.
-        {IS_DEVELOPMENT && ` (Ontwikkeling: draait de Backend? De app zoekt hem op ${API_BASE_URL}.)`}
+        {IS_DEVELOPMENT &&
+          ` (Ontwikkeling: draait de Backend? De app zoekt hem op ${API_BASE_URL}.)`}
       </p>
     );
   }

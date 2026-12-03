@@ -1,10 +1,10 @@
 const sports = [
-  { label: "Teamsport", title: "Voetbal", cta: "Bekijk voetbal" },
-  { label: "Watersport", title: "Zwemmen", cta: "Bekijk zwemmen" },
-  { label: "Kunst & Beweging", title: "Dansen", cta: "Bekijk dansen" },
+  { label: 'Teamsport', title: 'Voetbal', cta: 'Bekijk voetbal' },
+  { label: 'Watersport', title: 'Zwemmen', cta: 'Bekijk zwemmen' },
+  { label: 'Kunst & Beweging', title: 'Dansen', cta: 'Bekijk dansen' },
 ];
 
-export default function Sports() {
+export function SportsSection() {
   return (
     <section className="py-20 bg-surface">
       <div className="max-w-7xl mx-auto px-6">

@@ -7,7 +7,7 @@ import { fieldError } from '../../../shared/lib/forms';
 import { FUND_APPLICANT_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { SelectField, TextAreaField, TextField } from '../../../shared/ui/form';
+import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
 import type { Fund, FundInput } from '../../funds/api';
 import { fundsApi } from '../../funds/api';
 
@@ -105,15 +105,34 @@ function FundForm({ initial, onSaved, onCancel }: FundFormProps) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <TextField label="Naam" value={values.name} onChange={(e) => set('name', e.target.value)} error={fieldError(error, 'name')} required />
-      <TextAreaField label="Omschrijving" required value={values.description} onChange={(value) => set('description', value)} error={fieldError(error, 'description')} />
+      <TextField
+        label="Naam"
+        value={values.name}
+        onChange={(e) => set('name', e.target.value)}
+        error={fieldError(error, 'name')}
+        required
+      />
+      <TextAreaField
+        label="Omschrijving"
+        required
+        value={values.description}
+        onChange={(value) => set('description', value)}
+        error={fieldError(error, 'description')}
+      />
       <SelectField
         label="Wie vraagt aan"
         value={values.applicant}
         options={toOptions(FUND_APPLICANT_LABELS)}
         onChange={(e) => set('applicant', e.target.value as FundInput['applicant'])}
       />
-      <TextField label="Link om aan te vragen" type="url" value={values.applicationLink} onChange={(e) => set('applicationLink', e.target.value)} error={fieldError(error, 'applicationLink')} required />
+      <TextField
+        label="Link om aan te vragen"
+        type="url"
+        value={values.applicationLink}
+        onChange={(e) => set('applicationLink', e.target.value)}
+        error={fieldError(error, 'applicationLink')}
+        required
+      />
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>
         Opslaan

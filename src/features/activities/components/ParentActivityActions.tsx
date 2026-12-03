@@ -9,7 +9,7 @@ import { blankToNull, fieldError, toOptionalNumber } from '../../../shared/lib/f
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Card } from '../../../shared/ui/Card';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { SelectField, TextField } from '../../../shared/ui/form';
+import { SelectField, TextField } from '../../../shared/ui/FormFields';
 import { useAccountOfRole, useAuth } from '../../auth/useAuth';
 import type { Child } from '../../children/api';
 import { childLabel, childrenApi } from '../../children/api';
@@ -115,8 +115,8 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
   if (sent) {
     return (
       <p>
-        Gelukt! De club neemt contact met je op via {phone ? 'telefoon of e-mail' : 'e-mail'}. Je ziet de status bij{' '}
-        <Link to={paths.myInterests}>mijn interesses</Link>.
+        Gelukt! De club neemt contact met je op via {phone ? 'telefoon of e-mail' : 'e-mail'}. Je
+        ziet de status bij <Link to={paths.myInterests}>mijn interesses</Link>.
       </p>
     );
   }
@@ -157,9 +157,9 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
         optional
       />
       <p className="text-sm text-gray-600">
-        De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van je
-        kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden bewaard in{' '}
-        <Link to={paths.profile}>je profiel</Link>.
+        De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van
+        je kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden bewaard
+        in <Link to={paths.profile}>je profiel</Link>.
       </p>
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>

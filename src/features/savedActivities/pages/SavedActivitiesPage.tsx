@@ -31,8 +31,9 @@ export function SavedActivitiesPage() {
             <ul>
               {list.map(({ activity, savedAt }) => (
                 <li key={activity.id}>
-                  <Link to={paths.activity(activity.id)}>{activity.name}</Link> ({activity.club.name}),
-                  opgeslagen op {new Date(savedAt).toLocaleDateString('nl-NL')}{' '}
+                  <Link to={paths.activity(activity.id)}>{activity.name}</Link> (
+                  {activity.club.name}), opgeslagen op{' '}
+                  {new Date(savedAt).toLocaleDateString('nl-NL')}{' '}
                   <button
                     type="button"
                     disabled={remove.submitting}

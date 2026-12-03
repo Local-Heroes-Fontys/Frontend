@@ -10,7 +10,7 @@ import {
   toOptions,
 } from '../../../shared/lib/labels';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { SelectField, TextAreaField, TextField } from '../../../shared/ui/form';
+import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
 import type { Sport } from '../../sports/api';
 import type {
   Activity,
@@ -42,10 +42,16 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
   const [sportId, setSportId] = useState(String(initial?.sport.id ?? sports[0]?.id ?? ''));
   const [minAge, setMinAge] = useState(String(initial?.minAge ?? ''));
   const [maxAge, setMaxAge] = useState(String(initial?.maxAge ?? ''));
-  const [locationType, setLocationType] = useState<LocationType>(initial?.locationType ?? 'OUTDOOR');
+  const [locationType, setLocationType] = useState<LocationType>(
+    initial?.locationType ?? 'OUTDOOR',
+  );
   const [location, setLocation] = useState(initial?.location ?? '');
   const [schedules, setSchedules] = useState<Schedule[]>(
-    initial?.schedules.map(({ dayOfWeek, startTime, endTime }) => ({ dayOfWeek, startTime, endTime })) ?? [NEW_SLOT],
+    initial?.schedules.map(({ dayOfWeek, startTime, endTime }) => ({
+      dayOfWeek,
+      startTime,
+      endTime,
+    })) ?? [NEW_SLOT],
   );
   const [costItems, setCostItems] = useState<CostItem[]>(
     initial?.costItems.map(({ type, amount, frequency }) => ({ type, amount, frequency })) ?? [],
@@ -69,9 +75,23 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <p>Na het opslaan beoordeelt de beheerder de activiteit. Tot die tijd zien ouders haar niet.</p>
-      <TextField label="Naam" value={name} onChange={(e) => setName(e.target.value)} error={fieldError(error, 'name')} required />
-      <TextAreaField label="Omschrijving" required value={description} onChange={setDescription} error={fieldError(error, 'description')} />
+      <p>
+        Na het opslaan beoordeelt de beheerder de activiteit. Tot die tijd zien ouders haar niet.
+      </p>
+      <TextField
+        label="Naam"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        error={fieldError(error, 'name')}
+        required
+      />
+      <TextAreaField
+        label="Omschrijving"
+        required
+        value={description}
+        onChange={setDescription}
+        error={fieldError(error, 'description')}
+      />
       <SelectField
         label="Sport"
         value={sportId}
@@ -79,15 +99,35 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
         onChange={(e) => setSportId(e.target.value)}
         error={fieldError(error, 'sportId')}
       />
-      <TextField label="Minimum leeftijd" type="number" value={minAge} onChange={(e) => setMinAge(e.target.value)} error={fieldError(error, 'minAge')} required />
-      <TextField label="Maximum leeftijd" type="number" value={maxAge} onChange={(e) => setMaxAge(e.target.value)} error={fieldError(error, 'maxAge')} required />
+      <TextField
+        label="Minimum leeftijd"
+        type="number"
+        value={minAge}
+        onChange={(e) => setMinAge(e.target.value)}
+        error={fieldError(error, 'minAge')}
+        required
+      />
+      <TextField
+        label="Maximum leeftijd"
+        type="number"
+        value={maxAge}
+        onChange={(e) => setMaxAge(e.target.value)}
+        error={fieldError(error, 'maxAge')}
+        required
+      />
       <SelectField
         label="Binnen of buiten"
         value={locationType}
         options={toOptions(LOCATION_TYPE_LABELS)}
         onChange={(e) => setLocationType(e.target.value as LocationType)}
       />
-      <TextField label="Locatie" value={location} onChange={(e) => setLocation(e.target.value)} error={fieldError(error, 'location')} required />
+      <TextField
+        label="Locatie"
+        value={location}
+        onChange={(e) => setLocation(e.target.value)}
+        error={fieldError(error, 'location')}
+        required
+      />
 
       <ListEditor
         legend="Tijden (minstens één)"
@@ -104,8 +144,22 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
               options={toOptions(WEEKDAY_LABELS)}
               onChange={(e) => update({ dayOfWeek: e.target.value as Weekday })}
             />
-            <TextField label="Van" type="time" required value={slot.startTime} onChange={(e) => update({ startTime: e.target.value })} error={fieldError(error, `schedules.${index}.startTime`)} />
-            <TextField label="Tot" type="time" required value={slot.endTime} onChange={(e) => update({ endTime: e.target.value })} error={fieldError(error, `schedules.${index}.endTime`)} />
+            <TextField
+              label="Van"
+              type="time"
+              required
+              value={slot.startTime}
+              onChange={(e) => update({ startTime: e.target.value })}
+              error={fieldError(error, `schedules.${index}.startTime`)}
+            />
+            <TextField
+              label="Tot"
+              type="time"
+              required
+              value={slot.endTime}
+              onChange={(e) => update({ endTime: e.target.value })}
+              error={fieldError(error, `schedules.${index}.endTime`)}
+            />
           </>
         )}
       />
@@ -119,9 +173,22 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
         errorField="costItems"
         renderItem={(item, update, index) => (
           <>
-            <TextField label="Soort (bijv. Contributie)" required value={item.type} onChange={(e) => update({ type: e.target.value })} error={fieldError(error, `costItems.${index}.type`)} />
+            <TextField
+              label="Soort (bijv. Contributie)"
+              required
+              value={item.type}
+              onChange={(e) => update({ type: e.target.value })}
+              error={fieldError(error, `costItems.${index}.type`)}
+            />
             {/* Kept as text: amounts are exact strings like "12.50", never JavaScript numbers. */}
-            <TextField label="Bedrag (€)" inputMode="decimal" required value={item.amount} onChange={(e) => update({ amount: e.target.value })} error={fieldError(error, `costItems.${index}.amount`)} />
+            <TextField
+              label="Bedrag (€)"
+              inputMode="decimal"
+              required
+              value={item.amount}
+              onChange={(e) => update({ amount: e.target.value })}
+              error={fieldError(error, `costItems.${index}.amount`)}
+            />
             <SelectField
               label="Hoe vaak"
               value={item.frequency}
@@ -151,7 +218,15 @@ interface ListEditorProps<T> {
 }
 
 /** A list of rows that can be added and removed, e.g. time slots or cost items. */
-function ListEditor<T>({ legend, items, onChange, newItem, error, errorField, renderItem }: ListEditorProps<T>) {
+function ListEditor<T>({
+  legend,
+  items,
+  onChange,
+  newItem,
+  error,
+  errorField,
+  renderItem,
+}: ListEditorProps<T>) {
   const update = (index: number) => (patch: Partial<T>) =>
     onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
 

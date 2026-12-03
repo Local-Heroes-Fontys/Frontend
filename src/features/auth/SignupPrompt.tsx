@@ -12,7 +12,10 @@ interface Props {
  * BPMN process 1: "Please sign up first" / "Ask the parent to create an account first". Both links
  * bring the visitor back afterwards. Shown as a page by RequireRole and inside SignupDialog.
  */
-export function SignupPrompt({ back, message = 'Maak een gratis account aan om dit te zien.' }: Props) {
+export function SignupPrompt({
+  back,
+  message = 'Maak een gratis account aan om dit te zien.',
+}: Props) {
   const { pathname, search } = useLocation();
   const target = back ?? pathname + search;
   return (

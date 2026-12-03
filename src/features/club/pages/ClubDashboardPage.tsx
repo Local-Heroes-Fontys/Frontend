@@ -11,7 +11,7 @@ import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import type { Club } from '../api';
 import { clubApi } from '../api';
 import { toClubFormValues, toClubInput } from '../clubForm';
-import { ClubFields } from '../components/ClubForm';
+import { ClubFields } from '../components/ClubFields';
 
 /** BPMN process 4: "Open the club dashboard". The club edits its own details without review. */
 export function ClubDashboardPage() {

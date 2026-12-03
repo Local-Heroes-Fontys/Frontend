@@ -63,8 +63,7 @@
   .skeleton :is(label):not(.landing *) {
     @apply text-sm font-medium;
   }
-  .skeleton
-    :is(input:not([type='checkbox'], [type='radio']), select, textarea):not(.landing *) {
+  .skeleton :is(input:not([type='checkbox'], [type='radio']), select, textarea):not(.landing *) {
     @apply w-full rounded-md border border-gray-400 bg-white px-3 py-2 focus:border-gray-900 focus:outline-2 focus:outline-gray-900;
   }
   .skeleton :is(textarea):not(.landing *) {

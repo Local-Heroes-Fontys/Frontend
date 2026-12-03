@@ -4,7 +4,7 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { BlockedBadge } from '../../../shared/ui/StatusBadge';
-import { SelectField, TextField } from '../../../shared/ui/form';
+import { SelectField, TextField } from '../../../shared/ui/FormFields';
 import type { AdminParentFilters } from '../api';
 import { adminApi } from '../api';
 import { BlockToggle } from '../components/BlockToggle';
@@ -20,7 +20,8 @@ export function AdminParentsPage() {
   const [filters, setFilters] = useState<AdminParentFilters>({ page: 1 });
   const parents = useAsync(() => adminApi.listParents(filters), JSON.stringify(filters));
   // Changing a filter starts again at page 1.
-  const update = (patch: AdminParentFilters) => setFilters((current) => ({ ...current, ...patch, page: 1 }));
+  const update = (patch: AdminParentFilters) =>
+    setFilters((current) => ({ ...current, ...patch, page: 1 }));
 
   return (
     <section>

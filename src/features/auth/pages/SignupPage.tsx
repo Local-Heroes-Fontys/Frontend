@@ -6,7 +6,7 @@ import { paths, readRedirect, withRedirect } from '../../../app/paths';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { CheckboxField, TextField } from '../../../shared/ui/form';
+import { CheckboxField, TextField } from '../../../shared/ui/FormFields';
 import { useAuth } from '../useAuth';
 
 /**
@@ -35,13 +35,15 @@ export function SignupPage() {
       <p>Stap 1 van 2: je account</p>
       <h1>Account aanmaken</h1>
       <p>
-        Een account is gratis. We vragen alleen je e-mailadres en een wachtwoord. Daarna kun je
-        (als je wilt) je kind toevoegen, zodat we activiteiten laten zien die passen.
+        Een account is gratis. We vragen alleen je e-mailadres en een wachtwoord. Daarna kun je (als
+        je wilt) je kind toevoegen, zodat we activiteiten laten zien die passen.
       </p>
       <h2>Zo gaan we met je gegevens om</h2>
       {/* TODO(privacy): the real privacy statement. The Backend doesn't store the acceptance yet. */}
       <ul>
-        <li>We bewaren zo weinig mogelijk: van je kind alleen geboortemaand en -jaar, nooit de dag.</li>
+        <li>
+          We bewaren zo weinig mogelijk: van je kind alleen geboortemaand en -jaar, nooit de dag.
+        </li>
         <li>Een club ziet je gegevens pas als jij interesse toont in een activiteit.</li>
         <li>Je wachtwoord wordt versleuteld opgeslagen.</li>
       </ul>

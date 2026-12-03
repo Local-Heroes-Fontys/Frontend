@@ -7,7 +7,7 @@ import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { parentLandingPage } from '../../activities/parentLanding';
-import { TextField } from '../../../shared/ui/form';
+import { TextField } from '../../../shared/ui/FormFields';
 import type { Account } from '../types';
 import { useAuth } from '../useAuth';
 

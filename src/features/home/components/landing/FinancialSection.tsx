@@ -1,4 +1,4 @@
-export default function Financial() {
+export function FinancialSection() {
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-6">
@@ -30,7 +30,9 @@ export default function Financial() {
               className="bg-accent hover:bg-accent-hover text-brand-dark font-semibold px-6 py-3 rounded-full inline-flex items-center gap-2 transition-colors"
             >
               Ontdek financiele hulp
-              <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">&rarr;</span>
+              <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">
+                &rarr;
+              </span>
             </a>
           </div>
         </div>

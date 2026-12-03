@@ -45,7 +45,10 @@ export function ActivityCard({ activity, title }: Props) {
             ? 'Gratis'
             : // One line per item, never a total (Backend docs/activities.md).
               activity.costItems
-                .map((item) => `€ ${item.amount} ${COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}`)
+                .map(
+                  (item) =>
+                    `€ ${item.amount} ${COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}`,
+                )
                 .join(' + ')}
         </dd>
       </dl>

@@ -1,4 +1,4 @@
-export default function Hero() {
+export function HeroSection() {
   return (
     <section className="bg-brand text-white">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
@@ -20,7 +20,9 @@ export default function Hero() {
               className="bg-accent hover:bg-accent-hover text-brand-dark font-semibold px-6 py-3 rounded-full flex items-center gap-2 transition-colors"
             >
               Ontdek sportactiviteiten
-              <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">&rarr;</span>
+              <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">
+                &rarr;
+              </span>
             </a>
             <a href="#" className="text-muted hover:text-white text-sm font-medium">
               Bekijk welke financiele hulp er is &rarr;
@@ -33,7 +35,9 @@ export default function Hero() {
             [Hero afbeelding]
           </div>
           <div className="absolute bottom-4 right-4 bg-white text-brand rounded-xl p-4 shadow-lg max-w-[200px]">
-            <p className="text-xs font-semibold text-accent uppercase mb-1">Sporten voor kinderen</p>
+            <p className="text-xs font-semibold text-accent uppercase mb-1">
+              Sporten voor kinderen
+            </p>
             <p className="text-sm font-bold text-brand">&nbsp;</p>
           </div>
         </div>

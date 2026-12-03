@@ -1,4 +1,4 @@
-export default function CallToAction() {
+export function CallToActionSection() {
   return (
     <section className="bg-brand-dark text-white py-20">
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -20,7 +20,9 @@ export default function CallToAction() {
           className="bg-accent hover:bg-accent-hover text-brand-dark font-semibold px-6 py-3 rounded-full flex items-center gap-2 transition-colors shrink-0"
         >
           Ontdek het sportaanbod
-          <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">&rarr;</span>
+          <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">
+            &rarr;
+          </span>
         </a>
       </div>
     </section>

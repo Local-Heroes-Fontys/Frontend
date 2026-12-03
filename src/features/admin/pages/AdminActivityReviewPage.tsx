@@ -9,7 +9,7 @@ import { blankToNull, fieldError } from '../../../shared/lib/forms';
 import { APPROVAL_STATUS_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { SelectField, TextAreaField } from '../../../shared/ui/form';
+import { SelectField, TextAreaField } from '../../../shared/ui/FormFields';
 import { ActivityDetails } from '../../activities/components/ActivityDetails';
 import type { ActivityDecision } from '../api';
 import { adminApi } from '../api';
@@ -64,7 +64,9 @@ function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) 
       />
       {decision !== 'APPROVED' && (
         <TextAreaField
-          label={decision === 'NEEDS_CHANGES' ? 'Wat moet de club aanpassen?' : 'Reden voor de club'}
+          label={
+            decision === 'NEEDS_CHANGES' ? 'Wat moet de club aanpassen?' : 'Reden voor de club'
+          }
           optional={decision === 'REJECTED'}
           required={decision === 'NEEDS_CHANGES'}
           value={note}

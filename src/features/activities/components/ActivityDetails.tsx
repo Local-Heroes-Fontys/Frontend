@@ -67,7 +67,8 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
         </p>
         {(club.contactName || club.contactPhone || club.contactEmail) && (
           <p>
-            Contact: {[club.contactName, club.contactPhone, club.contactEmail].filter(Boolean).join(', ')}
+            Contact:{' '}
+            {[club.contactName, club.contactPhone, club.contactEmail].filter(Boolean).join(', ')}
           </p>
         )}
       </Card>

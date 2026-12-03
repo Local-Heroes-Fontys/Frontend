@@ -25,7 +25,9 @@ export function JeugdfondsInfoPage() {
         Zijn de kosten van sport een probleem? Jeugdfonds Sport &amp; Cultuur betaalt de contributie
         voor kinderen uit gezinnen met een laag inkomen (TODO: tekst van Jeugdfonds).
       </p>
-      <p>Met een korte vragenlijst zie je of je gezin in aanmerking komt en hoe je het aanvraagt.</p>
+      <p>
+        Met een korte vragenlijst zie je of je gezin in aanmerking komt en hoe je het aanvraagt.
+      </p>
       {account ? (
         <>
           {account.role === 'parent' ? (

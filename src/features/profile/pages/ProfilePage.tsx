@@ -6,7 +6,7 @@ import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { blankToNull, fieldError } from '../../../shared/lib/forms';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { TextField } from '../../../shared/ui/form';
+import { TextField } from '../../../shared/ui/FormFields';
 import { useAuth } from '../../auth/useAuth';
 import { ChildrenSection } from '../../children/components/ChildrenSection';
 import type { Profile } from '../api';

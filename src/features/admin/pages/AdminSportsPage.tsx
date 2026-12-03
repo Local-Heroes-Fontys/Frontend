@@ -6,7 +6,7 @@ import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { TextField } from '../../../shared/ui/form';
+import { TextField } from '../../../shared/ui/FormFields';
 import type { Sport } from '../../sports/api';
 import { sportsApi } from '../../sports/api';
 
@@ -58,7 +58,13 @@ function NewSportForm({ onSaved }: { onSaved: () => void }) {
 
   return (
     <form onSubmit={handleSubmit}>
-      <TextField label="Naam (bijv. Hockey)" value={name} onChange={(e) => setName(e.target.value)} error={fieldError(error, 'name')} required />
+      <TextField
+        label="Naam (bijv. Hockey)"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+        error={fieldError(error, 'name')}
+        required
+      />
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>
         Toevoegen
@@ -97,7 +103,13 @@ function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void })
     return (
       <li>
         <form onSubmit={handleRename} className="w-full">
-          <TextField label="Nieuwe naam" value={name} onChange={(e) => setName(e.target.value)} error={fieldError(rename.error, 'name')} required />
+          <TextField
+            label="Nieuwe naam"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            error={fieldError(rename.error, 'name')}
+            required
+          />
           <ErrorMessage error={rename.error} />
           <div className="flex-row gap-2">
             <button type="submit" disabled={rename.submitting}>

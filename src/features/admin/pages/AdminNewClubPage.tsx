@@ -6,7 +6,7 @@ import { paths } from '../../../app/paths';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { EMPTY_CLUB_FORM, toClubInput } from '../../club/clubForm';
-import { ClubFields } from '../../club/components/ClubForm';
+import { ClubFields } from '../../club/components/ClubFields';
 import { adminApi, EMPTY_REPRESENTATIVE } from '../api';
 import { RepresentativeFields } from '../components/RepresentativeFields';
 

@@ -6,7 +6,7 @@ import { paths } from '../../../app/paths';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { TextField } from '../../../shared/ui/form';
+import { TextField } from '../../../shared/ui/FormFields';
 import { SignupPrompt } from '../SignupPrompt';
 import { authApi } from '../api';
 import { useAuth } from '../useAuth';
@@ -41,7 +41,9 @@ export function ChangePasswordPage() {
   return (
     <section>
       <h1>Wachtwoord wijzigen</h1>
-      {mustChange && <p>Je hebt een tijdelijk wachtwoord gekregen. Kies eerst je eigen wachtwoord.</p>}
+      {mustChange && (
+        <p>Je hebt een tijdelijk wachtwoord gekregen. Kies eerst je eigen wachtwoord.</p>
+      )}
       <form onSubmit={handleSubmit}>
         <TextField
           label="Huidig wachtwoord"
