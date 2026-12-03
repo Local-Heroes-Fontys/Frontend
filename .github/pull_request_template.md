@@ -1,37 +1,44 @@
 ## Description
-<!-- Describe concretely WHAT this PR changes and WHY. Mention the problem it solves and the approach you took. Avoid vague descriptions like "fixes" or "updates". -->
 
+<!-- WHAT this PR changes and WHY: the problem, the approach. Avoid "fixes" or "updates". -->
 
 ## Related task
-<!-- Link the task/issue this PR resolves, e.g. "Closes #12". -->
+
+<!-- The issue this PR resolves, e.g. "Closes #12". A Backend PR it depends on, if any. -->
+
 Closes #
 
 ## Type of change
+
 - [ ] New feature
 - [ ] Bug fix
 - [ ] Refactoring (no functional change)
-- [ ] Tests
+- [ ] Design / styling
 - [ ] Documentation
-- [ ] Configuration / CI
+- [ ] Configuration
+
+## BPMN step
+
+<!-- Which step of docs/flow.md this implements or changes, or "none". -->
 
 ## How has this been tested?
-<!-- Describe the tests you ran and the steps a reviewer can follow to verify the change. -->
 
+<!-- What you clicked through, as which role (see docs/contributing.md#testing-your-change). -->
 
 ## Checklist
-- [ ] The description above is concrete and explains what changed and why
-- [ ] This PR is linked to its task/issue
-- [ ] I have reviewed my own code before requesting a review
-- [ ] The project builds and runs locally without errors or new warnings
-- [ ] I have added or updated tests that cover my changes
-- [ ] All existing and new tests pass
-- [ ] I have removed debug code, commented-out code and unused imports
-- [ ] No secrets, passwords, API keys or connection strings are committed
-- [ ] Documentation (README, API docs, code comments) is updated where needed
-- [ ] My branch is up to date with `main` and has no merge conflicts
 
-## Screenshots / API examples (optional)
+- [ ] `npm run check && npm run build` pass
+- [ ] Tested by hand in the browser as every role this affects (happy path, validation, access)
+- [ ] I reviewed my own diff against `dev` with the checklist in `docs/contributing.md`
+- [ ] Types match the Backend DTOs; nothing hardcoded that the API provides
+- [ ] Every form field is `required` or `optional`, as the Backend validates it
+- [ ] All user-facing text is Dutch; code, comments and docs are English
+- [ ] No debug code, commented-out code, `.env` or personal data committed
+- [ ] `docs/flow.md` and the Status in `CLAUDE.md` are updated if the flow changed
+- [ ] My branch is up to date with `dev` and has no merge conflicts
 
+## Screenshots
+
+<!-- One per changed page. -->
 
 ## Notes for reviewers (optional)
-
