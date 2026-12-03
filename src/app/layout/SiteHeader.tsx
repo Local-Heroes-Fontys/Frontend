@@ -1,0 +1,231 @@
+import { useState } from 'react';
+import { Link, NavLink, useNavigate } from 'react-router';
+
+import type { Role } from '../../features/auth/types';
+import { useAuth } from '../../features/auth/useAuth';
+import { ArrowLink } from '../../shared/ui/ArrowLink';
+import { Wordmark } from '../../shared/ui/Wordmark';
+import { paths } from '../paths';
+
+interface NavItem {
+  to: string;
+  label: string;
+}
+
+// The four links from the homepage design. "Hoe werkt het?" is a section on the home page.
+const PUBLIC_LINKS: NavItem[] = [
+  { to: paths.home, label: 'Home' },
+  { to: paths.activities, label: 'Sporten ontdekken' },
+  { to: paths.jeugdfonds, label: 'Financiële hulp' },
+  { to: paths.howItWorks, label: 'Hoe werkt het?' },
+];
+
+const ROLE_LINKS: Record<Role, NavItem[]> = {
+  parent: [
+    { to: paths.profile, label: 'Mijn profiel en kinderen' },
+    { to: paths.myInterests, label: 'Mijn interesses' },
+    { to: paths.questionnaire, label: 'Vragenlijst Jeugdfonds' },
+  ],
+  club_representative: [
+    { to: paths.club, label: 'Clubdashboard' },
+    { to: paths.clubActivities, label: 'Mijn activiteiten' },
+    { to: paths.clubInterests, label: 'Interesse van ouders' },
+  ],
+  administrator: [
+    { to: paths.adminActivities, label: 'Activiteiten beoordelen' },
+    { to: paths.adminClubs, label: 'Clubs' },
+    { to: paths.adminParents, label: 'Ouders' },
+    { to: paths.adminSports, label: 'Sporten' },
+    { to: paths.adminFunds, label: 'Fondsen' },
+  ],
+};
+
+const ROLE_NAMES: Record<Role, string> = {
+  parent: 'Ouder',
+  club_representative: 'Club',
+  administrator: 'Beheerder',
+};
+
+const FOCUS = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent';
+
+/**
+ * The white top bar from the homepage design, on every page: wordmark, the public links, the
+ * "Bekijk sportaanbod" button and the account. A logged-in account also gets a second bar with
+ * the links for its role. Below 1024 px the links fold into a menu, so nothing overflows on a phone.
+ *
+ * `landing` keeps the temporary skeleton styles (skeleton.css) off the header.
+ */
+export function SiteHeader() {
+  const { account, logout } = useAuth();
+  const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function handleLogout() {
+    setMenuOpen(false);
+    logout();
+    navigate(paths.home);
+  }
+
+  return (
+    <header className="landing sticky top-0 z-20 border-b border-surface bg-white">
+      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:h-[102px] lg:px-8">
+        <Link
+          to={paths.home}
+          aria-label="Local Heroes, naar de homepage"
+          className={`rounded ${FOCUS}`}
+        >
+          <Wordmark variant="header" />
+        </Link>
+
+        <nav aria-label="Hoofdmenu" className="hidden lg:block">
+          <ul className="flex items-center gap-10">
+            {PUBLIC_LINKS.map((item) => (
+              <li key={item.to}>
+                <HeaderLink item={item} />
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="hidden items-center gap-6 lg:flex">
+          {account ? (
+            <AccountMenu onLogout={handleLogout} />
+          ) : (
+            <NavLink to={paths.login} className={headerLinkClass}>
+              Inloggen
+            </NavLink>
+          )}
+          <ArrowLink to={paths.activities}>Bekijk sportaanbod</ArrowLink>
+        </div>
+
+        <button
+          type="button"
+          className={`flex min-h-11 items-center gap-2 rounded-md px-3 font-semibold text-brand lg:hidden ${FOCUS}`}
+          aria-expanded={menuOpen}
+          aria-controls="mobiel-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? 'Sluiten' : 'Menu'}
+          <MenuIcon open={menuOpen} />
+        </button>
+      </div>
+
+      {menuOpen && (
+        <div id="mobiel-menu" className="border-t border-surface bg-white lg:hidden">
+          {/* Any link click closes the menu, so the next page isn't hidden behind it. */}
+          <nav
+            aria-label="Hoofdmenu"
+            className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 sm:px-6"
+            onClick={(event) => {
+              if ((event.target as HTMLElement).closest('a')) setMenuOpen(false);
+            }}
+          >
+            {PUBLIC_LINKS.map((item) => (
+              <HeaderLink key={item.to} item={item} block />
+            ))}
+            {account ? (
+              <div className="mt-3 border-t border-surface pt-3">
+                <AccountMenu onLogout={handleLogout} block />
+              </div>
+            ) : (
+              <NavLink to={paths.login} className={(state) => headerLinkClass(state, true)}>
+                Inloggen
+              </NavLink>
+            )}
+            <div className="mt-3">
+              <ArrowLink to={paths.activities} fullWidth>
+                Bekijk sportaanbod
+              </ArrowLink>
+            </div>
+          </nav>
+        </div>
+      )}
+
+      {account && (
+        <div className="bg-surface">
+          <nav
+            aria-label={`Menu voor ${ROLE_NAMES[account.role].toLowerCase()}`}
+            className="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8"
+          >
+            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+              {ROLE_LINKS[account.role].map((item) => (
+                <li key={item.to}>
+                  <HeaderLink item={item} />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+}
+
+/** The current page is underlined in orange, so you always see where you are. */
+function headerLinkClass({ isActive }: { isActive: boolean }, block = false) {
+  const layout = block ? 'flex min-h-11 items-center px-1' : 'inline-flex min-h-11 items-center';
+  const active = isActive
+    ? 'underline decoration-accent decoration-[3px] underline-offset-8'
+    : 'hover:underline hover:underline-offset-8';
+  return `${layout} ${active} rounded text-base font-medium text-brand ${FOCUS}`;
+}
+
+function HeaderLink({ item, block = false }: { item: NavItem; block?: boolean }) {
+  // A section link ("/#...") is never shown as the current page.
+  if (item.to.includes('#')) {
+    return (
+      <Link to={item.to} className={headerLinkClass({ isActive: false }, block)}>
+        {item.label}
+      </Link>
+    );
+  }
+  return (
+    <NavLink
+      to={item.to}
+      // `end` on Home, so "/" isn't marked active on every page.
+      end={item.to === paths.home}
+      className={(state) => headerLinkClass(state, block)}
+    >
+      {item.label}
+    </NavLink>
+  );
+}
+
+function AccountMenu({ onLogout, block = false }: { onLogout: () => void; block?: boolean }) {
+  const { account } = useAuth();
+  if (!account) return null;
+
+  return (
+    <div className={block ? 'flex flex-col gap-1' : 'flex items-center gap-5'}>
+      <span
+        className={`text-sm text-body ${block ? 'px-1' : 'max-w-48 truncate'}`}
+        title={account.email}
+      >
+        {ROLE_NAMES[account.role]}: {account.email}
+      </span>
+      <NavLink to={paths.changePassword} className={(state) => headerLinkClass(state, block)}>
+        Wachtwoord
+      </NavLink>
+      <button
+        type="button"
+        onClick={onLogout}
+        className={`${block ? 'flex px-1' : 'inline-flex'} min-h-11 items-center rounded text-base font-medium text-brand hover:underline hover:underline-offset-8 ${FOCUS}`}
+      >
+        Uitloggen
+      </button>
+    </div>
+  );
+}
+
+function MenuIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
+      <path
+        d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'}
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
