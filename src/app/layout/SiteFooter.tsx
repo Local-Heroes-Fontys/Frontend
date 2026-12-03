@@ -37,7 +37,7 @@ const COLUMNS = [
 export function SiteFooter() {
   return (
     <footer className="landing bg-brand-dark text-white">
-      <div className="mx-auto max-w-7xl px-4 pt-12 pb-8 sm:px-6 lg:px-8 lg:pt-14">
+      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-8 sm:px-6 lg:px-16 lg:pt-14">
         <div className="grid gap-10 md:grid-cols-[1fr_auto]">
           <div>
             <Link
