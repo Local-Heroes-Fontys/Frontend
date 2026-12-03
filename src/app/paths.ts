@@ -1,0 +1,54 @@
+// Every URL of the app in one place, so links never contain a hand-typed path.
+
+export const paths = {
+  home: '/',
+  activities: '/activiteiten',
+  activity: (id: number | string) => `/activiteiten/${id}`,
+  jeugdfonds: '/jeugdfonds',
+  questionnaire: '/jeugdfonds/vragenlijst',
+
+  login: '/inloggen',
+  signup: '/aanmelden',
+  signupChildStep: '/aanmelden/kind',
+  changePassword: '/wachtwoord',
+
+  // Parent
+  profile: '/mijn/profiel',
+  children: '/mijn/kinderen',
+  newChild: '/mijn/kinderen/nieuw',
+  editChild: (id: number | string) => `/mijn/kinderen/${id}`,
+  savedActivities: (childId: number | string) => `/mijn/kinderen/${childId}/opgeslagen`,
+  myInterests: '/mijn/interesses',
+
+  // Club representative
+  club: '/club',
+  clubActivities: '/club/activiteiten',
+  newClubActivity: '/club/activiteiten/nieuw',
+  editClubActivity: (id: number | string) => `/club/activiteiten/${id}`,
+  clubInterests: '/club/interesses',
+
+  // Administrator
+  adminClubs: '/beheer/clubs',
+  adminNewClub: '/beheer/clubs/nieuw',
+  adminClub: (id: number | string) => `/beheer/clubs/${id}`,
+  adminActivities: '/beheer/activiteiten',
+  adminActivity: (id: number | string) => `/beheer/activiteiten/${id}`,
+  adminParents: '/beheer/ouders',
+  adminFunds: '/beheer/fondsen',
+} as const;
+
+const REDIRECT_PARAM = 'terug';
+
+/** `/inloggen?terug=/activiteiten/3`: where to go after logging in or signing up. */
+export function withRedirect(path: string, back: string): string {
+  return `${path}?${REDIRECT_PARAM}=${encodeURIComponent(back)}`;
+}
+
+/**
+ * The redirect target from the URL. Only paths inside this app (starting with one "/"), so a link
+ * can't send the user to another website after logging in.
+ */
+export function readRedirect(search: URLSearchParams, fallback: string): string {
+  const target = search.get(REDIRECT_PARAM);
+  return target && target.startsWith('/') && !target.startsWith('//') ? target : fallback;
+}

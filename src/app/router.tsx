@@ -1,0 +1,86 @@
+import type { ReactNode } from 'react';
+import { createBrowserRouter } from 'react-router';
+
+import { ActivityDetailPage } from '../features/activities/pages/ActivityDetailPage';
+import { ActivityListPage } from '../features/activities/pages/ActivityListPage';
+import { AdminActivitiesPage } from '../features/admin/pages/AdminActivitiesPage';
+import { AdminActivityReviewPage } from '../features/admin/pages/AdminActivityReviewPage';
+import { AdminClubPage } from '../features/admin/pages/AdminClubPage';
+import { AdminClubsPage } from '../features/admin/pages/AdminClubsPage';
+import { AdminFundsPage } from '../features/admin/pages/AdminFundsPage';
+import { AdminNewClubPage } from '../features/admin/pages/AdminNewClubPage';
+import { AdminParentsPage } from '../features/admin/pages/AdminParentsPage';
+import { RequireRole } from '../features/auth/RequireRole';
+import { ChangePasswordPage } from '../features/auth/pages/ChangePasswordPage';
+import { LoginPage } from '../features/auth/pages/LoginPage';
+import { SignupPage } from '../features/auth/pages/SignupPage';
+import type { Role } from '../features/auth/types';
+import { ChildEditorPage } from '../features/children/pages/ChildEditorPage';
+import { ChildrenPage } from '../features/children/pages/ChildrenPage';
+import { SignupChildStepPage } from '../features/children/pages/SignupChildStepPage';
+import { ClubActivityEditorPage } from '../features/club/pages/ClubActivityEditorPage';
+import { ClubDashboardPage } from '../features/club/pages/ClubDashboardPage';
+import { OwnActivitiesPage } from '../features/club/pages/OwnActivitiesPage';
+import { QuestionnairePage } from '../features/eligibility/pages/QuestionnairePage';
+import { JeugdfondsInfoPage } from '../features/funds/pages/JeugdfondsInfoPage';
+import { HomePage } from '../features/home/pages/HomePage';
+import { ClubInterestsPage } from '../features/interests/pages/ClubInterestsPage';
+import { MyInterestsPage } from '../features/interests/pages/MyInterestsPage';
+import { ProfilePage } from '../features/profile/pages/ProfilePage';
+import { SavedActivitiesPage } from '../features/savedActivities/pages/SavedActivitiesPage';
+import { AppLayout } from './layout/AppLayout';
+import { paths } from './paths';
+
+const ANY_ACCOUNT: Role[] = ['parent', 'club_representative', 'administrator'];
+
+/** A route that only some roles may open; the Backend checks the same on every request. */
+function only(roles: Role[], page: ReactNode) {
+  return <RequireRole roles={roles}>{page}</RequireRole>;
+}
+const parent = (page: ReactNode) => only(['parent'], page);
+const club = (page: ReactNode) => only(['club_representative'], page);
+const admin = (page: ReactNode) => only(['administrator'], page);
+
+export const router = createBrowserRouter([
+  {
+    element: <AppLayout />,
+    children: [
+      // Public: a visitor can browse (with a preview of the activity list) and read about help.
+      { path: paths.home, element: <HomePage /> },
+      { path: paths.activities, element: <ActivityListPage /> },
+      { path: paths.jeugdfonds, element: <JeugdfondsInfoPage /> },
+      { path: paths.login, element: <LoginPage /> },
+      { path: paths.signup, element: <SignupPage /> },
+      // Guards itself (see the page), so a temporary password doesn't loop back to it.
+      { path: paths.changePassword, element: <ChangePasswordPage /> },
+
+      // Details need a login (BPMN: "Please sign up first").
+      { path: paths.activity(':id'), element: only(ANY_ACCOUNT, <ActivityDetailPage />) },
+
+      { path: paths.signupChildStep, element: parent(<SignupChildStepPage />) },
+      { path: paths.questionnaire, element: parent(<QuestionnairePage />) },
+      { path: paths.profile, element: parent(<ProfilePage />) },
+      { path: paths.children, element: parent(<ChildrenPage />) },
+      { path: paths.newChild, element: parent(<ChildEditorPage />) },
+      { path: paths.editChild(':id'), element: parent(<ChildEditorPage />) },
+      { path: paths.savedActivities(':childId'), element: parent(<SavedActivitiesPage />) },
+      { path: paths.myInterests, element: parent(<MyInterestsPage />) },
+
+      { path: paths.club, element: club(<ClubDashboardPage />) },
+      { path: paths.clubActivities, element: club(<OwnActivitiesPage />) },
+      { path: paths.newClubActivity, element: club(<ClubActivityEditorPage />) },
+      { path: paths.editClubActivity(':id'), element: club(<ClubActivityEditorPage />) },
+      { path: paths.clubInterests, element: club(<ClubInterestsPage />) },
+
+      { path: paths.adminActivities, element: admin(<AdminActivitiesPage />) },
+      { path: paths.adminActivity(':id'), element: admin(<AdminActivityReviewPage />) },
+      { path: paths.adminClubs, element: admin(<AdminClubsPage />) },
+      { path: paths.adminNewClub, element: admin(<AdminNewClubPage />) },
+      { path: paths.adminClub(':id'), element: admin(<AdminClubPage />) },
+      { path: paths.adminParents, element: admin(<AdminParentsPage />) },
+      { path: paths.adminFunds, element: admin(<AdminFundsPage />) },
+
+      { path: '*', element: <p>Deze pagina bestaat niet.</p> },
+    ],
+  },
+]);

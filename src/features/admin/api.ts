@@ -1,0 +1,80 @@
+import { http } from '../../shared/api/httpClient';
+import type { PaginatedResponse } from '../../shared/api/types';
+import type { Activity, ApprovalStatus } from '../activities/types';
+import type { Club, ClubInput } from '../club/api';
+
+// Mirrors Backend src/types/clubs.types.ts and parents.types.ts. Everything here needs an
+// administrator token (Backend docs/admin.md).
+
+/** Clubs have no NEEDS_CHANGES; that decision exists only for activities. */
+export type ClubApprovalStatus = Exclude<ApprovalStatus, 'NEEDS_CHANGES'>;
+
+export interface NewRepresentativeInput {
+  name: string;
+  email: string;
+  /** Passed on to the representative, who must replace it at the first login. */
+  temporaryPassword: string;
+}
+
+export const EMPTY_REPRESENTATIVE: NewRepresentativeInput = {
+  name: '',
+  email: '',
+  temporaryPassword: '',
+};
+
+export interface Representative {
+  id: number;
+  name: string;
+  email: string;
+  mustChangePassword: boolean;
+}
+
+export interface CreateClubResponse {
+  club: Club;
+  representative: Representative;
+}
+
+export type ActivityDecision = 'APPROVED' | 'REJECTED' | 'NEEDS_CHANGES';
+
+export interface ActivityReviewInput {
+  approvalStatus: ActivityDecision;
+  /** Required with NEEDS_CHANGES, optional with REJECTED, must be null with APPROVED. */
+  reviewNote: string | null;
+}
+
+export interface AdminParent {
+  id: number;
+  email: string;
+  createdAt: string;
+  blocked: boolean;
+}
+
+export interface AdminParentFilters {
+  email?: string;
+  blocked?: boolean;
+  page?: number;
+}
+
+export const adminApi = {
+  listClubs: (query: { approvalStatus?: ClubApprovalStatus; page?: number }) =>
+    http.get<PaginatedResponse<Club>>('/admin/clubs', query),
+  getClub: (id: number) => http.get<Club>(`/admin/clubs/${id}`),
+  /** The club is APPROVED at once and gets its first representative. */
+  createClub: (club: ClubInput, representative: NewRepresentativeInput) =>
+    http.post<CreateClubResponse>('/admin/clubs', { club, representative }),
+  addRepresentative: (clubId: number, input: NewRepresentativeInput) =>
+    http.post<Representative>(`/admin/clubs/${clubId}/representatives`, input),
+  setClubBlocked: (id: number, blocked: boolean) =>
+    http.put<Club>(`/admin/clubs/${id}/blocked`, { blocked }),
+
+  listActivities: (query: { approvalStatus?: ApprovalStatus; page?: number }) =>
+    http.get<PaginatedResponse<Activity>>('/admin/activities', query),
+  getActivity: (id: number) => http.get<Activity>(`/admin/activities/${id}`),
+  reviewActivity: (id: number, input: ActivityReviewInput) =>
+    http.put<Activity>(`/admin/activities/${id}/approval-status`, input),
+
+  listParents: (filters: AdminParentFilters) =>
+    http.get<PaginatedResponse<AdminParent>>('/admin/parents', { ...filters }),
+  setParentBlocked: (id: number, blocked: boolean) =>
+    http.put<AdminParent>(`/admin/parents/${id}/blocked`, { blocked }),
+};

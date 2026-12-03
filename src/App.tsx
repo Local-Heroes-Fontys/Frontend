@@ -1,25 +1,12 @@
-import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import About from './components/About'
-import Steps from './components/Steps'
-import Financial from './components/Financial'
-import Sports from './components/Sports'
-import CallToAction from './components/CallToAction'
-import Footer from './components/Footer'
+import { RouterProvider } from 'react-router';
+
+import { router } from './app/router';
+import { AuthProvider } from './features/auth/AuthProvider';
 
 export default function App() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Steps />
-        <Financial />
-        <Sports />
-        <CallToAction />
-      </main>
-      <Footer />
-    </>
-  )
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
+  );
 }
