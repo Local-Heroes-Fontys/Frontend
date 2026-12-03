@@ -1,49 +1,78 @@
-const sports = [
-  { label: 'Teamsport', title: 'Voetbal', cta: 'Bekijk voetbal' },
-  { label: 'Watersport', title: 'Zwemmen', cta: 'Bekijk zwemmen' },
-  { label: 'Kunst & Beweging', title: 'Dansen', cta: 'Bekijk dansen' },
-];
+import { Link } from 'react-router';
 
+import { paths } from '../../../../app/paths';
+import { ArrowIcon, ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { AsyncContent } from '../../../../shared/ui/AsyncContent';
+import { useSports } from '../../../sports/api';
+import { SectionHeading } from './SectionHeading';
+
+// The design shows three cards; more would make the home page long. The rest is one click away.
+const MAX_CARDS = 6;
+
+/**
+ * "Welke sport past bij jouw kind?": the sports come from the API (administrators manage them),
+ * and each card opens the activity list filtered on that sport. The design's photos, categories
+ * ("Teamsport") and descriptions are not in the API, so the cards show the name only.
+ */
 export function SportsSection() {
+  const sports = useSports();
+
   return (
-    <section className="py-20 bg-surface">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-4">
-          03 — Onze sporten
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-brand tracking-tight mb-2">
-          {/* Heading placeholder */}
-          &nbsp;
-        </h2>
-        <p className="text-base mb-12 max-w-lg leading-relaxed">
-          {/* Subtitle placeholder */}
-          &nbsp;
+    <section id="sporten" aria-labelledby="sporten-titel" className="scroll-mt-28 bg-white">
+      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-16 lg:py-20">
+        <SectionHeading
+          id="sporten-titel"
+          label="03 — Ontdek sporten"
+          title="Welke sport past bij jouw kind?"
+        />
+        <p className="mt-6 max-w-[37rem] text-lg leading-relaxed text-body">
+          Van voetbal tot zwemmen en van dansen tot andere leuke activiteiten. Ontdek wat er
+          mogelijk is bij jou in de buurt.
         </p>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {sports.map((sport) => (
-            <div key={sport.title} className="bg-white rounded-2xl overflow-hidden">
-              <div className="bg-surface aspect-[4/3] flex items-center justify-center text-muted text-sm">
-                [Afbeelding]
-              </div>
-              <div className="p-6">
-                <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-1">
-                  {sport.label}
+        <div className="mt-10 text-body">
+          <AsyncContent state={sports}>
+            {(list) =>
+              list.length === 0 ? (
+                <p className="text-lg">
+                  Er staan nog geen sporten online.{' '}
+                  <Link to={paths.activities} className="font-semibold text-brand underline">
+                    Bekijk alle activiteiten
+                  </Link>
                 </p>
-                <h3 className="text-xl font-bold text-brand mb-2">{sport.title}</h3>
-                <p className="text-sm text-body mb-4 leading-relaxed">
-                  {/* Description placeholder */}
-                  &nbsp;
-                </p>
-                <a
-                  href="#"
-                  className="bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2 transition-colors"
-                >
-                  {sport.cta} &rarr;
-                </a>
-              </div>
-            </div>
-          ))}
+              ) : (
+                <>
+                  <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                    {list.slice(0, MAX_CARDS).map((sport) => (
+                      <li
+                        key={sport.id}
+                        className="relative flex flex-col rounded-tl-[28px] rounded-br-[28px] bg-surface p-6"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="absolute top-0 left-6 h-1.5 w-12 bg-accent"
+                        />
+                        <h3 className="mt-3 text-[27px] leading-tight font-bold text-brand">
+                          {sport.name}
+                        </h3>
+                        <div className="mt-6">
+                          <ArrowLink to={paths.activitiesForSport(sport.id)} variant="brand">
+                            Bekijk {sport.name.toLowerCase()}
+                          </ArrowLink>
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                  <Link
+                    to={paths.activities}
+                    className="mt-8 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-brand hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                  >
+                    Bekijk alle sportactiviteiten <ArrowIcon />
+                  </Link>
+                </>
+              )
+            }
+          </AsyncContent>
         </div>
       </div>
     </section>
