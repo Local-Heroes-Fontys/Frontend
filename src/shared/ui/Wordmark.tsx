@@ -1,25 +1,28 @@
 interface Props {
-  /** `header`: blue on white. `footer`: white on deep navy, with the orange line under it. */
+  /** `header`: blue on white, 29 px. `footer`: white on deep navy, 41 px. */
   variant: 'header' | 'footer';
 }
 
-/** The Local Heroes wordmark from the brand guide: Outfit Black, two stacked lowercase lines. */
+const VARIANTS = {
+  header: 'text-[29px] text-brand',
+  footer: 'text-[41px] text-white',
+};
+
+/**
+ * The Local Heroes wordmark from the brand guide: Outfit Black, two stacked lowercase lines, with
+ * the orange line under "heroes". The line is sized in `em`, so it keeps the same proportions at
+ * every size.
+ */
 export function Wordmark({ variant }: Props) {
-  if (variant === 'header') {
-    return (
-      <span className="block text-[29px] leading-[0.9] font-black tracking-tight text-brand">
-        local
-        <br />
-        heroes.
-      </span>
-    );
-  }
   return (
-    <span className="block text-[41px] leading-[0.9] font-black tracking-tight text-white">
+    <span className={`block leading-[0.9] font-black tracking-tight ${VARIANTS[variant]}`}>
       local
       <br />
       heroes.
-      <span aria-hidden="true" className="mt-2 block h-1 w-[70px] rounded-full bg-accent" />
+      <span
+        aria-hidden="true"
+        className="mt-[0.2em] block h-[0.1em] w-[1.7em] rounded-full bg-accent"
+      />
     </span>
   );
 }
