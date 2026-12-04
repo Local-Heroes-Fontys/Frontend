@@ -1,8 +1,10 @@
 import { Link } from 'react-router';
 
 import { paths } from '../../../../app/paths';
-import { ArrowIcon, ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { ArrowTextLink } from '../../../../shared/ui/ArrowTextLink';
 import { AsyncContent } from '../../../../shared/ui/AsyncContent';
+import { BrandCard } from '../../../../shared/ui/BrandCard';
 import { useSports } from '../../../sports/api';
 import { SectionHeading } from './SectionHeading';
 
@@ -45,14 +47,7 @@ export function SportsSection() {
                 <>
                   <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
                     {list.slice(0, MAX_CARDS).map((sport) => (
-                      <li
-                        key={sport.id}
-                        className="relative flex flex-col rounded-tl-[28px] rounded-br-[28px] bg-surface p-6"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="absolute top-0 left-6 h-1.5 w-12 bg-accent"
-                        />
+                      <BrandCard key={sport.id} tone="surface">
                         <h3 className="mt-3 text-card-title leading-tight font-bold text-brand">
                           {sport.name}
                         </h3>
@@ -61,15 +56,14 @@ export function SportsSection() {
                             Bekijk {sport.name}
                           </ArrowLink>
                         </div>
-                      </li>
+                      </BrandCard>
                     ))}
                   </ul>
-                  <Link
-                    to={paths.activities}
-                    className="mt-8 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-brand hover:underline focus-ring"
-                  >
-                    Bekijk alle sportactiviteiten <ArrowIcon />
-                  </Link>
+                  <div className="mt-8">
+                    <ArrowTextLink to={paths.activities}>
+                      Bekijk alle sportactiviteiten
+                    </ArrowTextLink>
+                  </div>
                 </>
               )
             }

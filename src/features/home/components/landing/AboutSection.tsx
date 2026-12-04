@@ -1,7 +1,5 @@
-import { Link } from 'react-router';
-
 import { paths } from '../../../../app/paths';
-import { ArrowIcon } from '../../../../shared/ui/ArrowLink';
+import { ArrowTextLink } from '../../../../shared/ui/ArrowTextLink';
 import { SectionHeading } from './SectionHeading';
 
 /** Why Local Heroes exists, in two short paragraphs for parents. */
@@ -24,12 +22,9 @@ export function AboutSection() {
             Local Heroes helpt ouders om sportactiviteiten te ontdekken en inzicht te krijgen in de
             kosten en beschikbare ondersteuning.
           </p>
-          <Link
-            to={paths.howItWorks}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded font-semibold text-brand hover:underline focus-ring"
-          >
-            Ontdek hoe Local Heroes werkt <ArrowIcon />
-          </Link>
+          <div>
+            <ArrowTextLink to={paths.howItWorks}>Ontdek hoe Local Heroes werkt</ArrowTextLink>
+          </div>
         </div>
       </div>
     </section>

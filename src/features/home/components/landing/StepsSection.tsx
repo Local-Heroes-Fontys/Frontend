@@ -1,5 +1,6 @@
 import { paths } from '../../../../app/paths';
 import { ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { BrandCard } from '../../../../shared/ui/BrandCard';
 import { useAuth } from '../../../auth/useAuth';
 import { SectionHeading } from './SectionHeading';
 
@@ -42,14 +43,7 @@ export function StepsSection() {
         />
         <ol className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
           {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className={`relative flex flex-col rounded-tl-[28px] rounded-br-[28px] p-6 text-white lg:p-7 ${index === 1 ? 'bg-brand-card' : 'bg-brand'}`}
-            >
-              <span
-                aria-hidden="true"
-                className="absolute top-0 left-6 h-1.5 w-[70px] bg-accent lg:left-7"
-              />
+            <BrandCard key={step.title} tone={index === 1 ? 'brand-card' : 'brand'}>
               <span className="mt-4 inline-flex size-9 items-center justify-center self-start rounded-md rounded-br-xl bg-accent text-sm font-semibold text-brand-dark">
                 <span className="sr-only">Stap </span>0{index + 1}
               </span>
@@ -58,7 +52,7 @@ export function StepsSection() {
               <ArrowLink to={step.link.to} fullWidth>
                 {step.link.label}
               </ArrowLink>
-            </li>
+            </BrandCard>
           ))}
         </ol>
       </div>

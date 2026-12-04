@@ -1,7 +1,6 @@
-import { Link } from 'react-router';
-
 import { paths } from '../../../../app/paths';
-import { ArrowIcon, ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { ArrowTextLink } from '../../../../shared/ui/ArrowTextLink';
 import heroPhoto from '../../assets/hero-kids-playing.jpg';
 
 /**
@@ -28,12 +27,9 @@ export function HeroSection() {
           </p>
           <div className="mt-10 flex flex-col items-start gap-6">
             <ArrowLink to={paths.activities}>Ontdek sportactiviteiten</ArrowLink>
-            <Link
-              to={paths.jeugdfonds}
-              className="inline-flex min-h-11 items-center gap-2 rounded font-medium text-white hover:underline focus-ring"
-            >
-              Bekijk welke financiële hulp er is <ArrowIcon />
-            </Link>
+            <ArrowTextLink to={paths.jeugdfonds} tone="light">
+              Bekijk welke financiële hulp er is
+            </ArrowTextLink>
           </div>
         </div>
 
