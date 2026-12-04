@@ -6,7 +6,8 @@ import { AsyncContent } from '../../../../shared/ui/AsyncContent';
 import { useSports } from '../../../sports/api';
 import { SectionHeading } from './SectionHeading';
 
-// The design shows three cards; more would make the home page long. The rest is one click away.
+// At most two rows of three cards (the design shows one row), so the home page stays short.
+// The rest is one click away via "Bekijk alle sportactiviteiten".
 const MAX_CARDS = 6;
 
 /**
@@ -57,7 +58,7 @@ export function SportsSection() {
                         </h3>
                         <div className="mt-6">
                           <ArrowLink to={paths.activitiesForSport(sport.id)} variant="brand">
-                            Bekijk {sport.name.toLowerCase()}
+                            Bekijk {sport.name}
                           </ArrowLink>
                         </div>
                       </li>
