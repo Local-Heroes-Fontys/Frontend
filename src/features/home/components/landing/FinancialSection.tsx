@@ -1,39 +1,45 @@
+import { paths } from '../../../../app/paths';
+import { ArrowLink } from '../../../../shared/ui/ArrowLink';
+import financialPhoto from '../../assets/parent-child-high-five.jpg';
+import { SectionHeading } from './SectionHeading';
+
+/**
+ * Financial help, in a calm tone: the stakeholder asked to lower the shame of asking for help.
+ * We only name the Jeugdfonds Sport & Cultuur, because that is the one fund in scope (the design's
+ * "Meedoenbijdrage" is out of scope, so it is left out).
+ */
 export function FinancialSection() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="bg-surface rounded-2xl aspect-[4/3] flex items-center justify-center text-muted text-sm">
-            [Afbeelding]
-          </div>
-
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-4">
-              Financiele ondersteuning
+    <section aria-labelledby="hulp-titel" className="bg-brand-dark text-white">
+      <div className="page-container grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,548px)_1fr] lg:gap-20 lg:py-12">
+        <img
+          src={financialPhoto}
+          alt="Een moeder geeft haar dochter een high five op het sportveld; het meisje houdt een bal vast."
+          width={512}
+          height={545}
+          loading="lazy"
+          className="aspect-[548/580] w-full rounded-tl-[60px] rounded-br-[60px] object-cover"
+        />
+        <div>
+          <SectionHeading
+            id="hulp-titel"
+            label="Financiële ondersteuning"
+            title="Sporten hoeft niet onbetaalbaar te zijn."
+            tone="light"
+          />
+          <div className="mt-8 flex max-w-[37rem] flex-col gap-6 text-lg leading-relaxed">
+            <p>Wil je jouw kind laten sporten, maar maak je je zorgen over de kosten?</p>
+            <p>
+              Er zijn mogelijkheden voor financiële ondersteuning, zoals het Jeugdfonds Sport &amp;
+              Cultuur.
             </p>
-            <h2 className="text-3xl md:text-4xl font-bold text-brand leading-tight tracking-tight mb-6">
-              {/* Heading placeholder */}
-              &nbsp;
-            </h2>
-            <div className="space-y-4 mb-8">
-              <p className="text-base leading-relaxed">
-                {/* Body text placeholder */}
-                &nbsp;
-              </p>
-              <p className="text-base leading-relaxed">
-                {/* Body text placeholder */}
-                &nbsp;
-              </p>
-            </div>
-            <a
-              href="#"
-              className="bg-accent hover:bg-accent-hover text-brand-dark font-semibold px-6 py-3 rounded-full inline-flex items-center gap-2 transition-colors"
-            >
-              Ontdek financiele hulp
-              <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">
-                &rarr;
-              </span>
-            </a>
+            <p>
+              Local Heroes helpt je ontdekken welke ondersteuning er mogelijk is en waar je meer
+              informatie kunt vinden.
+            </p>
+          </div>
+          <div className="mt-10">
+            <ArrowLink to={paths.jeugdfonds}>Ontdek financiële hulp</ArrowLink>
           </div>
         </div>
       </div>

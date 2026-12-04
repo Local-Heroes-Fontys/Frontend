@@ -219,7 +219,7 @@ Then register it in `app/router.tsx`, wrapped for the role that may open it:
 ```
 
 - Every page starts with one `<h1>`.
-- A page the role opens often gets a link in `ROLE_LINKS` in `app/layout/AppLayout.tsx`.
+- A page the role opens often gets a link in `ROLE_LINKS` in `app/layout/SiteHeader.tsx`.
 - Public routes (no wrapper) only when the Backend endpoint is public too.
 
 ## 6. Labels for enum values (rule 11)

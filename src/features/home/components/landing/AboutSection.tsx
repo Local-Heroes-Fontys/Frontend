@@ -1,32 +1,29 @@
+import { paths } from '../../../../app/paths';
+import { ArrowTextLink } from '../../../../shared/ui/ArrowTextLink';
+import { SectionHeading } from './SectionHeading';
+
+/** Why Local Heroes exists, in two short paragraphs for parents. */
 export function AboutSection() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-7xl mx-auto px-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-muted mb-4">
-          01 — Waarom Local Heroes?
-        </p>
-
-        <div className="grid md:grid-cols-2 gap-12 items-start">
+    <section aria-labelledby="waarom-titel" className="bg-white">
+      <div className="page-container grid gap-8 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <SectionHeading
+          id="waarom-titel"
+          label="01 — Waarom Local Heroes?"
+          title="Ieder kind verdient de kans om te sporten."
+          underline
+        />
+        <div className="flex flex-col gap-6 text-lg leading-relaxed text-body lg:pt-3">
+          <p>
+            Sporten helpt kinderen om nieuwe vrienden te maken, zelfvertrouwen op te bouwen en
+            gezond te blijven. Toch is deelnemen niet voor ieder gezin vanzelfsprekend.
+          </p>
+          <p>
+            Local Heroes helpt ouders om sportactiviteiten te ontdekken en inzicht te krijgen in de
+            kosten en beschikbare ondersteuning.
+          </p>
           <div>
-            <h2 className="text-3xl md:text-4xl font-bold text-brand leading-tight tracking-tight mb-4">
-              {/* Heading placeholder */}
-              &nbsp;
-            </h2>
-            <div className="w-16 h-1 bg-accent rounded"></div>
-          </div>
-
-          <div className="space-y-4">
-            <p className="text-base leading-relaxed">
-              {/* Body text placeholder */}
-              &nbsp;
-            </p>
-            <p className="text-base leading-relaxed">
-              {/* Body text placeholder */}
-              &nbsp;
-            </p>
-            <a href="#" className="text-brand font-semibold hover:underline inline-block mt-2">
-              Ontdek hoe Local Heroes werkt &rarr;
-            </a>
+            <ArrowTextLink to={paths.howItWorks}>Ontdek hoe Local Heroes werkt</ArrowTextLink>
           </div>
         </div>
       </div>

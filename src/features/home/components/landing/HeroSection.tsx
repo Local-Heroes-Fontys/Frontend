@@ -1,52 +1,58 @@
+import { paths } from '../../../../app/paths';
+import { ArrowLink } from '../../../../shared/ui/ArrowLink';
+import { ArrowTextLink } from '../../../../shared/ui/ArrowTextLink';
+import heroPhoto from '../../assets/hero-kids-playing.jpg';
+
+/**
+ * BPMN process 1, the start: the two ways in are "Ontdek sportactiviteiten" (explore activities)
+ * and "Bekijk welke financiële hulp er is" (Jeugdfonds info). Browsing works without an account.
+ */
 export function HeroSection() {
   return (
-    <section className="bg-brand text-white">
-      <div className="max-w-7xl mx-auto px-6 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent mb-4">
-            Sport ontdekken. Kosten bekijken. Hulp vinden.
+    <section aria-labelledby="hero-titel" className="bg-brand text-white">
+      <div className="page-container grid gap-10 py-12 md:py-16 lg:grid-cols-[1fr_minmax(0,612px)] lg:gap-16 lg:py-8">
+        <div className="flex flex-col justify-center lg:py-12">
+          <p className="mb-6 text-label font-semibold tracking-wide uppercase">
+            Sport ontdekken. Kosten begrijpen. Hulp vinden.
           </p>
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight mb-6 tracking-tight">
-            {/* Heading placeholder */}
-            &nbsp;
+          <h1
+            id="hero-titel"
+            className="text-[clamp(3rem,7vw,5.5rem)] leading-[0.95] font-black tracking-[-0.03em]"
+          >
+            Een sport voor ieder kind.
           </h1>
-          <p className="text-base text-muted mb-8 max-w-md leading-relaxed">
-            {/* Subtitle placeholder */}
-            &nbsp;
+          <p className="mt-8 max-w-[37rem] text-lg leading-relaxed md:text-xl">
+            Ontdek sportactiviteiten bij jou in de buurt. Bekijk wat het kost en welke financiële
+            hulp beschikbaar is. Zo wordt sporten toegankelijk voor ieder kind.
           </p>
-          <div className="flex flex-col sm:flex-row items-start gap-4">
-            <a
-              href="#"
-              className="bg-accent hover:bg-accent-hover text-brand-dark font-semibold px-6 py-3 rounded-full flex items-center gap-2 transition-colors"
-            >
-              Ontdek sportactiviteiten
-              <span className="bg-brand-dark text-white rounded-full w-7 h-7 flex items-center justify-center text-sm">
-                &rarr;
-              </span>
-            </a>
-            <a href="#" className="text-muted hover:text-white text-sm font-medium">
-              Bekijk welke financiele hulp er is &rarr;
-            </a>
+          <div className="mt-10 flex flex-col items-start gap-6">
+            <ArrowLink to={paths.activities}>Ontdek sportactiviteiten</ArrowLink>
+            <ArrowTextLink to={paths.jeugdfonds} tone="light">
+              Bekijk welke financiële hulp er is
+            </ArrowTextLink>
           </div>
         </div>
 
-        <div className="relative">
-          <div className="bg-brand-dark/30 rounded-2xl aspect-[4/3] flex items-center justify-center text-muted text-sm">
-            [Hero afbeelding]
+        <figure>
+          <div className="relative">
+            <img
+              src={heroPhoto}
+              alt="Vier lachende kinderen rennen achter een bal aan op een grasveld in de wijk."
+              width={1200}
+              height={854}
+              className="aspect-[612/592] w-full rounded-tl-[60px] object-cover object-[30%_center] lg:rounded-tl-[80px]"
+            />
+            <div className="absolute right-0 bottom-0 w-[min(80%,318px)] rounded-br-[28px] bg-accent p-5 text-brand-dark md:p-6">
+              <p className="text-xs font-semibold tracking-wide uppercase">Sporten voor iedereen</p>
+              <p className="mt-2 text-xl leading-tight font-bold md:text-[25px]">
+                Ontdek wat er mogelijk is bij jou in de buurt.
+              </p>
+            </div>
           </div>
-          <div className="absolute bottom-4 right-4 bg-white text-brand rounded-xl p-4 shadow-lg max-w-[200px]">
-            <p className="text-xs font-semibold text-accent uppercase mb-1">
-              Sporten voor kinderen
-            </p>
-            <p className="text-sm font-bold text-brand">&nbsp;</p>
-          </div>
-        </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 pb-6">
-        <p className="text-xs font-semibold text-muted uppercase tracking-widest">
-          Ontdekken kan zonder account
-        </p>
+          <figcaption className="mt-6 text-label font-medium tracking-wide uppercase">
+            Ontdekken kan zonder account
+          </figcaption>
+        </figure>
       </div>
     </section>
   );

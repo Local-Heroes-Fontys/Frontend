@@ -32,7 +32,9 @@ It is a Fontys group project, so several developers work here, some new to the s
 Last updated: 3 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
-  - Home with the two start buttons, activity list (visitor preview of 2 + sign-up pop-up, filters
+  - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
+    how it works, financial help, sports from the API), and the brand header and footer on every
+    page. Activity list (visitor preview of 2 + sign-up pop-up, filters
     in the URL, "for this child" filter), activity details with costs.
   - Sign-up (email + password, then optionally a child), one login for every role, password change
     (forced for a temporary password).
@@ -46,9 +48,10 @@ Last updated: 3 Dec 2026. `dev` is the stable branch; feature branches are compa
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).
-  - The real design: the design team replaces `skeleton.css` and styles `shared/ui`. The landing
-    sections on the home page are theirs and still contain placeholder text and a fixed list of
-    sports (`SportsSection`), not data from the API.
+  - The real design for the other pages: the design team replaces `skeleton.css` and styles
+    `shared/ui`. The header and footer are done (`app/layout/SiteHeader.tsx`, `SiteFooter.tsx`).
+  - Footer links from the design that have no page yet (sports clubs, FAQ, about, contact, privacy
+    statement, accessibility) are left out until those pages exist.
   - Texts still marked `TODO`: the Jeugdfonds information and the privacy statement at sign-up.
   - Missing in the Backend too: notifications, forgotten password, keeping the old version of an
     edited activity.
@@ -75,12 +78,14 @@ without the team agreeing first. The existing helpers cover what the app needs.
 ```text
 src/
   main.tsx              Entry point: renders <App /> into index.html
-  index.css             Tailwind import, theme colours, font
+  index.css             Tailwind import, theme colours and type sizes, font, and the shared
+                        utilities `focus-ring` and `page-container`
   app/                  Wiring the app together (no feature logic)
     App.tsx             AuthProvider + RouterProvider
     router.tsx          Every route, and which role may open it
     paths.ts            Every URL of the app (never type a path by hand)
-    layout/             AppLayout (top bar, role links), RouteErrorPage, skeleton.css
+    layout/             AppLayout, SiteHeader (brand top bar, role links), SiteFooter,
+                        RouteErrorPage, skeleton.css
   features/<feature>/   One folder per feature, named like the Backend's feature (camelCase)
     api.ts              The feature's requests and the DTO types (mirror the Backend)
     types.ts            Only when the types are large or used by many features (activities, auth)
@@ -93,7 +98,8 @@ src/
     hooks/              useAsync (load data), useSubmit (forms and buttons)
     lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,
-                        PaginationControls
+                        PaginationControls, ArrowLink (brand button link), ArrowTextLink (text
+                        link with an arrow), BrandCard (card with the orange tab), Wordmark (logo)
 docs/                   Architecture, the BPMN flow, how to add a feature, contributing
 ```
 
