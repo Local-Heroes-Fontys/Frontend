@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 
-import type { Role } from '../../features/auth/types';
+import type { Account, Role } from '../../features/auth/types';
 import { useAuth } from '../../features/auth/useAuth';
 import { ArrowLink } from '../../shared/ui/ArrowLink';
 import { Wordmark } from '../../shared/ui/Wordmark';
@@ -92,7 +92,7 @@ export function SiteHeader() {
 
         <div className="hidden items-center gap-6 lg:flex">
           {account ? (
-            <AccountMenu onLogout={handleLogout} />
+            <AccountMenu account={account} onLogout={handleLogout} />
           ) : (
             <NavLink to={paths.login} className={headerLinkClass}>
               Inloggen
@@ -124,7 +124,7 @@ export function SiteHeader() {
             ))}
             {account ? (
               <div className="mt-3 border-t border-surface pt-3">
-                <AccountMenu onLogout={handleLogout} block />
+                <AccountMenu account={account} onLogout={handleLogout} block />
               </div>
             ) : (
               <NavLink to={paths.login} className={(state) => headerLinkClass(state, true)}>
@@ -190,10 +190,15 @@ function HeaderLink({ item, block = false }: { item: NavItem; block?: boolean })
   );
 }
 
-function AccountMenu({ onLogout, block = false }: { onLogout: () => void; block?: boolean }) {
-  const { account } = useAuth();
-  if (!account) return null;
-
+function AccountMenu({
+  account,
+  onLogout,
+  block = false,
+}: {
+  account: Account;
+  onLogout: () => void;
+  block?: boolean;
+}) {
   return (
     <div className={block ? 'flex flex-col gap-1' : 'flex items-center gap-5'}>
       <span
