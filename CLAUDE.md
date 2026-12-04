@@ -78,7 +78,8 @@ without the team agreeing first. The existing helpers cover what the app needs.
 ```text
 src/
   main.tsx              Entry point: renders <App /> into index.html
-  index.css             Tailwind import, theme colours, font
+  index.css             Tailwind import, theme colours and type sizes, font, and the shared
+                        utilities `focus-ring` and `page-container`
   app/                  Wiring the app together (no feature logic)
     App.tsx             AuthProvider + RouterProvider
     router.tsx          Every route, and which role may open it
@@ -97,7 +98,8 @@ src/
     hooks/              useAsync (load data), useSubmit (forms and buttons)
     lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,
-                        PaginationControls, ArrowLink (brand button link), Wordmark (logo)
+                        PaginationControls, ArrowLink (brand button link), ArrowTextLink (text
+                        link with an arrow), BrandCard (card with the orange tab), Wordmark (logo)
 docs/                   Architecture, the BPMN flow, how to add a feature, contributing
 ```
 
