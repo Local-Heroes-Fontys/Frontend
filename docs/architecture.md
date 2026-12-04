@@ -82,8 +82,11 @@ Response shapes follow the Backend: simple lists are `ListResponse<T>` (`{ data 
   - another role sees "Deze pagina is niet voor jouw account".
 - **This is only about what to show.** The Backend checks every request itself; never rely on the
   frontend to protect data.
-- **`AppLayout`** is the frame of every page: the public links, the links of the logged-in role
-  (`ROLE_LINKS`), the account and logout. A new page for a role usually gets a link there.
+- **`AppLayout`** is the frame of every page: `SiteHeader`, the page, and `SiteFooter`.
+  - **`SiteHeader`** has the public links, the links of the logged-in role (`ROLE_LINKS`), the
+    account and logout. A new page for a role usually gets a link there.
+  - **`SiteFooter`** links only to pages that exist and that the account may open; add a link
+    there when a new public page is built.
 - **`RouteErrorPage`** replaces a crashed page with a plain message (and recognises the crash that
   browser translation causes).
 
@@ -144,13 +147,19 @@ converted once when the form is submitted.
   type error.
 - Status badges: `ApprovalBadge`, `InterestBadge`, `BlockedBadge` in `shared/ui/StatusBadge.tsx`.
 
-## Styling, in three layers
+## Styling, in layers
 
-| Layer                                | Who owns it            | What it is                                                                                                |
-| ------------------------------------ | ---------------------- | --------------------------------------------------------------------------------------------------------- |
-| `app/layout/skeleton.css`            | Developers (temporary) | Greys-only look for plain elements inside `.skeleton`: cards, forms, buttons, lists, errors               |
-| `shared/ui` (`Card`, badges, fields) | Developers → design    | The building blocks; the design team restyles them here once                                              |
-| `features/home/components/landing/`  | Design team            | The landing sections, with the brand colours from `index.css`; `.landing` keeps the skeleton CSS off them |
+| Layer                                 | Who owns it            | What it is                                                                                                |
+| ------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| `app/layout/skeleton.css`             | Developers (temporary) | Greys-only look for plain elements inside `.skeleton`: cards, forms, buttons, lists, errors               |
+| `shared/ui` (`Card`, badges, fields)  | Developers → design    | The building blocks; the design team restyles them here once                                              |
+| `features/home/components/landing/`   | Design team            | The landing sections, with the brand colours from `index.css`; `.landing` keeps the skeleton CSS off them |
+| `app/layout/SiteHeader`, `SiteFooter` | Design team            | The brand header and footer on every page; also marked `.landing`                                         |
+
+The brand parts share their look through `index.css` (the colours, the type sizes `text-label`,
+`text-link` and `text-card-title`, and the utilities `focus-ring` and `page-container`) and through
+`shared/ui` (`ArrowLink`, `ArrowTextLink`, `BrandCard`, `Wordmark`). Use those instead of copying
+classes.
 
 Pages therefore need almost no classes: write semantic HTML and use the shared components. A list
 of records is a `<ul>` with one `<li>` per record (each becomes a card); a form is a `<form>` with
