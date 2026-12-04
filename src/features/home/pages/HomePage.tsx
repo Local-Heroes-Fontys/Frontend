@@ -14,17 +14,18 @@ import { StepsSection } from '../components/landing/StepsSection';
  * (skeleton.css) off the home page.
  */
 export function HomePage() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   // React Router doesn't scroll to "#hoe-werkt-het" on its own, so the header and footer links
-  // to a section would only open the top of the page.
+  // to a section would only open the top of the page. `key` changes on every click, also when the
+  // hash stays the same, so a second click on "Bekijk sporten" scrolls again.
   useEffect(() => {
     if (!hash) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document
       .getElementById(hash.slice(1))
       ?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <div className="landing">
