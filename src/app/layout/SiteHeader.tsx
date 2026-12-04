@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router';
 
 import type { Role } from '../../features/auth/types';
 import { useAuth } from '../../features/auth/useAuth';
@@ -58,10 +58,13 @@ const FOCUS = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visi
 export function SiteHeader() {
   const { account, logout } = useAuth();
   const navigate = useNavigate();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
+  // The menu remembers the location it was opened on, so any navigation closes it: a link in the
+  // menu, logging out, or the browser's back button.
+  const [menuOpenedAt, setMenuOpenedAt] = useState<string | null>(null);
+  const menuOpen = menuOpenedAt === location.key;
 
   function handleLogout() {
-    setMenuOpen(false);
     logout();
     navigate(paths.home);
   }
@@ -103,7 +106,7 @@ export function SiteHeader() {
           className={`flex min-h-11 items-center gap-2 rounded-md px-3 font-semibold text-brand lg:hidden ${FOCUS}`}
           aria-expanded={menuOpen}
           aria-controls="mobiel-menu"
-          onClick={() => setMenuOpen((open) => !open)}
+          onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)}
         >
           {menuOpen ? 'Sluiten' : 'Menu'}
           <MenuIcon open={menuOpen} />
@@ -112,13 +115,9 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div id="mobiel-menu" className="border-t border-surface bg-white lg:hidden">
-          {/* Any link click closes the menu, so the next page isn't hidden behind it. */}
           <nav
             aria-label="Hoofdmenu"
             className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-4 sm:px-6"
-            onClick={(event) => {
-              if ((event.target as HTMLElement).closest('a')) setMenuOpen(false);
-            }}
           >
             {PUBLIC_LINKS.map((item) => (
               <HeaderLink key={item.to} item={item} block />
