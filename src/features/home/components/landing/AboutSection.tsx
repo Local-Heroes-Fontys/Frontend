@@ -8,7 +8,7 @@ import { SectionHeading } from './SectionHeading';
 export function AboutSection() {
   return (
     <section aria-labelledby="waarom-titel" className="bg-white">
-      <div className="mx-auto grid max-w-[1440px] gap-8 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-16 lg:py-20">
+      <div className="page-container grid gap-8 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <SectionHeading
           id="waarom-titel"
           label="01 — Waarom Local Heroes?"
@@ -26,7 +26,7 @@ export function AboutSection() {
           </p>
           <Link
             to={paths.howItWorks}
-            className="inline-flex min-h-11 items-center gap-2 self-start rounded font-semibold text-brand hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-11 items-center gap-2 self-start rounded font-semibold text-brand hover:underline focus-ring"
           >
             Ontdek hoe Local Heroes werkt <ArrowIcon />
           </Link>

@@ -34,7 +34,7 @@ export function StepsSection() {
 
   return (
     <section id="hoe-werkt-het" aria-labelledby="stappen-titel" className="scroll-mt-28 bg-surface">
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-16 lg:py-20">
+      <div className="page-container py-16 lg:py-20">
         <SectionHeading
           id="stappen-titel"
           label="02 — Hoe werkt het?"
@@ -53,7 +53,7 @@ export function StepsSection() {
               <span className="mt-4 inline-flex size-9 items-center justify-center self-start rounded-md rounded-br-xl bg-accent text-sm font-semibold text-brand-dark">
                 <span className="sr-only">Stap </span>0{index + 1}
               </span>
-              <h3 className="mt-6 text-[27px] leading-tight font-bold">{step.title}</h3>
+              <h3 className="mt-6 text-card-title leading-tight font-bold">{step.title}</h3>
               <p className="mt-6 mb-8 flex-1 text-base leading-relaxed lg:text-lg">{step.text}</p>
               <ArrowLink to={step.link.to} fullWidth>
                 {step.link.label}

@@ -11,7 +11,7 @@ import { SectionHeading } from './SectionHeading';
 export function FinancialSection() {
   return (
     <section aria-labelledby="hulp-titel" className="bg-brand-dark text-white">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,548px)_1fr] lg:gap-20 lg:px-16 lg:py-12">
+      <div className="page-container grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,548px)_1fr] lg:gap-20 lg:py-12">
         <img
           src={financialPhoto}
           alt="Een moeder geeft haar dochter een high five op het sportveld; het meisje houdt een bal vast."

@@ -62,13 +62,13 @@ export function SiteFooter() {
 
   return (
     <footer className="landing bg-brand-dark text-white">
-      <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-8 sm:px-6 lg:px-16 lg:pt-14">
+      <div className="page-container pt-12 pb-8 lg:pt-14">
         <div className="grid gap-10 md:grid-cols-[1fr_auto]">
           <div>
             <Link
               to={paths.home}
               aria-label="Local Heroes, naar de homepage"
-              className="inline-block rounded focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="inline-block rounded focus-ring"
             >
               <Wordmark variant="footer" />
             </Link>
@@ -86,7 +86,7 @@ export function SiteFooter() {
                     <li key={link.to}>
                       <Link
                         to={link.to}
-                        className="inline-flex min-h-8 items-center rounded text-[15px] text-white/90 hover:text-white hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                        className="inline-flex min-h-8 items-center rounded text-link text-white/90 hover:text-white hover:underline focus-ring"
                       >
                         {link.label}
                       </Link>

@@ -20,7 +20,7 @@ export function SportsSection() {
 
   return (
     <section id="sporten" aria-labelledby="sporten-titel" className="scroll-mt-28 bg-white">
-      <div className="mx-auto max-w-[1440px] px-4 py-16 sm:px-6 lg:px-16 lg:py-20">
+      <div className="page-container py-16 lg:py-20">
         <SectionHeading
           id="sporten-titel"
           label="03 — Ontdek sporten"
@@ -53,7 +53,7 @@ export function SportsSection() {
                           aria-hidden="true"
                           className="absolute top-0 left-6 h-1.5 w-12 bg-accent"
                         />
-                        <h3 className="mt-3 text-[27px] leading-tight font-bold text-brand">
+                        <h3 className="mt-3 text-card-title leading-tight font-bold text-brand">
                           {sport.name}
                         </h3>
                         <div className="mt-6">
@@ -66,7 +66,7 @@ export function SportsSection() {
                   </ul>
                   <Link
                     to={paths.activities}
-                    className="mt-8 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-brand hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="mt-8 inline-flex min-h-11 items-center gap-2 rounded font-semibold text-brand hover:underline focus-ring"
                   >
                     Bekijk alle sportactiviteiten <ArrowIcon />
                   </Link>

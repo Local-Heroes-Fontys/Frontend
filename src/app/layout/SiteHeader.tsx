@@ -46,8 +46,6 @@ const ROLE_NAMES: Record<Role, string> = {
   administrator: 'Beheerder',
 };
 
-const FOCUS = 'focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent';
-
 /**
  * The white top bar from the homepage design, on every page: wordmark, the public links, the
  * "Bekijk sportaanbod" button and the account. A logged-in account also gets a second bar with
@@ -71,11 +69,11 @@ export function SiteHeader() {
 
   return (
     <header className="landing sticky top-0 z-20 border-b border-surface bg-white">
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-4 sm:px-6 lg:h-[102px] lg:px-16">
+      <div className="page-container flex h-20 items-center justify-between gap-6 lg:h-[102px]">
         <Link
           to={paths.home}
           aria-label="Local Heroes, naar de homepage"
-          className={`rounded ${FOCUS}`}
+          className={`rounded focus-ring`}
         >
           <Wordmark variant="header" />
         </Link>
@@ -103,7 +101,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className={`flex min-h-11 items-center gap-2 rounded-md px-3 font-semibold text-brand lg:hidden ${FOCUS}`}
+          className={`flex min-h-11 items-center gap-2 rounded-md px-3 font-semibold text-brand lg:hidden focus-ring`}
           aria-expanded={menuOpen}
           aria-controls="mobiel-menu"
           onClick={() => setMenuOpenedAt(menuOpen ? null : location.key)}
@@ -115,10 +113,7 @@ export function SiteHeader() {
 
       {menuOpen && (
         <div id="mobiel-menu" className="border-t border-surface bg-white lg:hidden">
-          <nav
-            aria-label="Hoofdmenu"
-            className="mx-auto flex max-w-[1440px] flex-col gap-1 px-4 py-4 sm:px-6"
-          >
+          <nav aria-label="Hoofdmenu" className="page-container flex flex-col gap-1 py-4">
             {PUBLIC_LINKS.map((item) => (
               <HeaderLink key={item.to} item={item} block />
             ))}
@@ -144,7 +139,7 @@ export function SiteHeader() {
         <div className="bg-surface">
           <nav
             aria-label={`Menu voor ${ROLE_NAMES[account.role].toLowerCase()}`}
-            className="mx-auto max-w-[1440px] px-4 py-2 sm:px-6 lg:px-16"
+            className="page-container py-2"
           >
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
               {ROLE_LINKS[account.role].map((item) => (
@@ -166,7 +161,7 @@ function headerLinkClass({ isActive }: { isActive: boolean }, block = false) {
   const active = isActive
     ? 'underline decoration-accent decoration-[3px] underline-offset-8'
     : 'hover:underline hover:underline-offset-8';
-  return `${layout} ${active} rounded text-base font-medium text-brand ${FOCUS}`;
+  return `${layout} ${active} rounded text-base font-medium text-brand focus-ring`;
 }
 
 function HeaderLink({ item, block = false }: { item: NavItem; block?: boolean }) {
@@ -213,7 +208,7 @@ function AccountMenu({
       <button
         type="button"
         onClick={onLogout}
-        className={`${block ? 'flex px-1' : 'inline-flex'} min-h-11 items-center rounded text-base font-medium text-brand hover:underline hover:underline-offset-8 ${FOCUS}`}
+        className={`${block ? 'flex px-1' : 'inline-flex'} min-h-11 items-center rounded text-base font-medium text-brand hover:underline hover:underline-offset-8 focus-ring`}
       >
         Uitloggen
       </button>

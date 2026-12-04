@@ -15,7 +15,7 @@ export function SectionHeading({ id, label, title, tone = 'brand', underline = f
   const color = tone === 'brand' ? 'text-brand' : 'text-white';
   return (
     <div>
-      <p className={`mb-4 text-[13px] font-semibold tracking-wide uppercase ${color}`}>{label}</p>
+      <p className={`mb-4 text-label font-semibold tracking-wide uppercase ${color}`}>{label}</p>
       <h2
         id={id}
         className={`text-[clamp(2.25rem,4.5vw,3rem)] leading-[1.05] font-bold tracking-[-0.02em] ${color}`}

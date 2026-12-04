@@ -13,6 +13,33 @@
   --color-surface: #edf3ff;
   --color-body: #244471;
   --color-muted: #b8c9f0;
+
+  /* Type sizes from the brand guide that Tailwind has no step for. */
+  --text-label: 0.8125rem; /* 13px: small uppercase labels above headings */
+  --text-link: 0.9375rem; /* 15px: buttons and footer links */
+  --text-card-title: 1.6875rem; /* 27px: titles on the step and sport cards */
+}
+
+/* The orange focus outline on every link and button of the brand design. */
+@utility focus-ring {
+  &:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* The content width and side margins of the header, footer and home sections (design: 1440 px
+   wide with 64 px margins on a laptop). */
+@utility page-container {
+  margin-inline: auto;
+  max-width: 1440px;
+  padding-inline: --spacing(4);
+  @variant sm {
+    padding-inline: --spacing(6);
+  }
+  @variant lg {
+    padding-inline: --spacing(16);
+  }
 }
 
 body {

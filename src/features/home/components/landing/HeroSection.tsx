@@ -11,9 +11,9 @@ import heroPhoto from '../../assets/hero-kids-playing.jpg';
 export function HeroSection() {
   return (
     <section aria-labelledby="hero-titel" className="bg-brand text-white">
-      <div className="mx-auto grid max-w-[1440px] gap-10 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-[1fr_minmax(0,612px)] lg:gap-16 lg:px-16 lg:py-8">
+      <div className="page-container grid gap-10 py-12 md:py-16 lg:grid-cols-[1fr_minmax(0,612px)] lg:gap-16 lg:py-8">
         <div className="flex flex-col justify-center lg:py-12">
-          <p className="mb-6 text-[13px] font-semibold tracking-wide uppercase">
+          <p className="mb-6 text-label font-semibold tracking-wide uppercase">
             Sport ontdekken. Kosten begrijpen. Hulp vinden.
           </p>
           <h1
@@ -30,7 +30,7 @@ export function HeroSection() {
             <ArrowLink to={paths.activities}>Ontdek sportactiviteiten</ArrowLink>
             <Link
               to={paths.jeugdfonds}
-              className="inline-flex min-h-11 items-center gap-2 rounded font-medium text-white hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="inline-flex min-h-11 items-center gap-2 rounded font-medium text-white hover:underline focus-ring"
             >
               Bekijk welke financiële hulp er is <ArrowIcon />
             </Link>
@@ -53,7 +53,7 @@ export function HeroSection() {
               </p>
             </div>
           </div>
-          <figcaption className="mt-6 text-[13px] font-medium tracking-wide uppercase">
+          <figcaption className="mt-6 text-label font-medium tracking-wide uppercase">
             Ontdekken kan zonder account
           </figcaption>
         </figure>

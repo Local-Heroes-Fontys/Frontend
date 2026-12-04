@@ -5,9 +5,9 @@ import { ArrowLink } from '../../../../shared/ui/ArrowLink';
 export function CallToActionSection() {
   return (
     <section aria-labelledby="afsluiting-titel" className="bg-brand text-white">
-      <div className="mx-auto grid max-w-[1440px] items-end gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1fr_auto] lg:px-16 lg:py-12">
+      <div className="page-container grid items-end gap-10 py-14 lg:grid-cols-[1fr_auto] lg:py-12">
         <div>
-          <p className="mb-4 text-[13px] font-semibold tracking-wide uppercase">
+          <p className="mb-4 text-label font-semibold tracking-wide uppercase">
             Ieder kind verdient een kans
           </p>
           <h2
