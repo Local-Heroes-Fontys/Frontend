@@ -123,7 +123,7 @@
     @apply text-sm font-medium text-red-700;
   }
   .brand :is(div[role='alert'], p[role='alert']):not(.landing *) {
-    @apply rounded-lg border border-red-200 bg-red-50 p-4;
+    @apply rounded-md rounded-br-2xl border-l-4 border-red-700 bg-red-50 p-4;
   }
 
   /* The "Account needed" pop-up (SignupDialog). */

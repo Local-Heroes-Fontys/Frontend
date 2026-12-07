@@ -52,7 +52,7 @@ export function ActivityFiltersForm({ filters, sports, childList, onChange }: Pr
         />
       )}
       {filters.childId !== undefined && (
-        <p className="m-0 text-sm text-gray-600 sm:col-span-3">
+        <p className="m-0! text-base sm:col-span-3">
           Je ziet activiteiten die passen bij de leeftijd en de favoriete sporten van dit kind.
         </p>
       )}

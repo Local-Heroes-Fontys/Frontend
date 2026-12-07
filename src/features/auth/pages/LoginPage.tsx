@@ -21,7 +21,7 @@ function startPageFor(account: Account): string {
 }
 
 /**
- * BPMN process 2: "Enter email and password on the log in page". One form for parents, clubs and
+ * BPMN process 2 (flow screen M09): "Enter email and password on the log in page". One form for parents, clubs and
  * administrators: the Backend knows from the email which account it is, and the page then opens
  * that role's start page.
  */
@@ -50,35 +50,45 @@ export function LoginPage() {
   return (
     <section>
       <h1>Inloggen</h1>
-      <form onSubmit={handleSubmit}>
-        <TextField
-          label="E-mail"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={fieldError(error, 'email')}
-          required
-        />
-        <TextField
-          label="Wachtwoord"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={fieldError(error, 'password')}
-          required
-        />
-        <ErrorMessage error={error} />
-        <button type="submit" disabled={submitting}>
-          Inloggen
-        </button>
-      </form>
-      <p>
-        Nog geen account? Ouders kunnen zich gratis{' '}
-        <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>
-          aanmelden
-        </Link>
-        . Een sportclub krijgt een account van de beheerder.
-      </p>
+      <p>Log in met het e-mailadres en wachtwoord van je account.</p>
+      <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+        <form onSubmit={handleSubmit}>
+          <TextField
+            label="E-mail"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={fieldError(error, 'email')}
+            required
+          />
+          <TextField
+            label="Wachtwoord"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={fieldError(error, 'password')}
+            required
+          />
+          <ErrorMessage error={error} />
+          <button type="submit" disabled={submitting}>
+            Inloggen
+          </button>
+        </form>
+        <aside className="my-6 rounded-tl-[28px] rounded-br-[28px] border-2 border-surface p-6 md:p-8">
+          <h2 className="mt-0!">Nog geen account?</h2>
+          <p>
+            Ouders maken gratis een account. Dan zie je alle activiteiten, de kosten en de hulp.
+          </p>
+          <p>
+            <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>
+              Maak een gratis account
+            </Link>
+          </p>
+          <p className="text-base">Een sportclub krijgt een account van de beheerder.</p>
+        </aside>
+      </div>
     </section>
   );
 }
