@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 3 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 7 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
