@@ -8,7 +8,7 @@
 @layer components {
   /* Headings: the brand sizes from the typography guide (Outfit Black / Bold, tight tracking). */
   .brand :is(h1):not(.landing *) {
-    @apply mb-3 text-[clamp(2.25rem,4.5vw,3rem)] leading-[1.05] font-black tracking-[-0.025em] text-brand;
+    @apply mb-3 text-[clamp(2rem,4.5vw,3rem)] leading-[1.05] font-black tracking-[-0.025em] text-brand;
   }
   /* The short orange line under the page title, as on the home page. */
   .brand :is(h1):not(.landing *)::after {
