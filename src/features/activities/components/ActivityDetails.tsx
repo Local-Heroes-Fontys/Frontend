@@ -42,11 +42,11 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
       <Card title="Algemeen">
         <p>{activity.description}</p>
         <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-2">
-          <dt className="text-gray-500">Waar</dt>
+          <dt>Waar</dt>
           <dd>
             {LOCATION_TYPE_LABELS[activity.locationType]}, {activity.location}
           </dd>
-          <dt className="text-gray-500">Wanneer</dt>
+          <dt>Wanneer</dt>
           <dd>
             <ul>
               {activity.schedules.map((slot) => (
@@ -86,12 +86,19 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
             ))}
           </ul>
         )}
+        {/* Flow screen M15: "How can the Jeugdfonds help?" right next to the costs. */}
+        <p>
+          <Link to={paths.jeugdfonds}>Hoe kan het Jeugdfonds helpen?</Link>
+        </p>
       </Card>
 
       <Card title="Financiële hulp">
         <p>
-          Zijn de kosten een probleem?{' '}
-          <Link to={paths.jeugdfonds}>Bekijk Jeugdfonds en andere hulp</Link>
+          Zijn de kosten een probleem? Het Jeugdfonds Sport &amp; Cultuur kan helpen. Het geld gaat
+          rechtstreeks naar de club. Je vraagt het aan nadat de club contact met je heeft opgenomen.
+        </p>
+        <p>
+          <Link to={paths.jeugdfonds}>Bekijk het Jeugdfonds en andere hulp</Link>
         </p>
       </Card>
     </article>

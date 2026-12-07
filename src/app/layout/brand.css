@@ -26,6 +26,12 @@
   .brand :is(section, article):not(.landing *) {
     @apply mb-10;
   }
+  .brand :is(dt):not(.landing *) {
+    @apply font-semibold text-brand;
+  }
+  .brand :is(dd):not(.landing *) {
+    @apply m-0;
+  }
   .brand :is(strong):not(.landing *) {
     @apply font-semibold text-brand-dark;
   }
@@ -39,6 +45,9 @@
   }
   .brand :is(li ul, article ul, [role='alert'] ul, .plain-list):not(.landing *) {
     @apply my-2 block list-disc pl-5;
+  }
+  .brand :is(ol.plain-list):not(.landing *) {
+    @apply list-decimal space-y-1;
   }
   .brand :is(li li, article li, [role='alert'] li, .plain-list li):not(.landing *) {
     @apply list-item rounded-none bg-transparent p-0;

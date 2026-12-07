@@ -22,6 +22,9 @@
   .skeleton :is(section, article):not(.landing *) {
     @apply mb-8;
   }
+  .skeleton :is(dt):not(.landing *) {
+    @apply text-gray-500;
+  }
   .skeleton :is(strong):not(.landing *) {
     @apply font-semibold;
   }
