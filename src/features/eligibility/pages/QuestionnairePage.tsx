@@ -23,7 +23,10 @@ export function QuestionnairePage() {
   const questions = useAsync(eligibilityApi.questions, 'eligibility-questions');
   return (
     <section>
-      <h1>Kom ik in aanmerking voor het Jeugdfonds?</h1>
+      <h1>Kom ik in aanmerking?</h1>
+      <p>
+        Een paar korte vragen over het Jeugdfonds Sport &amp; Cultuur. Het antwoord zie je meteen.
+      </p>
       <AsyncContent state={questions}>{(list) => <Questionnaire questions={list} />}</AsyncContent>
     </section>
   );
@@ -113,11 +116,13 @@ function Outcome({ result }: { result: Result }) {
         className={`my-6 rounded-tl-[28px] rounded-br-[28px] p-6 md:p-8 ${result.eligible ? 'bg-brand text-white' : 'bg-surface'}`}
       >
         <h2 className={`mt-0! ${result.eligible ? 'text-white!' : ''}`}>
-          {result.eligible ? 'Je komt waarschijnlijk in aanmerking' : 'Waarschijnlijk niet'}
+          {result.eligible
+            ? 'Je komt waarschijnlijk in aanmerking'
+            : 'Je komt waarschijnlijk niet in aanmerking'}
         </h2>
         <p className={`mb-0! ${result.eligible ? 'text-white' : ''}`}>{result.message}</p>
       </div>
-      <h2>Zo vraag je het aan</h2>
+      <h2>{result.eligible ? 'Zo vraag je het aan' : 'Andere regelingen'}</h2>
       <FundList funds={result.funds} />
       <div className="mt-8 flex flex-wrap items-center gap-6">
         <ArrowLink to={paths.activities}>Naar de activiteiten</ArrowLink>
