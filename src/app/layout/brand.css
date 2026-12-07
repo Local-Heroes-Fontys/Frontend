@@ -63,8 +63,10 @@
   .brand :is(fieldset):not(.landing *) {
     @apply flex flex-col gap-3 rounded-xl border border-muted bg-white p-5;
   }
+  /* The legend sits inside the box as its title (float takes it off the border line), so a long
+     legend wraps like normal text. */
   .brand :is(legend):not(.landing *) {
-    @apply px-1 font-bold text-brand;
+    @apply float-left w-full font-bold text-brand;
   }
   .brand :is(form > div, fieldset > div, li > div):not(.landing *) {
     @apply flex flex-col gap-1.5;
