@@ -41,7 +41,7 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
 
       <Card title="Algemeen">
         <p>{activity.description}</p>
-        <dl className="grid grid-cols-[8rem_1fr] gap-x-3 gap-y-2">
+        <dl className="grid grid-cols-[6rem_1fr] gap-x-3 gap-y-2 sm:grid-cols-[8rem_1fr]">
           <dt>Waar</dt>
           <dd>
             {LOCATION_TYPE_LABELS[activity.locationType]}, {activity.location}
@@ -51,7 +51,10 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
             <ul>
               {activity.schedules.map((slot) => (
                 <li key={slot.id}>
-                  {WEEKDAY_LABELS[slot.dayOfWeek]} {slot.startTime}-{slot.endTime}
+                  {WEEKDAY_LABELS[slot.dayOfWeek]}{' '}
+                  <span className="whitespace-nowrap">
+                    {slot.startTime}-{slot.endTime}
+                  </span>
                 </li>
               ))}
             </ul>
