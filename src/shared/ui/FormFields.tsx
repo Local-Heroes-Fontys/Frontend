@@ -1,8 +1,10 @@
 import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes } from 'react';
 import { useId } from 'react';
 
-// Plain form fields: a label, the control and the field's error from a 400 response. No styling on
-// purpose; the design team will style these in one place.
+import { useBrandLook } from '../hooks/useBrandLook';
+
+// Plain form fields: a label, the control and the field's error from a 400 response. Their look
+// comes from skeleton.css or brand.css (the page's `.skeleton` or `.brand`), so no styling here.
 //
 // The rule for every form: a field the user may leave empty gets `optional`, which adds
 // "(optioneel)" to the label. Everything else must be filled in, so give it `required` too.
@@ -22,11 +24,12 @@ function FieldWrapper({
   optional,
   children,
 }: FieldProps & { id: string; children: ReactNode }) {
+  const optionalClass = useBrandLook() ? 'font-normal text-body' : 'font-normal text-gray-500';
   return (
     <div>
       <label htmlFor={id}>
         {label}
-        {optional && <span className="font-normal text-gray-500"> (optioneel)</span>}
+        {optional && <span className={optionalClass}> (optioneel)</span>}
       </label>{' '}
       {children}
       {error && <span role="alert"> {error}</span>}
