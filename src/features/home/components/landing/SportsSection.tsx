@@ -21,7 +21,7 @@ export function SportsSection() {
   const sports = useSports();
 
   return (
-    <section id="sporten" aria-labelledby="sporten-titel" className="scroll-mt-28 bg-white">
+    <section id="sporten" aria-labelledby="sporten-titel" className="bg-white">
       <div className="page-container py-16 lg:py-20">
         <SectionHeading
           id="sporten-titel"

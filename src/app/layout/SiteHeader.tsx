@@ -135,7 +135,7 @@ export function SiteHeader() {
       )}
 
       {account && (
-        <div className="bg-surface">
+        <div className="bg-surface" data-role-bar>
           <nav
             aria-label={`Menu voor ${ROLE_NAMES[account.role].toLowerCase()}`}
             className="page-container flex items-center justify-between gap-6 py-2"

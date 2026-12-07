@@ -34,7 +34,7 @@ export function StepsSection() {
   ];
 
   return (
-    <section id="hoe-werkt-het" aria-labelledby="stappen-titel" className="scroll-mt-28 bg-surface">
+    <section id="hoe-werkt-het" aria-labelledby="stappen-titel" className="bg-surface">
       <div className="page-container py-16 lg:py-20">
         <SectionHeading
           id="stappen-titel"

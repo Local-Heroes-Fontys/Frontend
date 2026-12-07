@@ -7,6 +7,18 @@
 @import './app/layout/skeleton.css';
 @import './app/layout/brand.css';
 
+/* The header is sticky: keep anything the browser scrolls to (a "#section" link, a form field it
+   marks as missing, with its label) below it. With the role bar of a logged-in account the header
+   is taller. */
+@layer base {
+  html {
+    scroll-padding-top: 9rem;
+  }
+  html:has([data-role-bar]) {
+    scroll-padding-top: 14rem;
+  }
+}
+
 @theme {
   --color-brand: #0a38ab;
   --color-brand-dark: #071e4f;
