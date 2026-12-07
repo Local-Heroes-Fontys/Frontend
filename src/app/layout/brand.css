@@ -90,8 +90,9 @@
     ) {
     @apply font-medium text-body;
   }
+  /* 24 px, the smallest comfortable touch target. */
   .brand :is(input[type='checkbox'], input[type='radio']):not(.landing *) {
-    @apply mt-0.5 size-5 shrink-0 accent-brand;
+    @apply size-6 shrink-0 accent-brand;
   }
 
   /*
