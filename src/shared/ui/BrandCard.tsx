@@ -22,7 +22,7 @@ const TONES = {
 export function BrandCard({ children, tone }: Props) {
   return (
     <li
-      className={`relative flex flex-col rounded-tl-[28px] rounded-br-[28px] p-6 lg:p-7 ${TONES[tone]}`}
+      className={`relative flex flex-col items-stretch rounded-tl-[28px] rounded-br-[28px] p-6 lg:p-7 ${TONES[tone]}`}
     >
       <span
         aria-hidden="true"
