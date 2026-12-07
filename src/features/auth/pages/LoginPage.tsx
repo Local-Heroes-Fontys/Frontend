@@ -40,11 +40,14 @@ export function LoginPage() {
     // A temporary password has to be changed first, whatever page the login came from.
     const mustChange = account.role === 'club_representative' && account.mustChangePassword;
     if (mustChange) {
-      navigate(paths.changePassword);
+      navigate(paths.changePassword, { replace: true });
       return;
     }
     const target = readRedirect(searchParams, startPageFor(account));
-    navigate(account.role === 'parent' ? await parentLandingPage(target) : target);
+    // Replace the login page in the history, so the back button doesn't show the form again.
+    navigate(account.role === 'parent' ? await parentLandingPage(target) : target, {
+      replace: true,
+    });
   }
 
   return (

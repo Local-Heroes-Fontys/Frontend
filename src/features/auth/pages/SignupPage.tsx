@@ -27,7 +27,8 @@ export function SignupPage() {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     const account = await submit({ email, password, name: null, phone: null });
-    if (account) navigate(withRedirect(paths.signupChildStep, back));
+    // Replace the form in the history: the account exists now, so going back to it makes no sense.
+    if (account) navigate(withRedirect(paths.signupChildStep, back), { replace: true });
   }
 
   return (
