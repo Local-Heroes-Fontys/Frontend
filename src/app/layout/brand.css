@@ -93,7 +93,8 @@
   .brand :is(button):not(.landing *) {
     @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-md rounded-br-2xl border-2 border-brand bg-white px-5 py-2 text-link font-semibold text-brand transition-colors hover:bg-surface focus-ring disabled:cursor-not-allowed disabled:opacity-50;
   }
-  .brand :is(button[type='submit']):not(.landing *) {
+  /* `button-primary`: the one main action outside a form (e.g. "Maak een gratis account"). */
+  .brand :is(button[type='submit'], button.button-primary):not(.landing *) {
     @apply border-accent bg-accent text-brand-dark hover:border-accent-hover hover:bg-accent-hover;
   }
   .brand :is(form > button):not(.landing *) {
@@ -101,6 +102,11 @@
   }
   .brand :is(main a):not(.landing *, .brand-button) {
     @apply rounded font-semibold text-brand underline decoration-2 underline-offset-4 hover:decoration-accent focus-ring;
+  }
+  /* The name of a card in a list: a link for a parent, a button (opens the pop-up) for a visitor.
+     Both look like the heading itself, underlined on hover. */
+  .brand :is(li h3 > a, li h3 > button):not(.landing *) {
+    @apply m-0 inline min-h-0 rounded border-0 bg-transparent p-0 text-left text-[length:inherit] leading-[inherit] font-bold text-brand no-underline hover:bg-transparent hover:underline hover:decoration-accent focus-ring;
   }
 
   /* Errors keep red, softened to fit the brand. */

@@ -37,6 +37,10 @@ export function ActivityListPage() {
   return (
     <section>
       <h1>Activiteiten</h1>
+      <p>
+        Zoek een sport die past bij je kind. Je ziet meteen voor welke leeftijd een activiteit is,
+        waar en wanneer het is en wat het kost.
+      </p>
       <ActivityFiltersForm
         filters={filters}
         sports={sports.data ?? []}
@@ -76,8 +80,10 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
 
   return (
     <>
-      <p className="text-sm text-gray-600">{list.pagination.total} activiteiten gevonden</p>
-      <ul className="sm:grid-cols-2">
+      <p>
+        <strong>{list.pagination.total} activiteiten</strong> gevonden
+      </p>
+      <ul className="md:grid-cols-2 xl:grid-cols-3">
         {list.data.map((activity) => (
           <ActivityRow key={activity.id} activity={activity} onLockedClick={onLockedClick} />
         ))}
@@ -86,8 +92,9 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
           Array.from({ length: hidden }, (_, index) => (
             <li key={`locked-${index}`} aria-hidden className="flex-col items-stretch">
               <div className="blur-sm select-none">
-                <h3 className="m-0 text-lg">Verborgen activiteit</h3>
-                <p>Leeftijd, club, waar en wanneer</p>
+                <p className="m-0!">Sport · leeftijd</p>
+                <h3 className="text-card-title">Verborgen activiteit</h3>
+                <p>Club, waar en wanneer</p>
                 <p>Kosten</p>
               </div>
             </li>
@@ -95,10 +102,13 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
       </ul>
       {list.preview ? (
         hidden > 0 && (
-          <div className="my-4 rounded-lg border border-dashed border-gray-500 bg-white p-5 text-center">
-            <p>Er zijn nog {hidden} activiteiten. Maak een gratis account aan om alles te zien.</p>
-            <button type="button" onClick={onLockedClick}>
-              Meld je aan om meer te zien
+          <div className="my-8 flex flex-col items-start gap-4 rounded-tl-[28px] rounded-br-[28px] bg-brand p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
+            <p className="m-0! text-lg text-white">
+              <strong className="text-white">Er zijn nog {hidden} activiteiten.</strong> Maak een
+              gratis account aan om alles te zien.
+            </p>
+            <button type="button" className="button-primary" onClick={onLockedClick}>
+              Maak een gratis account
             </button>
           </div>
         )
