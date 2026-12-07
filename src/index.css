@@ -2,6 +2,10 @@
    an @import that comes after a rule. */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap');
 @import 'tailwindcss';
+/* The page styles, imported here (not from AppLayout) so the production build keeps them after
+   Tailwind's reset; otherwise the reset overrides their borders and margins. */
+@import './app/layout/skeleton.css';
+@import './app/layout/brand.css';
 
 @theme {
   --color-brand: #0a38ab;

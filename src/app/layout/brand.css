@@ -1,5 +1,3 @@
-@reference "../../index.css";
-
 /*
  * The brand look for plain elements on the pages marked `BRAND` in the router (the parent's pages).
  * It mirrors skeleton.css element by element, so a page looks right without its own classes; Card,

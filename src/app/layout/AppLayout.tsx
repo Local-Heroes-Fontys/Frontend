@@ -4,8 +4,6 @@ import { useBrandLook } from '../../shared/hooks/useBrandLook';
 import { paths } from '../paths';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
-import './brand.css';
-import './skeleton.css';
 
 /**
  * The frame around every page: the brand header (with the role links of the logged-in account),
