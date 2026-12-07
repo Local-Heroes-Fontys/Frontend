@@ -43,13 +43,18 @@ Last updated: 3 Dec 2026. `dev` is the stable branch; feature branches are compa
   - Club: dashboard with club details, own activities with review status, interests from parents.
   - Admin: activity review (approve / needs changes / reject), clubs and representatives,
     blocking parents and clubs, sports, funds.
-  - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) so the app is usable
-    while testing.
+  - The parent journey in the brand design (`app/layout/brand.css`, routes marked `BRAND` in
+    `router.tsx`): activity list and details, showing interest, the account pop-up, sign up, log in,
+    the child in two steps after sign-up, Jeugdfonds info and the check (one question per screen).
+  - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) for the pages that
+    are not designed yet (club, admin, the parent's account pages).
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).
-  - The real design for the other pages: the design team replaces `skeleton.css` and styles
-    `shared/ui`. The header and footer are done (`app/layout/SiteHeader.tsx`, `SiteFooter.tsx`).
+  - The real design for the other pages: mark their routes `BRAND` in `router.tsx` (see
+    docs/architecture.md, "Styling"). The header and footer are done.
+  - Backend error messages are in English (e.g. "Invalid email or password"); they are shown as
+    they come.
   - Footer links from the design that have no page yet (sports clubs, FAQ, about, contact, privacy
     statement, accessibility) are left out until those pages exist.
   - Texts still marked `TODO`: the Jeugdfonds information and the privacy statement at sign-up.

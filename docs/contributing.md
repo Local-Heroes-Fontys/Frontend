@@ -89,17 +89,17 @@ Use this when you review a PR, and on your own code before you ask for a review.
 
 ## Mistakes to avoid
 
-| Mistake                                                              | Instead                                                                     |
-| -------------------------------------------------------------------- | --------------------------------------------------------------------------- |
-| `useEffect` + `fetch` + `useState` in a page                         | `useAsync(() => featureApi.list(), key)` + `<AsyncContent>`                 |
-| `useAsync(() => api.get(id))` without `id` in the key                | `useAsync(() => api.get(id), String(id))`, or the page shows the old record |
-| A hardcoded list of sports or statuses                               | Load it (`useSports()`), or use the labels in `shared/lib/labels.ts`        |
-| Showing `PENDING` or `MONTHLY` to the user                           | `APPROVAL_STATUS_LABELS[status]`, `COST_FREQUENCY_LABELS[frequency]`        |
-| `Number(amount)` or adding cost items up                             | Show the string as it comes; one line per cost item                         |
-| A field that the Backend rejects when empty, without `required`      | `required` (and `optional` on the fields that may be empty)                 |
-| Sending `""` for an optional text                                    | `blankToNull(value)`                                                        |
-| `navigate('/mijn/profiel')`                                          | `navigate(paths.profile)`                                                   |
-| Checking the role in a page to hide data that the API returns anyway | The Backend must not send it; change the Backend                            |
-| Colours and one-off Tailwind classes on a page                       | Semantic HTML; style changes go in `shared/ui` or `skeleton.css`            |
-| A helper function exported from a component file (oxlint warning)    | Move it to a `.ts` file next to the component                               |
-| Treating a 204 delete's `undefined` from `submit()` as "failed"      | Return `true` from the action when the caller needs to know it worked       |
+| Mistake                                                              | Instead                                                                       |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `useEffect` + `fetch` + `useState` in a page                         | `useAsync(() => featureApi.list(), key)` + `<AsyncContent>`                   |
+| `useAsync(() => api.get(id))` without `id` in the key                | `useAsync(() => api.get(id), String(id))`, or the page shows the old record   |
+| A hardcoded list of sports or statuses                               | Load it (`useSports()`), or use the labels in `shared/lib/labels.ts`          |
+| Showing `PENDING` or `MONTHLY` to the user                           | `APPROVAL_STATUS_LABELS[status]`, `COST_FREQUENCY_LABELS[frequency]`          |
+| `Number(amount)` or adding cost items up                             | Show the string as it comes; one line per cost item                           |
+| A field that the Backend rejects when empty, without `required`      | `required` (and `optional` on the fields that may be empty)                   |
+| Sending `""` for an optional text                                    | `blankToNull(value)`                                                          |
+| `navigate('/mijn/profiel')`                                          | `navigate(paths.profile)`                                                     |
+| Checking the role in a page to hide data that the API returns anyway | The Backend must not send it; change the Backend                              |
+| Colours and one-off Tailwind classes on a page                       | Semantic HTML; style changes go in `shared/ui`, `skeleton.css` or `brand.css` |
+| A helper function exported from a component file (oxlint warning)    | Move it to a `.ts` file next to the component                                 |
+| Treating a 204 delete's `undefined` from `submit()` as "failed"      | Return `true` from the action when the caller needs to know it worked         |
