@@ -10,7 +10,7 @@ import heroPhoto from '../../assets/hero-kids-playing.jpg';
 export function HeroSection() {
   return (
     <section aria-labelledby="hero-titel" className="bg-brand text-white">
-      <div className="page-container grid gap-10 py-12 md:py-16 lg:grid-cols-[1fr_minmax(0,612px)] lg:gap-16 lg:py-8">
+      <div className="page-container grid gap-10 py-12 md:py-16 lg:grid-cols-2 lg:gap-12 xl:grid-cols-[1fr_minmax(0,612px)] xl:gap-16 lg:py-8">
         <div className="flex flex-col justify-center lg:py-12">
           <p className="mb-6 text-label font-semibold tracking-wide uppercase">
             Sport ontdekken. Kosten begrijpen. Hulp vinden.
@@ -42,9 +42,10 @@ export function HeroSection() {
               height={854}
               className="aspect-[612/592] w-full rounded-tl-[60px] object-cover object-[30%_center] lg:rounded-tl-[80px]"
             />
-            <div className="absolute right-0 bottom-0 w-[min(80%,318px)] rounded-br-[28px] bg-accent p-5 text-brand-dark md:p-6">
+            {/* Smaller on a phone, so the card doesn't cover the children in the photo. */}
+            <div className="absolute right-0 bottom-0 w-[min(70%,318px)] rounded-br-[28px] bg-accent p-4 text-brand-dark sm:p-5 md:p-6">
               <p className="text-xs font-semibold tracking-wide uppercase">Sporten voor iedereen</p>
-              <p className="mt-2 text-xl leading-tight font-bold md:text-[25px]">
+              <p className="mt-2 text-lg leading-tight font-bold sm:text-xl md:text-[25px]">
                 Ontdek wat er mogelijk is bij jou in de buurt.
               </p>
             </div>

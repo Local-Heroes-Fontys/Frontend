@@ -41,7 +41,7 @@ export function StepsSection() {
           label="02 — Hoe werkt het?"
           title="Sporten ontdekken in drie stappen."
         />
-        <ol className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
+        <ol className="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-8">
           {steps.map((step, index) => (
             <BrandCard key={step.title} tone={index === 1 ? 'brand-card' : 'brand'}>
               <span className="mt-4 inline-flex size-9 items-center justify-center self-start rounded-md rounded-br-xl bg-accent text-sm font-semibold text-brand-dark">
