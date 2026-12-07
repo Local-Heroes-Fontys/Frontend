@@ -24,9 +24,7 @@ export function QuestionnairePage() {
   return (
     <section>
       <h1>Kom ik in aanmerking?</h1>
-      <p>
-        Een paar korte vragen over het Jeugdfonds Sport &amp; Cultuur. Het antwoord zie je meteen.
-      </p>
+      <p>Voor het Jeugdfonds Sport &amp; Cultuur. Het antwoord zie je meteen.</p>
       <AsyncContent state={questions}>{(list) => <Questionnaire questions={list} />}</AsyncContent>
     </section>
   );
