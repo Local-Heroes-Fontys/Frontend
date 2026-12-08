@@ -1,6 +1,7 @@
 import { useLocation } from 'react-router';
 
 import { paths, withRedirect } from '../../app/paths';
+import { Actions } from '../../shared/ui/Actions';
 import { ArrowLink } from '../../shared/ui/ArrowLink';
 import { ArrowTextLink } from '../../shared/ui/ArrowTextLink';
 
@@ -25,10 +26,10 @@ export function SignupPrompt({
     <section>
       <h2>Maak eerst een gratis account</h2>
       <p>{message}</p>
-      <div className="mt-6 flex flex-col items-start gap-3">
+      <Actions>
         <ArrowLink to={withRedirect(paths.signup, target)}>Maak een gratis account</ArrowLink>
         <ArrowTextLink to={withRedirect(paths.login, target)}>Ik heb al een account</ArrowTextLink>
-      </div>
+      </Actions>
     </section>
   );
 }

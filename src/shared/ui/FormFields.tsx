@@ -17,6 +17,12 @@ interface FieldProps {
   optional?: boolean;
 }
 
+/** " (optioneel)" after a label or a legend, lighter than the label itself. */
+export function OptionalMark() {
+  const colour = useBrandLook() ? 'text-body' : 'text-gray-500';
+  return <span className={`font-normal ${colour}`}> (optioneel)</span>;
+}
+
 function FieldWrapper({
   id,
   label,
@@ -24,12 +30,11 @@ function FieldWrapper({
   optional,
   children,
 }: FieldProps & { id: string; children: ReactNode }) {
-  const optionalClass = useBrandLook() ? 'font-normal text-body' : 'font-normal text-gray-500';
   return (
     <div>
       <label htmlFor={id}>
         {label}
-        {optional && <span className={optionalClass}> (optioneel)</span>}
+        {optional && <OptionalMark />}
       </label>{' '}
       {children}
       {error && <span role="alert"> {error}</span>}

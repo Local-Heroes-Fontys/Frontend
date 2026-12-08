@@ -4,9 +4,11 @@ import { useState } from 'react';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { blankToNull, fieldError } from '../../../shared/lib/forms';
 import { MONTH_LABELS } from '../../../shared/lib/labels';
+import { Actions } from '../../../shared/ui/Actions';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { CheckboxField, SelectField, TextField } from '../../../shared/ui/FormFields';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
+import { CheckboxField, OptionalMark, SelectField, TextField } from '../../../shared/ui/FormFields';
 import { useSports } from '../../sports/api';
 import type { Child, ChildInput } from '../api';
 
@@ -80,11 +82,7 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
 
   return (
     <form onSubmit={handleSubmit}>
-      {stepped && (
-        <p className="m-0! text-label font-semibold tracking-wide text-accent-hover uppercase">
-          Stap {step} van 2
-        </p>
-      )}
+      {stepped && <Eyebrow>Stap {step} van 2</Eyebrow>}
       {showBirthAndName && (
         <fieldset>
           <legend>Wanneer is je kind geboren?</legend>
@@ -116,7 +114,7 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
         <fieldset>
           <legend>
             Welke sporten vindt je kind leuk?
-            <span className="font-normal"> (optioneel)</span>
+            <OptionalMark />
           </legend>
           <p>Kies er één of meer. Dan laten we activiteiten van deze sporten zien.</p>
           <AsyncContent state={sports}>
@@ -149,7 +147,7 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
       {stepped && step === 1 ? (
         <button type="submit">Volgende: sporten</button>
       ) : (
-        <div className="flex-row! flex-wrap items-center gap-3">
+        <Actions>
           <button type="submit" disabled={submitting}>
             {submitLabel}
           </button>
@@ -163,7 +161,7 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
               </button>
             </>
           )}
-        </div>
+        </Actions>
       )}
     </form>
   );

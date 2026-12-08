@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router';
 
 import { paths, readRedirect } from '../../../app/paths';
+import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import type { Child } from '../api';
 import { childLabel, childrenApi } from '../api';
@@ -31,7 +32,7 @@ export function SignupChildStepPage() {
           bij de leeftijd en de sporten die je kind leuk vindt. Een kind toevoegen is niet
           verplicht.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-6">
+        <Actions>
           <button
             type="button"
             className="button-primary"
@@ -40,7 +41,7 @@ export function SignupChildStepPage() {
             Volgende: voeg je kind toe
           </button>
           <Link to={next}>Later toevoegen</Link>
-        </div>
+        </Actions>
       </section>
     );
   }
@@ -56,7 +57,7 @@ export function SignupChildStepPage() {
             : 'Je kunt verder waar je gebleven was.'}{' '}
           Je kinderen staan ook in je profiel.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-6">
+        <Actions>
           <ArrowLink to={forList ? paths.activitiesForChild(phase.child.id) : next}>
             {forList ? 'Bekijk activiteiten' : 'Verder'}
           </ArrowLink>
@@ -64,7 +65,7 @@ export function SignupChildStepPage() {
           <button type="button" onClick={() => setPhase({ name: 'child' })}>
             Nog een kind toevoegen
           </button>
-        </div>
+        </Actions>
       </section>
     );
   }

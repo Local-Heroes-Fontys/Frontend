@@ -3,6 +3,9 @@
  * It mirrors skeleton.css element by element, so a page looks right without its own classes; Card,
  * Badge and the form fields (shared/ui) pick their brand look with `useBrandLook()`.
  * The header, footer and home sections (`.landing`) are left alone.
+ *
+ * Keep the rules narrow, so a page never has to undo one: no `!important` (`m-0!`) on the pages.
+ * If a page needs to undo a rule here, the rule is too broad; change it here instead.
  */
 
 @layer components {
@@ -15,16 +18,24 @@
     @apply mt-5 block h-1.5 w-[100px] rounded-full bg-accent content-[''];
   }
   .brand :is(h2):not(.landing *) {
-    @apply mt-10 mb-4 text-2xl leading-tight font-bold tracking-[-0.01em] text-brand md:text-[1.75rem];
+    @apply m-0 text-2xl leading-tight font-bold tracking-[-0.01em] text-brand md:text-[1.75rem];
   }
   .brand :is(h3):not(.landing *) {
-    @apply mt-4 mb-2 text-lg leading-snug font-bold text-brand;
+    @apply m-0 text-lg leading-snug font-bold text-brand;
   }
   .brand :is(p):not(.landing *) {
-    @apply my-3 max-w-[70ch] text-base leading-relaxed md:text-lg;
+    @apply m-0 max-w-[70ch] text-base leading-relaxed md:text-lg;
   }
   .brand :is(section, article):not(.landing *) {
     @apply mb-10;
+  }
+  /* A title with its labels around it (e.g. the sport and age above the name of an activity). */
+  .brand :is(hgroup):not(.landing *) {
+    @apply flex flex-col gap-1;
+  }
+  /* Label and value side by side, e.g. "Waar", "Wanneer", "Kosten" on an activity card. */
+  .brand :is(dl):not(.landing *) {
+    @apply m-0 grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1.5;
   }
   .brand :is(dt):not(.landing *) {
     @apply font-semibold text-brand;
@@ -35,16 +46,69 @@
   .brand :is(strong):not(.landing *) {
     @apply font-semibold text-brand-dark;
   }
+  /* Small print, e.g. who receives which data. */
+  .brand :is(small):not(.landing *) {
+    @apply text-sm leading-normal;
+  }
 
-  /* Lists of records: every item is a card in the brand shape (two big rounded corners). */
+  /*
+   * Space between blocks, only in the flow of a page section, a panel or a pop-up. Inside a card
+   * (li), a form or a fieldset the gap of the box spaces its parts, so nothing there has a margin
+   * (and nothing has to undo one). The first and last block of a box touch its padding; a pop-up
+   * (dialog) is left out, as `m-auto` centres it on the screen.
+   */
+  .brand
+    :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
+    > :is(h2):not(.landing *) {
+    @apply mt-10 mb-4;
+  }
+  .brand
+    :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
+    > :is(h3):not(.landing *) {
+    @apply mt-6 mb-2;
+  }
+  .brand
+    :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
+    > :is(p):not(.landing *) {
+    @apply my-3;
+  }
+  .brand
+    :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
+    > :is(ul, ol, dl, form, .actions, .panel, .with-aside):not(.landing *) {
+    @apply my-6;
+  }
+  .brand
+    :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
+    > :first-child:not(dialog, .landing *) {
+    @apply mt-0;
+  }
+  .brand
+    :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
+    > :last-child:not(dialog, .landing *) {
+    @apply mb-0;
+  }
+
+  /* Text on a blue panel or card (Panel and BrandCard with a blue tone) is white. */
+  .brand .on-brand :is(h2, h3, p, strong, dt, dd, a:not(.brand-button)):not(.landing *) {
+    @apply text-white;
+  }
+
+  /* Lists of records: every item is a card in the brand shape, its parts stacked. */
   .brand :is(ul, ol):not(.landing *) {
-    @apply my-6 grid gap-4;
+    @apply m-0 grid gap-4;
   }
   .brand :is(li):not(.landing *) {
-    @apply flex flex-wrap items-center gap-x-4 gap-y-2 rounded-tl-[28px] rounded-br-[28px] bg-surface p-6;
+    @apply brand-shape flex flex-col gap-3 bg-surface p-6;
+  }
+  /* A card's title and text are a size smaller than on the page. */
+  .brand :is(li h3):not(.landing *) {
+    @apply text-card-title leading-tight;
+  }
+  .brand :is(li, form, fieldset) :is(p, dl):not(.landing *) {
+    @apply text-base;
   }
   .brand :is(li ul, article ul, [role='alert'] ul, .plain-list):not(.landing *) {
-    @apply my-2 block list-disc pl-5;
+    @apply block list-disc pl-5;
   }
   .brand :is(ol.plain-list):not(.landing *) {
     @apply list-decimal space-y-1;
@@ -55,10 +119,11 @@
 
   /* Forms: a light blue panel in the brand shape, the label above each control. */
   .brand :is(form):not(.landing *) {
-    @apply my-6 flex max-w-2xl flex-col gap-5 rounded-tl-[28px] rounded-br-[28px] bg-surface p-6 md:p-8;
+    @apply brand-shape flex max-w-2xl flex-col gap-5 bg-surface p-6 md:p-8;
   }
-  .brand :is(li form, dialog form, .brand-panel form):not(.landing *) {
-    @apply m-0 max-w-none bg-transparent p-0;
+  /* A form inside a card or panel is already in a box. */
+  .brand :is(li form, dialog form, .panel form):not(.landing *) {
+    @apply max-w-none bg-transparent p-0;
   }
   .brand :is(fieldset):not(.landing *) {
     @apply flex flex-col gap-3 rounded-xl border border-muted bg-white p-5;
@@ -68,7 +133,8 @@
   .brand :is(legend):not(.landing *) {
     @apply float-left w-full font-bold text-brand;
   }
-  .brand :is(form > div, fieldset > div, li > div):not(.landing *) {
+  /* A field (shared/ui/FormFields): the label above the control, the message below it. */
+  .brand :is(form, fieldset) > div:has(> label):not(.landing *) {
     @apply flex flex-col gap-1.5;
   }
   .brand :is(label):not(.landing *) {
@@ -109,6 +175,13 @@
   .brand :is(button[type='submit'], button.button-primary):not(.landing *) {
     @apply border-accent bg-accent text-brand-dark hover:border-accent-hover hover:bg-accent-hover;
   }
+  /* A choice, e.g. "Ja" / "Nee" in the check: the chosen one is orange, like the main action. */
+  .brand :is(button[aria-pressed]):not(.landing *) {
+    @apply min-w-32;
+  }
+  .brand :is(button[aria-pressed='true']):not(.landing *) {
+    @apply border-accent bg-accent text-brand-dark hover:border-accent-hover hover:bg-accent-hover;
+  }
   .brand :is(form > button):not(.landing *) {
     @apply self-start;
   }
@@ -131,7 +204,11 @@
 
   /* The "Account needed" pop-up (SignupDialog). */
   .brand dialog {
-    @apply m-auto w-[calc(100%-2rem)] max-w-lg rounded-tl-[28px] rounded-br-[28px] bg-white p-7 text-body shadow-2xl md:p-8;
+    @apply brand-shape m-auto w-[calc(100%-2rem)] max-w-lg bg-white p-7 text-body shadow-2xl md:p-8;
+  }
+  /* "Nu niet", apart from the two choices above it. */
+  .brand dialog > footer {
+    @apply mt-6 border-t border-muted pt-4;
   }
   .brand dialog::backdrop {
     @apply bg-brand-dark/60;

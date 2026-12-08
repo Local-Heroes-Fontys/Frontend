@@ -5,6 +5,7 @@ import {
   LOCATION_TYPE_LABELS,
   WEEKDAY_LABELS,
 } from '../../../shared/lib/labels';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import type { Activity } from '../types';
 
 interface Props {
@@ -20,36 +21,38 @@ interface Props {
  */
 export function ActivityCard({ activity, title }: Props) {
   return (
-    <li className="flex-col items-stretch gap-4">
-      <div>
-        <p className="m-0! text-label font-semibold tracking-wide text-accent-hover uppercase">
+    <li>
+      <hgroup>
+        <Eyebrow>
           {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
-        </p>
-        <h3 className="mt-1! mb-0! text-card-title leading-tight">{title}</h3>
-        <p className="m-0! text-base">{activity.club.name}</p>
-      </div>
-      <dl className="m-0 grid grid-cols-[5.5rem_1fr] gap-x-3 gap-y-1.5 text-base">
-        <dt className="font-semibold text-brand">Waar</dt>
-        <dd className="m-0">
+        </Eyebrow>
+        <h3>{title}</h3>
+        <p>{activity.club.name}</p>
+      </hgroup>
+      <dl>
+        <dt>Waar</dt>
+        <dd>
           {LOCATION_TYPE_LABELS[activity.locationType]}, {activity.location}
         </dd>
-        <dt className="font-semibold text-brand">Wanneer</dt>
-        <dd className="m-0">
+        <dt>Wanneer</dt>
+        <dd>
           {activity.schedules
             .map((slot) => `${WEEKDAY_LABELS[slot.dayOfWeek]} ${slot.startTime}-${slot.endTime}`)
             .join(', ')}
         </dd>
-        <dt className="font-semibold text-brand">Kosten</dt>
-        <dd className="m-0 font-semibold text-brand-dark">
-          {activity.costItems.length === 0
-            ? 'Gratis'
-            : // One line per item, never a total (Backend docs/activities.md).
-              activity.costItems
-                .map(
-                  (item) =>
-                    `€ ${item.amount} ${COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}`,
-                )
-                .join(' + ')}
+        <dt>Kosten</dt>
+        <dd>
+          <strong>
+            {activity.costItems.length === 0
+              ? 'Gratis'
+              : // One line per item, never a total (Backend docs/activities.md).
+                activity.costItems
+                  .map(
+                    (item) =>
+                      `€ ${item.amount} ${COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}`,
+                  )
+                  .join(' + ')}
+          </strong>
         </dd>
       </dl>
     </li>

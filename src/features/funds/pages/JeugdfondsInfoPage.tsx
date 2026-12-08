@@ -6,6 +6,7 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { BrandCard } from '../../../shared/ui/BrandCard';
+import { Panel } from '../../../shared/ui/Panel';
 import { SignupDialog } from '../../auth/SignupDialog';
 import { useAuth } from '../../auth/useAuth';
 import { fundsApi } from '../api';
@@ -44,12 +45,9 @@ export function JeugdfondsInfoPage() {
       <h2>Zo werkt het</h2>
       <ol className="sm:grid-cols-2 xl:grid-cols-4">
         {STEPS.map((step, index) => (
-          <BrandCard key={step.title} tone={index === 2 ? 'brand-card' : 'brand'}>
-            <span className="mt-4 inline-flex size-9 items-center justify-center self-start rounded-md rounded-br-xl bg-accent text-sm font-semibold text-brand-dark">
-              <span className="sr-only">Stap </span>0{index + 1}
-            </span>
-            <h3 className="mt-5! text-card-title text-white!">{step.title}</h3>
-            <p className="mb-0! text-base text-white">{step.text}</p>
+          <BrandCard key={step.title} tone={index === 2 ? 'brand-card' : 'brand'} step={index + 1}>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
           </BrandCard>
         ))}
       </ol>
@@ -64,21 +62,10 @@ export function JeugdfondsInfoPage() {
         </>
       )}
 
-      <div className="mt-12 flex flex-col items-start gap-4 rounded-tl-[28px] rounded-br-[28px] bg-surface p-6 md:flex-row md:items-center md:justify-between md:p-8">
-        <div>
-          <h2 className="mt-0! mb-2!">Kom ik in aanmerking?</h2>
-          <p className="m-0!">
-            Een paar korte vragen. Je ziet meteen het resultaat en hoe je het aanvraagt.
-          </p>
-        </div>
-        {!account && (
-          <button type="button" className="button-primary" onClick={() => setAskToSignUp(true)}>
-            Doe de check
-          </button>
-        )}
-        {account?.role === 'parent' && <ArrowLink to={paths.questionnaire}>Doe de check</ArrowLink>}
-        {account && account.role !== 'parent' && <p className="m-0!">De check is voor ouders.</p>}
-      </div>
+      <Panel action={<CheckAction onAskToSignUp={() => setAskToSignUp(true)} />}>
+        <h2>Kom ik in aanmerking?</h2>
+        <p>Een paar korte vragen. Je ziet meteen het resultaat en hoe je het aanvraagt.</p>
+      </Panel>
       <SignupDialog
         open={askToSignUp}
         onClose={() => setAskToSignUp(false)}
@@ -87,6 +74,21 @@ export function JeugdfondsInfoPage() {
       />
     </section>
   );
+}
+
+/** "Doe de check": a visitor is asked to sign up first; the check itself is for parents only. */
+function CheckAction({ onAskToSignUp }: { onAskToSignUp: () => void }) {
+  const { account } = useAuth();
+  if (!account) {
+    return (
+      <button type="button" className="button-primary" onClick={onAskToSignUp}>
+        Doe de check
+      </button>
+    );
+  }
+  if (account.role === 'parent')
+    return <ArrowLink to={paths.questionnaire}>Doe de check</ArrowLink>;
+  return <p>De check is voor ouders.</p>;
 }
 
 function FundsOverview() {

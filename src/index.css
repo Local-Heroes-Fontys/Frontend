@@ -58,6 +58,13 @@
   }
 }
 
+/* The brand shape from the brand guide: two big rounded corners, top left and bottom right. Every
+   card, panel, form and pop-up of the brand look uses it, so the design team changes it here. */
+@utility brand-shape {
+  border-top-left-radius: 28px;
+  border-bottom-right-radius: 28px;
+}
+
 body {
   margin: 0;
   font-family: 'Outfit', sans-serif;

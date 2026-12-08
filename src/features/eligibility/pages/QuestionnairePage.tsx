@@ -1,12 +1,16 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
+import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
+import { Panel } from '../../../shared/ui/Panel';
+import { ProgressBar } from '../../../shared/ui/ProgressBar';
 import { FundList } from '../../funds/components/FundList';
 import type { EligibilityQuestion } from '../api';
 import { eligibilityApi } from '../api';
@@ -35,6 +39,7 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
   const [index, setIndex] = useState(0);
   const [result, setResult] = useState<Result>();
   const { submit, submitting, error } = useSubmit(eligibilityApi.check);
+  const questionId = useId();
 
   if (result) return <Outcome result={result} />;
 
@@ -53,79 +58,61 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
   }
 
   return (
-    <div className="max-w-2xl">
+    <>
       <p>
         Beantwoord {questions.length} korte vragen met ja of nee. We bewaren je antwoorden niet.
       </p>
-      {/* One question per screen; the key resets the focus and the radio buttons per question. */}
+      {/* One question per screen; the key resets the focus per question. */}
       <form key={question.id} onSubmit={(event) => event.preventDefault()}>
-        <p className="m-0! text-label font-semibold tracking-wide text-accent-hover uppercase">
+        <Eyebrow>
           Vraag {index + 1} van {questions.length}
-        </p>
-        <div
-          className="h-1.5 overflow-hidden rounded-full bg-white"
-          role="progressbar"
-          aria-label="Voortgang"
-          aria-valuemin={1}
-          aria-valuemax={questions.length}
-          aria-valuenow={index + 1}
-        >
-          <div
-            className="h-full rounded-full bg-accent"
-            style={{ width: `${((index + 1) / questions.length) * 100}%` }}
-          />
-        </div>
-        <fieldset className="border-0! bg-transparent! p-0!">
-          <legend className="mb-4 px-0! text-2xl leading-snug">{question.question}</legend>
-          <div className="flex-row! flex-wrap gap-3">
-            {[true, false].map((value) => (
-              <button
-                key={String(value)}
-                type="button"
-                aria-pressed={answers[question.id] === value}
-                className={answers[question.id] === value ? 'button-primary min-w-32' : 'min-w-32'}
-                disabled={submitting}
-                onClick={() => void answer(value)}
-              >
-                {value ? 'Ja' : 'Nee'}
-              </button>
-            ))}
-          </div>
-        </fieldset>
+        </Eyebrow>
+        <ProgressBar value={index + 1} max={questions.length} label="Voortgang" />
+        <h2 id={questionId}>{question.question}</h2>
+        <Actions labelledBy={questionId}>
+          {[true, false].map((value) => (
+            <button
+              key={String(value)}
+              type="button"
+              aria-pressed={answers[question.id] === value}
+              disabled={submitting}
+              onClick={() => void answer(value)}
+            >
+              {value ? 'Ja' : 'Nee'}
+            </button>
+          ))}
+        </Actions>
         <ErrorMessage error={error} />
         {index > 0 && (
-          <div className="items-start">
+          <Actions>
             <button type="button" disabled={submitting} onClick={() => setIndex(index - 1)}>
               Vorige vraag
             </button>
-          </div>
+          </Actions>
         )}
       </form>
-    </div>
+    </>
   );
 }
 
 /** Flow screen M14: the result, how to apply, and the way back to the Jeugdfonds or the activities. */
 function Outcome({ result }: { result: Result }) {
   return (
-    <div>
-      <div
-        role="status"
-        className={`my-6 rounded-tl-[28px] rounded-br-[28px] p-6 md:p-8 ${result.eligible ? 'bg-brand text-white' : 'bg-surface'}`}
-      >
-        <h2 className={`mt-0! ${result.eligible ? 'text-white!' : ''}`}>
+    <>
+      <Panel tone={result.eligible ? 'brand' : 'surface'} role="status">
+        <h2>
           {result.eligible
             ? 'Je komt waarschijnlijk in aanmerking'
             : 'Je komt waarschijnlijk niet in aanmerking'}
         </h2>
-        <p className={`mb-0! ${result.eligible ? 'text-white' : ''}`}>{result.message}</p>
-      </div>
+        <p>{result.message}</p>
+      </Panel>
       <h2>{result.eligible ? 'Zo vraag je het aan' : 'Andere regelingen'}</h2>
       <FundList funds={result.funds} />
-      <div className="mt-8 flex flex-wrap items-center gap-6">
+      <Actions>
         <ArrowLink to={paths.activities}>Naar de activiteiten</ArrowLink>
         <ArrowTextLink to={paths.jeugdfonds}>Terug naar het Jeugdfonds</ArrowTextLink>
-      </div>
-    </div>
+      </Actions>
+    </>
   );
 }

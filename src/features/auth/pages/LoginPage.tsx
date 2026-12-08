@@ -8,6 +8,8 @@ import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { parentLandingPage } from '../../activities/parentLanding';
 import { TextField } from '../../../shared/ui/FormFields';
+import { Panel } from '../../../shared/ui/Panel';
+import { WithAside } from '../../../shared/ui/WithAside';
 import type { Account } from '../types';
 import { useAuth } from '../useAuth';
 
@@ -54,7 +56,22 @@ export function LoginPage() {
     <section>
       <h1>Inloggen</h1>
       <p>Log in met het e-mailadres en wachtwoord van je account.</p>
-      <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+      <WithAside
+        aside={
+          <Panel as="aside" tone="outline">
+            <h2>Nog geen account?</h2>
+            <p>
+              Ouders maken gratis een account. Dan zie je alle activiteiten, de kosten en de hulp.
+            </p>
+            <p>
+              <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>
+                Maak een gratis account
+              </Link>
+            </p>
+            <p>Een sportclub krijgt een account van de beheerder.</p>
+          </Panel>
+        }
+      >
         <form onSubmit={handleSubmit}>
           <TextField
             label="E-mail"
@@ -79,19 +96,7 @@ export function LoginPage() {
             Inloggen
           </button>
         </form>
-        <aside className="my-6 rounded-tl-[28px] rounded-br-[28px] border-2 border-surface p-6 md:p-8">
-          <h2 className="mt-0!">Nog geen account?</h2>
-          <p>
-            Ouders maken gratis een account. Dan zie je alle activiteiten, de kosten en de hulp.
-          </p>
-          <p>
-            <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>
-              Maak een gratis account
-            </Link>
-          </p>
-          <p className="text-base">Een sportclub krijgt een account van de beheerder.</p>
-        </aside>
-      </div>
+      </WithAside>
     </section>
   );
 }

@@ -7,6 +7,8 @@ import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { CheckboxField, TextField } from '../../../shared/ui/FormFields';
+import { Panel } from '../../../shared/ui/Panel';
+import { WithAside } from '../../../shared/ui/WithAside';
 import { useAuth } from '../useAuth';
 
 /**
@@ -38,7 +40,22 @@ export function SignupPage() {
         Een account is gratis. We vragen alleen je e-mailadres en een wachtwoord. Daarna kun je, als
         je wilt, je kind toevoegen, zodat je activiteiten ziet die passen.
       </p>
-      <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+      <WithAside
+        aside={
+          <Panel as="aside" tone="outline">
+            <h2>Zo gaan we met je gegevens om</h2>
+            {/* TODO(privacy): the real privacy statement. The Backend doesn't store the acceptance yet. */}
+            <ul className="plain-list">
+              <li>
+                We bewaren zo weinig mogelijk: van je kind alleen geboortemaand en -jaar, nooit de
+                dag.
+              </li>
+              <li>Een club ziet je gegevens pas als jij interesse toont in een activiteit.</li>
+              <li>Je wachtwoord wordt versleuteld opgeslagen.</li>
+            </ul>
+          </Panel>
+        }
+      >
         <form onSubmit={handleSubmit}>
           <TextField
             label="E-mail"
@@ -67,23 +84,11 @@ export function SignupPage() {
           <button type="submit" disabled={submitting || !privacyAccepted}>
             Account aanmaken
           </button>
-          <p className="m-0! text-base">
+          <p>
             Heb je al een account? <Link to={withRedirect(paths.login, back)}>Inloggen</Link>
           </p>
         </form>
-        <aside className="my-6 rounded-tl-[28px] rounded-br-[28px] border-2 border-surface p-6 md:p-8">
-          <h2 className="mt-0!">Zo gaan we met je gegevens om</h2>
-          {/* TODO(privacy): the real privacy statement. The Backend doesn't store the acceptance yet. */}
-          <ul className="plain-list">
-            <li>
-              We bewaren zo weinig mogelijk: van je kind alleen geboortemaand en -jaar, nooit de
-              dag.
-            </li>
-            <li>Een club ziet je gegevens pas als jij interesse toont in een activiteit.</li>
-            <li>Je wachtwoord wordt versleuteld opgeslagen.</li>
-          </ul>
-        </aside>
-      </div>
+      </WithAside>
     </section>
   );
 }

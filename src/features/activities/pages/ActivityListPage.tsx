@@ -5,6 +5,7 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { Panel } from '../../../shared/ui/Panel';
 import { SignupDialog } from '../../auth/SignupDialog';
 import { useAccountOfRole, useAuth } from '../../auth/useAuth';
 import { childrenApi } from '../../children/api';
@@ -90,27 +91,29 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
         {/* "The rest blurred": the Backend sends no data for them, so these are placeholders. */}
         {list.preview &&
           Array.from({ length: hidden }, (_, index) => (
-            <li key={`locked-${index}`} aria-hidden className="flex-col items-stretch">
-              <div className="blur-sm select-none">
-                <p className="m-0!">Sport · leeftijd</p>
-                <h3 className="text-card-title">Verborgen activiteit</h3>
-                <p>Club, waar en wanneer</p>
-                <p>Kosten</p>
-              </div>
+            <li key={`locked-${index}`} aria-hidden className="blur-sm select-none">
+              <p>Sport · leeftijd</p>
+              <h3>Verborgen activiteit</h3>
+              <p>Club, waar en wanneer</p>
+              <p>Kosten</p>
             </li>
           ))}
       </ul>
       {list.preview ? (
         hidden > 0 && (
-          <div className="my-8 flex flex-col items-start gap-4 rounded-tl-[28px] rounded-br-[28px] bg-brand p-6 text-white md:flex-row md:items-center md:justify-between md:p-8">
-            <p className="m-0! text-lg text-white">
-              <strong className="text-white">Er zijn nog {hidden} activiteiten.</strong> Maak een
-              gratis account aan om alles te zien.
+          <Panel
+            tone="brand"
+            action={
+              <button type="button" className="button-primary" onClick={onLockedClick}>
+                Maak een gratis account
+              </button>
+            }
+          >
+            <p>
+              <strong>Er zijn nog {hidden} activiteiten.</strong> Maak een gratis account aan om
+              alles te zien.
             </p>
-            <button type="button" className="button-primary" onClick={onLockedClick}>
-              Maak een gratis account
-            </button>
-          </div>
+          </Panel>
         )
       ) : (
         <PaginationControls pagination={list.pagination} onPageChange={onPageChange} />

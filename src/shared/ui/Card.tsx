@@ -17,10 +17,10 @@ const LOOKS = {
     title: 'm-0 text-lg font-semibold',
     actions: 'mt-4 flex flex-wrap items-center gap-2 border-t border-gray-200 pt-3',
   },
-  // The brand shape (two big rounded corners) on light blue, as the cards on the home page.
+  // The brand shape on light blue, spaced like a Panel (`.panel` in brand.css).
   brand: {
-    card: 'brand-panel mb-6 rounded-tl-[28px] rounded-br-[28px] bg-surface p-6 md:p-8',
-    title: 'm-0! text-2xl font-bold text-brand',
+    card: 'panel brand-shape mb-6 bg-surface p-6 md:p-8',
+    title: 'text-2xl font-bold text-brand',
     actions: 'mt-6 flex flex-wrap items-center gap-3 border-t border-muted pt-5',
   },
 };

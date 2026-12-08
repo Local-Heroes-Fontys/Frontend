@@ -179,10 +179,12 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
         error={fieldError(error, 'phone')}
         optional
       />
-      <p className="text-sm">
-        De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van
-        je kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden bewaard
-        in <Link to={paths.profile}>je profiel</Link>.
+      <p>
+        <small>
+          De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van
+          je kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden
+          bewaard in <Link to={paths.profile}>je profiel</Link>.
+        </small>
       </p>
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>
