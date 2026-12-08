@@ -1,9 +1,10 @@
-import { useState } from 'react';
-import { Link, useSearchParams } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router';
 
 import { paths, readRedirect } from '../../../app/paths';
 import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
+import { isAccountCreated } from '../../auth/accountCreated';
 import type { Child } from '../api';
 import { childLabel, childrenApi } from '../api';
 import { ChildForm } from '../components/ChildForm';
@@ -12,7 +13,8 @@ type Phase = { name: 'created' } | { name: 'child' } | { name: 'added'; child: C
 
 /**
  * BPMN process 2, step 2: "Add a child now? (optional)", as the flow screens after sign-up:
- * - M10 "Account created": "Next: add your child" or "Add later" (straight back).
+ * - M10 "Account created": "Next: add your child" or "Add later" (straight back). Only right after
+ *   sign-up; opened any other way (a reload, a later visit) the page starts at the child form.
  * - M03 and M04: the child in two short steps (ChildForm `stepped`).
  * - M04K "Child added": "Continue to the app" or "Add another child".
  * Either way the parent goes back to the page they started from. Coming from the activity list, it
@@ -21,7 +23,19 @@ type Phase = { name: 'created' } | { name: 'child' } | { name: 'added'; child: C
 export function SignupChildStepPage() {
   const [searchParams] = useSearchParams();
   const next = readRedirect(searchParams, paths.activities);
-  const [phase, setPhase] = useState<Phase>({ name: 'created' });
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [phase, setPhase] = useState<Phase>(() =>
+    isAccountCreated(location.state) ? { name: 'created' } : { name: 'child' },
+  );
+
+  // Read the sign-up's mark once, then clear it from the history: a reload or the back button
+  // opens the child form instead of saying "Je account is aangemaakt" again.
+  useEffect(() => {
+    if (isAccountCreated(location.state)) {
+      navigate(location.pathname + location.search, { replace: true, state: null });
+    }
+  }, [location, navigate]);
 
   if (phase.name === 'created') {
     return (

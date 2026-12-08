@@ -9,6 +9,7 @@ import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { CheckboxField, TextField } from '../../../shared/ui/FormFields';
 import { Panel } from '../../../shared/ui/Panel';
 import { WithAside } from '../../../shared/ui/WithAside';
+import { ACCOUNT_CREATED } from '../accountCreated';
 import { useAuth } from '../useAuth';
 
 /**
@@ -30,7 +31,12 @@ export function SignupPage() {
     event.preventDefault();
     const account = await submit({ email, password, name: null, phone: null });
     // Replace the form in the history: the account exists now, so going back to it makes no sense.
-    if (account) navigate(withRedirect(paths.signupChildStep, back), { replace: true });
+    if (account) {
+      navigate(withRedirect(paths.signupChildStep, back), {
+        replace: true,
+        state: ACCOUNT_CREATED,
+      });
+    }
   }
 
   return (

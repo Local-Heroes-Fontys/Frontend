@@ -19,7 +19,7 @@ interface Props {
   onSubmit: (input: ChildInput) => Promise<unknown>;
   /**
    * Sign-up flow (screens M03 and M04): two short steps instead of one form. Step 1: birth month,
-   * birth year and name; step 2: favourite sports, which can be skipped.
+   * birth year and name; step 2: favourite sports, which are optional (save with none ticked).
    */
   stepped?: boolean;
 }
@@ -61,20 +61,19 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
     setSportIds((current) => (checked ? [...current, id] : current.filter((s) => s !== id)));
   }
 
-  function save(favouriteSportIds: number[]) {
+  function handleSubmit(event: FormEvent) {
+    event.preventDefault();
+    // In step 1 the browser has checked the required fields; the Backend checks the rest on save.
+    if (stepped && step === 1) {
+      setStep(2);
+      return;
+    }
     void submit({
       name: blankToNull(name),
       birthYear: Number(birthYear),
       birthMonth: Number(birthMonth),
-      favouriteSportIds,
+      favouriteSportIds: sportIds,
     });
-  }
-
-  function handleSubmit(event: FormEvent) {
-    event.preventDefault();
-    // In step 1 the browser has checked the required fields; the Backend checks the rest on save.
-    if (stepped && step === 1) setStep(2);
-    else save(sportIds);
   }
 
   const showBirthAndName = !stepped || step === 1;
@@ -116,7 +115,10 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
             Welke sporten vindt je kind leuk?
             <OptionalMark />
           </legend>
-          <p>Kies er één of meer. Dan laten we activiteiten van deze sporten zien.</p>
+          <p>
+            Kies er één of meer, dan laten we activiteiten van deze sporten zien. Je mag dit ook
+            leeg laten.
+          </p>
           <AsyncContent state={sports}>
             {(list) =>
               list.map((sport) => (
@@ -151,15 +153,12 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
           <button type="submit" disabled={submitting}>
             {submitLabel}
           </button>
+          {/* No "Overslaan" here: the sports are optional, and skipping the whole child is the
+              page's own link. Two "skip" buttons that did different things confused parents. */}
           {stepped && (
-            <>
-              <button type="button" disabled={submitting} onClick={() => save([])}>
-                Overslaan
-              </button>
-              <button type="button" disabled={submitting} onClick={() => setStep(1)}>
-                Terug
-              </button>
-            </>
+            <button type="button" disabled={submitting} onClick={() => setStep(1)}>
+              Terug
+            </button>
           )}
         </Actions>
       )}
