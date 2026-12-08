@@ -133,8 +133,8 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
             {INTEREST_STATUS_LABELS.TRIAL_ARRANGED}&quot;.
           </li>
           <li>
-            Zijn de kosten een probleem? Na de afspraak met de club kun je hulp vragen bij{' '}
-            <Link to={paths.jeugdfonds}>het Jeugdfonds</Link>.
+            Zijn de kosten een probleem? Kijk of <Link to={paths.jeugdfonds}>het Jeugdfonds</Link>{' '}
+            kan helpen.
           </li>
         </ol>
         <p>

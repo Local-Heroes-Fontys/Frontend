@@ -23,9 +23,9 @@ function startPageFor(account: Account): string {
 }
 
 /**
- * BPMN process 2 (flow screen M09): "Enter email and password on the log in page". One form for parents, clubs and
- * administrators: the Backend knows from the email which account it is, and the page then opens
- * that role's start page.
+ * BPMN process 2 (flow screen M09): "Enter email and password on the log in page". One form for
+ * parents, clubs and administrators: the Backend knows from the email which account it is, and the
+ * page then opens that role's start page.
  */
 export function LoginPage() {
   const { login } = useAuth();

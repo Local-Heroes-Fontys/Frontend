@@ -98,7 +98,7 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
       <Card title="Financiële hulp">
         <p>
           Zijn de kosten een probleem? Het Jeugdfonds Sport &amp; Cultuur kan helpen. Het geld gaat
-          rechtstreeks naar de club. Je vraagt het aan nadat de club contact met je heeft opgenomen.
+          rechtstreeks naar de club.
         </p>
         <p>
           <Link to={paths.jeugdfonds}>Bekijk het Jeugdfonds en andere hulp</Link>

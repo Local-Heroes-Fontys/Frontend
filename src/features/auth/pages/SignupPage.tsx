@@ -14,8 +14,8 @@ import { useAuth } from '../useAuth';
 
 /**
  * BPMN process 2, step 1 (flow screen M10): "Show the sign-up page (free, explains how data is kept
- * safe)" -> "Enter email and password and accept the privacy statement". Only what an account needs; the child is
- * the next step and the contact details for clubs are on the profile page.
+ * safe)" -> "Enter email and password and accept the privacy statement". Only what an account
+ * needs; the child is the next step and the contact details for clubs are on the profile page.
  */
 export function SignupPage() {
   const { signupParent } = useAuth();
@@ -50,7 +50,8 @@ export function SignupPage() {
         aside={
           <Panel as="aside" tone="outline">
             <h2>Zo gaan we met je gegevens om</h2>
-            {/* TODO(privacy): the real privacy statement. The Backend doesn't store the acceptance yet. */}
+            {/* TODO(privacy): the real privacy statement. The Backend doesn't store the acceptance
+                yet. */}
             <ul className="plain-list">
               <li>
                 We bewaren zo weinig mogelijk: van je kind alleen geboortemaand en -jaar, nooit de

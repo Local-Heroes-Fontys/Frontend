@@ -20,7 +20,7 @@ export function ArrowTextLink({ to, children, tone = 'brand' }: Props) {
   return (
     <Link
       to={to}
-      className={`inline-flex min-h-11 items-center gap-2 rounded hover:underline focus-ring ${TONES[tone]}`}
+      className={`arrow-link inline-flex min-h-11 items-center gap-2 rounded hover:underline focus-ring ${TONES[tone]}`}
     >
       {children} <ArrowIcon />
     </Link>

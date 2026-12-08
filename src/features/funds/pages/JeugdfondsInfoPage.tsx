@@ -1,7 +1,6 @@
 import { useState } from 'react';
 
 import { paths } from '../../../app/paths';
-import { INTEREST_STATUS_LABELS } from '../../../shared/lib/labels';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
@@ -12,13 +11,14 @@ import { useAuth } from '../../auth/useAuth';
 import { fundsApi } from '../api';
 import { FundList } from '../components/FundList';
 
-// The order from the flow (screen M08): help comes after the club has made contact.
+// The order of flow screen M08. When a parent may apply is up to the Jeugdfonds (its real text is
+// still a TODO), so the steps don't state a rule for it.
 const STEPS = [
   { title: 'Kies een activiteit', text: 'Zoek een sport die past bij je kind.' },
   { title: 'Toon interesse', text: 'De club neemt contact met je op en spreekt een proefles af.' },
   {
     title: 'Vraag het aan',
-    text: `Staat je interesse op "${INTEREST_STATUS_LABELS.TRIAL_ARRANGED}"? Vraag het Jeugdfonds dan aan via de link.`,
+    text: 'Doe de check hieronder, dan zie je meteen hoe je het Jeugdfonds aanvraagt.',
   },
   { title: 'Het fonds betaalt', text: 'Na goedkeuring betaalt het Jeugdfonds de club direct.' },
 ];

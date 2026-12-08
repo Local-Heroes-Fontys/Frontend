@@ -28,8 +28,8 @@ import { ClubInterestsPage } from '../features/interests/pages/ClubInterestsPage
 import { MyInterestsPage } from '../features/interests/pages/MyInterestsPage';
 import { ProfilePage } from '../features/profile/pages/ProfilePage';
 import { SavedActivitiesPage } from '../features/savedActivities/pages/SavedActivitiesPage';
-import { AppLayout } from './layout/AppLayout';
 import type { BrandHandle } from '../shared/hooks/useBrandLook';
+import { AppLayout } from './layout/AppLayout';
 import { RouteErrorPage } from './layout/RouteErrorPage';
 import { paths } from './paths';
 

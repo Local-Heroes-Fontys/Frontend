@@ -62,8 +62,9 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
       <p>
         Beantwoord {questions.length} korte vragen met ja of nee. We bewaren je antwoorden niet.
       </p>
-      {/* One question per screen; the key resets the focus per question. */}
-      <form key={question.id} onSubmit={(event) => event.preventDefault()}>
+      {/* One question per screen; the key resets the focus per question. A Panel, not a form:
+          each answer button acts on its own, there is nothing to submit. */}
+      <Panel key={question.id}>
         <Eyebrow>
           Vraag {index + 1} van {questions.length}
         </Eyebrow>
@@ -90,7 +91,7 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
             </button>
           </Actions>
         )}
-      </form>
+      </Panel>
     </>
   );
 }

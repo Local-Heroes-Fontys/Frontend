@@ -89,7 +89,7 @@
   }
 
   /* Text on a blue panel or card (Panel and BrandCard with a blue tone) is white. */
-  .brand .on-brand :is(h2, h3, p, strong, dt, dd, a:not(.brand-button)):not(.landing *) {
+  .brand .on-brand :is(h2, h3, p, strong, dt, dd, a:not(.arrow-link)):not(.landing *) {
     @apply text-white;
   }
 
@@ -185,7 +185,8 @@
   .brand :is(form > button):not(.landing *) {
     @apply self-start;
   }
-  .brand :is(main a):not(.landing *, .brand-button) {
+  /* ArrowLink and ArrowTextLink (`.arrow-link`) style themselves, as on the home page. */
+  .brand :is(main a):not(.landing *, .arrow-link) {
     @apply rounded font-semibold text-brand underline decoration-2 underline-offset-4 hover:decoration-accent focus-ring;
   }
   /* The name of a card in a list: a link for a parent, a button (opens the pop-up) for a visitor.

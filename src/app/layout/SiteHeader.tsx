@@ -49,7 +49,8 @@ const ROLE_NAMES: Record<Role, string> = {
 /**
  * The white top bar from the homepage design, on every page: wordmark, the public links, the
  * "Bekijk sportaanbod" button and "Inloggen". A logged-in account gets a second bar with the links
- * for its role and, on the right, the account (email, password, log out). Below 1024 px the links fold into a menu, so nothing overflows on a phone.
+ * for its role and, on the right, the account (email, password, log out). Below 1024 px the links
+ * fold into a menu, so nothing overflows on a phone.
  *
  * `landing` keeps the temporary skeleton styles (skeleton.css) off the header.
  */
