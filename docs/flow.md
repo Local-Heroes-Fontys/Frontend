@@ -71,7 +71,7 @@ code to find the exact place.
 | Screen | Name                                                      | Route                           | File (under `src/features/`)                                           |
 | ------ | --------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------- |
 | M03    | Add a child, step 1: birth month and year, name           | `/aanmelden/kind`               | `children/components/ChildForm.tsx` (`stepped`)                        |
-| M04    | Add a child, step 2: favourite sports (can be skipped)    | `/aanmelden/kind`               | `children/components/ChildForm.tsx` (`stepped`)                        |
+| M04    | Add a child, step 2: favourite sports (optional)          | `/aanmelden/kind`               | `children/components/ChildForm.tsx` (`stepped`)                        |
 | M04K   | Child added: "Continue to the app" or "Add another child" | `/aanmelden/kind`               | `children/pages/SignupChildStepPage.tsx`                               |
 | M06    | Activity list                                             | `/activiteiten`                 | `activities/pages/ActivityListPage.tsx`, `components/ActivityCard.tsx` |
 | M07    | Activity details and what a parent can do with it         | `/activiteiten/:id`             | `activities/components/ParentActivityActions.tsx`                      |

@@ -101,5 +101,7 @@ Use this when you review a PR, and on your own code before you ask for a review.
 | `navigate('/mijn/profiel')`                                          | `navigate(paths.profile)`                                                     |
 | Checking the role in a page to hide data that the API returns anyway | The Backend must not send it; change the Backend                              |
 | Colours and one-off Tailwind classes on a page                       | Semantic HTML; style changes go in `shared/ui`, `skeleton.css` or `brand.css` |
+| The same classes copied into two pages (a panel, a label)            | One home: a part in `shared/ui` (`Panel`, `Eyebrow`, `Actions`) or a CSS rule |
+| `m-0!` or `text-white!` to undo a rule of `brand.css`                | Make the rule in `brand.css` narrower; a page never needs `!important`        |
 | A helper function exported from a component file (oxlint warning)    | Move it to a `.ts` file next to the component                                 |
 | Treating a 204 delete's `undefined` from `submit()` as "failed"      | Return `true` from the action when the caller needs to know it worked         |

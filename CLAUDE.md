@@ -84,13 +84,13 @@ without the team agreeing first. The existing helpers cover what the app needs.
 src/
   main.tsx              Entry point: renders <App /> into index.html
   index.css             Tailwind import, theme colours and type sizes, font, and the shared
-                        utilities `focus-ring` and `page-container`
+                        utilities `focus-ring`, `page-container` and `brand-shape`
   app/                  Wiring the app together (no feature logic)
     App.tsx             AuthProvider + RouterProvider
     router.tsx          Every route, and which role may open it
     paths.ts            Every URL of the app (never type a path by hand)
     layout/             AppLayout, SiteHeader (brand top bar, role links), SiteFooter,
-                        RouteErrorPage, skeleton.css
+                        RouteErrorPage, skeleton.css, brand.css
   features/<feature>/   One folder per feature, named like the Backend's feature (camelCase)
     api.ts              The feature's requests and the DTO types (mirror the Backend)
     types.ts            Only when the types are large or used by many features (activities, auth)
@@ -104,7 +104,9 @@ src/
     lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,
                         PaginationControls, ArrowLink (brand button link), ArrowTextLink (text
-                        link with an arrow), BrandCard (card with the orange tab), Wordmark (logo)
+                        link with an arrow), BrandCard (card with the orange tab), Wordmark (logo),
+                        Panel (block in the brand shape), Eyebrow (small label above a title),
+                        Actions (row of buttons and links), ProgressBar, WithAside (form + side info)
 docs/                   Architecture, the BPMN flow, how to add a feature, contributing
 ```
 
@@ -148,9 +150,11 @@ questionnaire), `funds`, `home` (incl. the design team's landing sections), `int
     are **English**. Enum values from the API (`PENDING`, `MONTHLY`) are shown through
     `shared/lib/labels.ts`, never printed raw.
 12. **Styling:** pages use plain, semantic HTML (`section`, `h1`, `form`, `ul/li`, `button`) and
-    get their look from `skeleton.css`, `Card` and the badges. Don't add colours or one-off
-    Tailwind classes to pages; layout classes (grid, gap) only when really needed. Look changes go
-    in `shared/ui` or `skeleton.css`, so they apply everywhere.
+    get their look from `skeleton.css` or `brand.css` and the parts in `shared/ui` (`Card`, `Panel`,
+    `Eyebrow`, `Actions`, the badges). Don't add colours or one-off Tailwind classes to pages;
+    layout classes (grid, gap) only when really needed. A style needed in two places gets one home
+    in `shared/ui` or the CSS files, so it applies everywhere. Never `!important` (`m-0!`) on a
+    page: if a page has to undo a rule, make the rule narrower instead.
 13. **Copy the closest existing feature.** `children` is the reference for a list + add/edit form;
     `activities` for a public list with filters and pagination; `admin/AdminSportsPage` for inline
     create/rename/delete. If you do something differently, say why in the PR.
