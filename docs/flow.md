@@ -16,15 +16,15 @@ When the flow changes: change the code, then this page, then **Status** in [CLAU
 | Show details: general info, then the cost breakdown and Jeugdfonds info | `/activiteiten/:id`       | `activities/pages/ActivityDetailPage.tsx`              | Any account |
 | Show all activities filtered by the child's age and favourite sports    | `/activiteiten?childId=`  | `activities/parentLanding.ts`, `useActivityFilters.ts` | Parent      |
 | Save an activity for a child                                            | details page              | `activities/components/ParentActivityActions.tsx`      | Parent      |
-| Jeugdfonds info, with the button "Do the questionnaire"                 | `/jeugdfonds`             | `funds/pages/JeugdfondsInfoPage.tsx`                   | Everyone    |
-| Jeugdfonds questionnaire, the result and how to apply                   | `/jeugdfonds/vragenlijst` | `eligibility/pages/QuestionnairePage.tsx`              | Parent      |
+| Jeugdfonds info: how it works, the funds, the button "Doe de check"     | `/jeugdfonds`             | `funds/pages/JeugdfondsInfoPage.tsx`                   | Everyone    |
+| Jeugdfonds check: one question per screen, the outcome, how to apply    | `/jeugdfonds/vragenlijst` | `eligibility/pages/QuestionnairePage.tsx`              | Parent      |
 
 ## Account and children (process 2) – parents
 
 | BPMN step                                                    | Route                                | File                                                                       | Who         |
 | ------------------------------------------------------------ | ------------------------------------ | -------------------------------------------------------------------------- | ----------- |
 | Sign up: email and password (+ privacy consent)              | `/aanmelden`                         | `auth/pages/SignupPage.tsx`                                                | Visitor     |
-| Then optionally add a child (birth month/year, sports, name) | `/aanmelden/kind`                    | `children/pages/SignupChildStepPage.tsx`                                   | Parent      |
+| Then optionally add a child in two steps (see screens below) | `/aanmelden/kind`                    | `children/pages/SignupChildStepPage.tsx`                                   | Parent      |
 | Log in (one form for every role) and return to the page      | `/inloggen?terug=...`                | `auth/pages/LoginPage.tsx`                                                 | Visitor     |
 | Profile (optional name and phone) with the children          | `/mijn/profiel`                      | `profile/pages/ProfilePage.tsx`, `children/components/ChildrenSection.tsx` | Parent      |
 | Add or edit a child                                          | `/mijn/kinderen/nieuw`, `/:id`       | `children/pages/ChildEditorPage.tsx`                                       | Parent      |
@@ -61,6 +61,29 @@ private, so the club gets the age (and the name, if shared) only.
 | Parents: block/unblock                                           | `/beheer/ouders`               | `admin/pages/AdminParentsPage.tsx`                                   | Admin |
 | Sports used by activities and children's favourites              | `/beheer/sporten`              | `admin/pages/AdminSportsPage.tsx`                                    | Admin |
 | Funds (financial help) shown on the Jeugdfonds page              | `/beheer/fondsen`              | `admin/pages/AdminFundsPage.tsx`                                     | Admin |
+
+## Design screens
+
+Code comments refer to the screens of the design team's flow by their code (`flow screen M15`).
+This table says where each one is built. The names come from those comments; search the code for a
+code to find the exact place.
+
+| Screen | Name                                                      | Route                           | File (under `src/features/`)                                           |
+| ------ | --------------------------------------------------------- | ------------------------------- | ---------------------------------------------------------------------- |
+| M03    | Add a child, step 1: birth month and year, name           | `/aanmelden/kind`               | `children/components/ChildForm.tsx` (`stepped`)                        |
+| M04    | Add a child, step 2: favourite sports (optional)          | `/aanmelden/kind`               | `children/components/ChildForm.tsx` (`stepped`)                        |
+| M04K   | Child added: "Continue to the app" or "Add another child" | `/aanmelden/kind`               | `children/pages/SignupChildStepPage.tsx`                               |
+| M06    | Activity list                                             | `/activiteiten`                 | `activities/pages/ActivityListPage.tsx`, `components/ActivityCard.tsx` |
+| M07    | Activity details and what a parent can do with it         | `/activiteiten/:id`             | `activities/components/ParentActivityActions.tsx`                      |
+| M08    | Jeugdfonds info                                           | `/jeugdfonds`                   | `funds/pages/JeugdfondsInfoPage.tsx`                                   |
+| M09    | Log in                                                    | `/inloggen`                     | `auth/pages/LoginPage.tsx`                                             |
+| M10    | Sign up, and "Account created" right after it             | `/aanmelden`, `/aanmelden/kind` | `auth/pages/SignupPage.tsx`, `children/pages/SignupChildStepPage.tsx`  |
+| M13    | The check: one question per screen                        | `/jeugdfonds/vragenlijst`       | `eligibility/pages/QuestionnairePage.tsx`                              |
+| M14    | Outcome of the check                                      | `/jeugdfonds/vragenlijst`       | `eligibility/pages/QuestionnairePage.tsx` (`Outcome`)                  |
+| M15    | "How can the Jeugdfonds help?", next to the costs         | `/activiteiten/:id`             | `activities/components/ActivityDetails.tsx`                            |
+| M18    | "What happens now?" after showing interest                | `/activiteiten/:id`             | `activities/components/ParentActivityActions.tsx` (`ShowInterest`)     |
+
+The "Account needed" pop-up (`auth/SignupDialog.tsx`) has no code in the comments.
 
 ## Not built yet
 

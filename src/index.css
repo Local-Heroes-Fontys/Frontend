@@ -2,6 +2,22 @@
    an @import that comes after a rule. */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;900&display=swap');
 @import 'tailwindcss';
+/* The page styles, imported here (not from AppLayout) so the production build keeps them after
+   Tailwind's reset; otherwise the reset overrides their borders and margins. */
+@import './app/layout/skeleton.css';
+@import './app/layout/brand.css';
+
+/* The header is sticky: keep anything the browser scrolls to (a "#section" link, a form field it
+   marks as missing, with its label) below it. With the role bar of a logged-in account the header
+   is taller. */
+@layer base {
+  html {
+    scroll-padding-top: 9rem;
+  }
+  html:has([data-role-bar]) {
+    scroll-padding-top: 14rem;
+  }
+}
 
 @theme {
   --color-brand: #0a38ab;
@@ -40,6 +56,13 @@
   @variant lg {
     padding-inline: --spacing(16);
   }
+}
+
+/* The brand shape from the brand guide: two big rounded corners, top left and bottom right. Every
+   card, panel, form and pop-up of the brand look uses it, so the design team changes it here. */
+@utility brand-shape {
+  border-top-left-radius: 28px;
+  border-bottom-right-radius: 28px;
 }
 
 body {

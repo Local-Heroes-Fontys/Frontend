@@ -6,6 +6,7 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { blankToNull, fieldError, toOptionalNumber } from '../../../shared/lib/forms';
+import { INTEREST_STATUS_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Card } from '../../../shared/ui/Card';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
@@ -17,15 +18,21 @@ import { interestsApi } from '../../interests/api';
 import { profileApi } from '../../profile/api';
 import { savedActivitiesApi } from '../../savedActivities/api';
 
-/** What a parent can do with an activity: save it for a child, and show interest. */
+/**
+ * What a parent can do with an activity (flow screens M07 and M15): show interest, the main action,
+ * or save it for a child to decide later.
+ */
 export function ParentActivityActions({ activityId }: { activityId: number }) {
   const children = useAsync(childrenApi.list, 'children');
   return (
     <AsyncContent state={children}>
       {(list) => (
         <section>
-          <h2>Wat wil je doen?</h2>
-          <div className="grid gap-4 md:grid-cols-2">
+          <h2>Past dit bij je kind?</h2>
+          <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+            <Card title="Ik heb interesse">
+              <ShowInterest activityId={activityId} childList={list} />
+            </Card>
             <Card title="Bewaren voor later">
               {list.length > 0 ? (
                 <SaveForChild activityId={activityId} childList={list} />
@@ -35,9 +42,6 @@ export function ParentActivityActions({ activityId }: { activityId: number }) {
                   bewaren.
                 </p>
               )}
-            </Card>
-            <Card title="Interesse tonen">
-              <ShowInterest activityId={activityId} childList={list} />
             </Card>
           </div>
         </section>
@@ -112,12 +116,31 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
     setSent(Boolean(await submit()));
   }
 
+  // Flow screen M18, "What happens now?": the next steps after showing interest.
   if (sent) {
     return (
-      <p>
-        Gelukt! De club neemt contact met je op via {phone ? 'telefoon of e-mail' : 'e-mail'}. Je
-        ziet de status bij <Link to={paths.myInterests}>mijn interesses</Link>.
-      </p>
+      <div role="status">
+        <p>
+          <strong>Je interesse is verstuurd.</strong> Wat gebeurt er nu?
+        </p>
+        <ol className="plain-list">
+          <li>
+            De club neemt contact met je op via {phone ? 'telefoon of e-mail' : 'e-mail'} en spreekt
+            een proefles af.
+          </li>
+          <li>
+            Je ziet de status bij je interesses, bijvoorbeeld &quot;
+            {INTEREST_STATUS_LABELS.TRIAL_ARRANGED}&quot;.
+          </li>
+          <li>
+            Zijn de kosten een probleem? Kijk of <Link to={paths.jeugdfonds}>het Jeugdfonds</Link>{' '}
+            kan helpen.
+          </li>
+        </ol>
+        <p>
+          <Link to={paths.myInterests}>Bekijk mijn interesses</Link>
+        </p>
+      </div>
     );
   }
   return (
@@ -156,14 +179,16 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
         error={fieldError(error, 'phone')}
         optional
       />
-      <p className="text-sm text-gray-600">
-        De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van
-        je kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden bewaard
-        in <Link to={paths.profile}>je profiel</Link>.
+      <p>
+        <small>
+          De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van
+          je kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden
+          bewaard in <Link to={paths.profile}>je profiel</Link>.
+        </small>
       </p>
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>
-        Toon interesse
+        Verstuur mijn interesse
       </button>
     </form>
   );

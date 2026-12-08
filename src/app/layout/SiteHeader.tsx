@@ -48,8 +48,9 @@ const ROLE_NAMES: Record<Role, string> = {
 
 /**
  * The white top bar from the homepage design, on every page: wordmark, the public links, the
- * "Bekijk sportaanbod" button and the account. A logged-in account also gets a second bar with
- * the links for its role. Below 1024 px the links fold into a menu, so nothing overflows on a phone.
+ * "Bekijk sportaanbod" button and "Inloggen". A logged-in account gets a second bar with the links
+ * for its role and, on the right, the account (email, password, log out). Below 1024 px the links
+ * fold into a menu, so nothing overflows on a phone.
  *
  * `landing` keeps the temporary skeleton styles (skeleton.css) off the header.
  */
@@ -89,9 +90,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-6 lg:flex">
-          {account ? (
-            <AccountMenu account={account} onLogout={handleLogout} />
-          ) : (
+          {/* A logged-in account is shown in the bar below, so the top bar fits at 1024 px. */}
+          {!account && (
             <NavLink to={paths.login} className={headerLinkClass}>
               Inloggen
             </NavLink>
@@ -136,18 +136,21 @@ export function SiteHeader() {
       )}
 
       {account && (
-        <div className="bg-surface">
+        <div className="bg-surface" data-role-bar>
           <nav
             aria-label={`Menu voor ${ROLE_NAMES[account.role].toLowerCase()}`}
-            className="page-container py-2"
+            className="page-container flex items-center justify-between gap-6 py-2"
           >
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 lg:shrink-0 lg:flex-nowrap lg:whitespace-nowrap">
               {ROLE_LINKS[account.role].map((item) => (
                 <li key={item.to}>
                   <HeaderLink item={item} />
                 </li>
               ))}
             </ul>
+            <div className="hidden min-w-0 lg:block">
+              <AccountMenu account={account} onLogout={handleLogout} />
+            </div>
           </nav>
         </div>
       )}
@@ -195,9 +198,10 @@ function AccountMenu({
   block?: boolean;
 }) {
   return (
-    <div className={block ? 'flex flex-col gap-1' : 'flex items-center gap-5'}>
+    <div className={block ? 'flex flex-col gap-1' : 'flex min-w-0 items-center gap-5'}>
       <span
-        className={`text-sm text-body ${block ? 'px-1' : 'max-w-48 truncate'}`}
+        // In the bar the email only fits from 1280 px; the phone menu always shows it.
+        className={`text-sm text-body ${block ? 'px-1' : 'hidden min-w-0 truncate xl:block'}`}
         title={account.email}
       >
         {ROLE_NAMES[account.role]}: {account.email}

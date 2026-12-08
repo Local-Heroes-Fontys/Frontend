@@ -27,9 +27,11 @@ export function SignupDialog({ open, onClose, back, message }: Props) {
   return (
     <dialog ref={dialog} onClose={onClose}>
       <SignupPrompt back={back} message={message} />
-      <button type="button" onClick={onClose}>
-        Sluiten
-      </button>
+      <footer>
+        <button type="button" onClick={onClose}>
+          Nu niet
+        </button>
+      </footer>
     </dialog>
   );
 }

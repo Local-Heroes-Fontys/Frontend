@@ -11,14 +11,15 @@ import { SectionHeading } from './SectionHeading';
 export function FinancialSection() {
   return (
     <section aria-labelledby="hulp-titel" className="bg-brand-dark text-white">
-      <div className="page-container grid items-center gap-10 py-16 lg:grid-cols-[minmax(0,548px)_1fr] lg:gap-20 lg:py-12">
+      <div className="page-container grid items-center gap-10 py-16 lg:grid-cols-2 lg:gap-12 xl:grid-cols-[minmax(0,548px)_1fr] xl:gap-20 lg:py-12">
         <img
           src={financialPhoto}
           alt="Een moeder geeft haar dochter een high five op het sportveld; het meisje houdt een bal vast."
           width={512}
           height={545}
           loading="lazy"
-          className="aspect-[548/580] w-full rounded-tl-[60px] rounded-br-[60px] object-cover"
+          // The photo is 512 px wide: never stretch it wider than that, or it gets blurry.
+          className="mx-auto aspect-[548/580] w-full max-w-[512px] rounded-tl-[60px] rounded-br-[60px] object-cover"
         />
         <div>
           <SectionHeading

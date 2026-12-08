@@ -28,6 +28,7 @@ import { ClubInterestsPage } from '../features/interests/pages/ClubInterestsPage
 import { MyInterestsPage } from '../features/interests/pages/MyInterestsPage';
 import { ProfilePage } from '../features/profile/pages/ProfilePage';
 import { SavedActivitiesPage } from '../features/savedActivities/pages/SavedActivitiesPage';
+import type { BrandHandle } from '../shared/hooks/useBrandLook';
 import { AppLayout } from './layout/AppLayout';
 import { RouteErrorPage } from './layout/RouteErrorPage';
 import { paths } from './paths';
@@ -42,6 +43,12 @@ const parent = (page: ReactNode) => only(['parent'], page);
 const club = (page: ReactNode) => only(['club_representative'], page);
 const admin = (page: ReactNode) => only(['administrator'], page);
 
+/**
+ * The pages that already have the brand design: the parent's journey and account. Every other page
+ * keeps the grey skeleton look until it is designed (see AppLayout).
+ */
+const BRAND: BrandHandle = { brand: true };
+
 export const router = createBrowserRouter([
   {
     element: <AppLayout />,
@@ -50,18 +57,22 @@ export const router = createBrowserRouter([
     children: [
       // Public: a visitor can browse (with a preview of the activity list) and read about help.
       { path: paths.home, element: <HomePage /> },
-      { path: paths.activities, element: <ActivityListPage /> },
-      { path: paths.jeugdfonds, element: <JeugdfondsInfoPage /> },
-      { path: paths.login, element: <LoginPage /> },
-      { path: paths.signup, element: <SignupPage /> },
+      { path: paths.activities, element: <ActivityListPage />, handle: BRAND },
+      { path: paths.jeugdfonds, element: <JeugdfondsInfoPage />, handle: BRAND },
+      { path: paths.login, element: <LoginPage />, handle: BRAND },
+      { path: paths.signup, element: <SignupPage />, handle: BRAND },
       // Guards itself (see the page), so a temporary password doesn't loop back to it.
       { path: paths.changePassword, element: <ChangePasswordPage /> },
 
       // Details need a login (BPMN: "Please sign up first").
-      { path: paths.activity(':id'), element: only(ANY_ACCOUNT, <ActivityDetailPage />) },
+      {
+        path: paths.activity(':id'),
+        element: only(ANY_ACCOUNT, <ActivityDetailPage />),
+        handle: BRAND,
+      },
 
-      { path: paths.signupChildStep, element: parent(<SignupChildStepPage />) },
-      { path: paths.questionnaire, element: parent(<QuestionnairePage />) },
+      { path: paths.signupChildStep, element: parent(<SignupChildStepPage />), handle: BRAND },
+      { path: paths.questionnaire, element: parent(<QuestionnairePage />), handle: BRAND },
       { path: paths.profile, element: parent(<ProfilePage />) },
       { path: paths.newChild, element: parent(<ChildEditorPage />) },
       { path: paths.editChild(':id'), element: parent(<ChildEditorPage />) },

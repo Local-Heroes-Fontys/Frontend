@@ -29,7 +29,7 @@ export function ArrowLink({ to, children, variant = 'accent', fullWidth = false 
   return (
     <Link
       to={to}
-      className={`${SHAPE} ${VARIANTS[variant]} ${fullWidth ? 'flex w-full' : 'inline-flex'} min-h-11 items-center justify-between gap-4 py-2 pr-2 pl-5 text-link font-semibold no-underline transition-colors focus-ring`}
+      className={`arrow-link ${SHAPE} ${VARIANTS[variant]} ${fullWidth ? 'flex w-full' : 'inline-flex'} min-h-11 items-center justify-between gap-4 py-2 pr-2 pl-5 text-link font-semibold no-underline transition-colors focus-ring`}
     >
       {children}
       <span

@@ -8,6 +8,8 @@ import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { parentLandingPage } from '../../activities/parentLanding';
 import { TextField } from '../../../shared/ui/FormFields';
+import { Panel } from '../../../shared/ui/Panel';
+import { WithAside } from '../../../shared/ui/WithAside';
 import type { Account } from '../types';
 import { useAuth } from '../useAuth';
 
@@ -21,9 +23,9 @@ function startPageFor(account: Account): string {
 }
 
 /**
- * BPMN process 2: "Enter email and password on the log in page". One form for parents, clubs and
- * administrators: the Backend knows from the email which account it is, and the page then opens
- * that role's start page.
+ * BPMN process 2 (flow screen M09): "Enter email and password on the log in page". One form for
+ * parents, clubs and administrators: the Backend knows from the email which account it is, and the
+ * page then opens that role's start page.
  */
 export function LoginPage() {
   const { login } = useAuth();
@@ -40,45 +42,61 @@ export function LoginPage() {
     // A temporary password has to be changed first, whatever page the login came from.
     const mustChange = account.role === 'club_representative' && account.mustChangePassword;
     if (mustChange) {
-      navigate(paths.changePassword);
+      navigate(paths.changePassword, { replace: true });
       return;
     }
     const target = readRedirect(searchParams, startPageFor(account));
-    navigate(account.role === 'parent' ? await parentLandingPage(target) : target);
+    // Replace the login page in the history, so the back button doesn't show the form again.
+    navigate(account.role === 'parent' ? await parentLandingPage(target) : target, {
+      replace: true,
+    });
   }
 
   return (
     <section>
       <h1>Inloggen</h1>
-      <form onSubmit={handleSubmit}>
-        <TextField
-          label="E-mail"
-          type="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          error={fieldError(error, 'email')}
-          required
-        />
-        <TextField
-          label="Wachtwoord"
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          error={fieldError(error, 'password')}
-          required
-        />
-        <ErrorMessage error={error} />
-        <button type="submit" disabled={submitting}>
-          Inloggen
-        </button>
-      </form>
-      <p>
-        Nog geen account? Ouders kunnen zich gratis{' '}
-        <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>
-          aanmelden
-        </Link>
-        . Een sportclub krijgt een account van de beheerder.
-      </p>
+      <p>Log in met het e-mailadres en wachtwoord van je account.</p>
+      <WithAside
+        aside={
+          <Panel as="aside" tone="outline">
+            <h2>Nog geen account?</h2>
+            <p>
+              Ouders maken gratis een account. Dan zie je alle activiteiten, de kosten en de hulp.
+            </p>
+            <p>
+              <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>
+                Maak een gratis account
+              </Link>
+            </p>
+            <p>Een sportclub krijgt een account van de beheerder.</p>
+          </Panel>
+        }
+      >
+        <form onSubmit={handleSubmit}>
+          <TextField
+            label="E-mail"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            error={fieldError(error, 'email')}
+            required
+          />
+          <TextField
+            label="Wachtwoord"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            error={fieldError(error, 'password')}
+            required
+          />
+          <ErrorMessage error={error} />
+          <button type="submit" disabled={submitting}>
+            Inloggen
+          </button>
+        </form>
+      </WithAside>
     </section>
   );
 }

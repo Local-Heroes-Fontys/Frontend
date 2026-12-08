@@ -152,14 +152,30 @@ converted once when the form is submitted.
 | Layer                                 | Who owns it            | What it is                                                                                                |
 | ------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------- |
 | `app/layout/skeleton.css`             | Developers (temporary) | Greys-only look for plain elements inside `.skeleton`: cards, forms, buttons, lists, errors               |
+| `app/layout/brand.css`                | Design team            | The same elements in the brand look, inside `.brand`: the pages whose route has `handle: BRAND`           |
 | `shared/ui` (`Card`, badges, fields)  | Developers → design    | The building blocks; the design team restyles them here once                                              |
 | `features/home/components/landing/`   | Design team            | The landing sections, with the brand colours from `index.css`; `.landing` keeps the skeleton CSS off them |
 | `app/layout/SiteHeader`, `SiteFooter` | Design team            | The brand header and footer on every page; also marked `.landing`                                         |
 
 The brand parts share their look through `index.css` (the colours, the type sizes `text-label`,
-`text-link` and `text-card-title`, and the utilities `focus-ring` and `page-container`) and through
-`shared/ui` (`ArrowLink`, `ArrowTextLink`, `BrandCard`, `Wordmark`). Use those instead of copying
-classes.
+`text-link` and `text-card-title`, and the utilities `focus-ring`, `page-container` and
+`brand-shape`, the two big rounded corners) and through `shared/ui` (`ArrowLink`, `ArrowTextLink`,
+`BrandCard`, `Wordmark`, `Panel`, `Eyebrow`, `Actions`, `ProgressBar`, `WithAside`). Use those
+instead of copying classes: a style that is needed in two places gets one home there.
+
+**How `brand.css` spaces a page.** Text gets margins only in the flow of a `section`, `aside`,
+`Panel` or pop-up (headings, paragraphs, lists, forms and `Actions` there get space; the first and
+last touch the box). Inside a card (`li`), a `form` or a `fieldset` the box's gap spaces its parts,
+so nothing there has a margin. Text on a blue `Panel` or `BrandCard` is white (`.on-brand`). So a
+page never has to undo a rule: no `!important` (`m-0!`, `text-white!`) on a page. If a page seems
+to need one, the rule in `brand.css` is too broad; make it narrower there. (A plain utility class
+already beats `brand.css`, because Tailwind's utilities layer comes after the components layer.)
+
+**Which look a page gets** is decided in one place: a route with `handle: BRAND` in `router.tsx`
+gets the brand look (`AppLayout` puts `.brand` around it); every other route keeps `.skeleton`.
+`Card`, `Badge` and the form fields read the same mark with `useBrandLook()`. Both CSS files are
+imported from `index.css`, right after Tailwind: imported from a component, the production build
+put them before Tailwind's reset, which then removed their borders and margins.
 
 Pages therefore need almost no classes: write semantic HTML and use the shared components. A list
 of records is a `<ul>` with one `<li>` per record (each becomes a card); a form is a `<form>` with

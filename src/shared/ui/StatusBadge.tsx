@@ -1,24 +1,34 @@
 import type { ReactNode } from 'react';
 
+import { useBrandLook } from '../hooks/useBrandLook';
 import { APPROVAL_STATUS_LABELS, INTEREST_STATUS_LABELS } from '../lib/labels';
 
-// Statuses as small labels. Greys only: the weight of the badge says how much it asks for
-// attention (solid = done or new, dashed = action needed). The design team adds colours here.
+// Statuses as small labels. The weight of the badge says how much it asks for attention (solid =
+// done or new, dashed = action needed): in greys on the skeleton pages, in the brand colours on the
+// brand pages (see `useBrandLook`).
 
 type Tone = 'solid' | 'light' | 'attention' | 'muted';
 
-const TONE_CLASSES: Record<Tone, string> = {
+const SKELETON_TONES: Record<Tone, string> = {
   solid: 'border-gray-800 bg-gray-800 text-white',
   light: 'border-gray-400 bg-gray-100 text-gray-800',
   attention: 'border-dashed border-gray-800 bg-white font-semibold text-gray-900',
   muted: 'border-gray-300 bg-white text-gray-500 line-through',
 };
 
+const BRAND_TONES: Record<Tone, string> = {
+  solid: 'border-brand bg-brand text-white',
+  light: 'border-muted bg-white text-brand',
+  attention: 'border-accent bg-accent text-brand-dark font-semibold',
+  muted: 'border-muted bg-white text-body/70 line-through',
+};
+
 export function Badge({ tone = 'light', children }: { tone?: Tone; children: ReactNode }) {
+  const brand = useBrandLook();
+  const toneClass = brand ? BRAND_TONES[tone] : SKELETON_TONES[tone];
+  const size = brand ? 'px-3 py-1 text-label font-semibold' : 'px-2.5 py-0.5 text-xs';
   return (
-    <span
-      className={`inline-block rounded-full border px-2.5 py-0.5 text-xs whitespace-nowrap ${TONE_CLASSES[tone]}`}
-    >
+    <span className={`inline-block rounded-full border whitespace-nowrap ${size} ${toneClass}`}>
       {children}
     </span>
   );

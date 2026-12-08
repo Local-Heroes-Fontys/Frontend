@@ -34,19 +34,20 @@ export function StepsSection() {
   ];
 
   return (
-    <section id="hoe-werkt-het" aria-labelledby="stappen-titel" className="scroll-mt-28 bg-surface">
+    <section id="hoe-werkt-het" aria-labelledby="stappen-titel" className="bg-surface">
       <div className="page-container py-16 lg:py-20">
         <SectionHeading
           id="stappen-titel"
           label="02 — Hoe werkt het?"
           title="Sporten ontdekken in drie stappen."
         />
-        <ol className="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
+        <ol className="mt-10 grid gap-6 lg:grid-cols-3 lg:gap-8">
           {steps.map((step, index) => (
-            <BrandCard key={step.title} tone={index === 1 ? 'brand-card' : 'brand'}>
-              <span className="mt-4 inline-flex size-9 items-center justify-center self-start rounded-md rounded-br-xl bg-accent text-sm font-semibold text-brand-dark">
-                <span className="sr-only">Stap </span>0{index + 1}
-              </span>
+            <BrandCard
+              key={step.title}
+              tone={index === 1 ? 'brand-card' : 'brand'}
+              step={index + 1}
+            >
               <h3 className="mt-6 text-card-title leading-tight font-bold">{step.title}</h3>
               <p className="mt-6 mb-8 flex-1 text-base leading-relaxed lg:text-lg">{step.text}</p>
               <ArrowLink to={step.link.to} fullWidth>
