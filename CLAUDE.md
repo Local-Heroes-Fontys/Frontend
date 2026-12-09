@@ -46,8 +46,12 @@ Last updated: 7 Dec 2026. `dev` is the stable branch; feature branches are compa
   - The parent journey in the brand design (`app/layout/brand.css`, routes marked `BRAND` in
     `router.tsx`): activity list and details, showing interest, the account pop-up, sign up, log in,
     the child in two steps after sign-up, Jeugdfonds info and the check (one question per screen).
+  - The activity review in the brand design: the admin's review queue as cards and the decision
+    as three choice buttons (`/beheer/activiteiten`, `/:id`), and the club's own activities with
+    their review result and the activity editor (`/club/activiteiten`, `/nieuw`, `/:id`).
   - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) for the pages that
-    are not designed yet (club, admin, the parent's account pages).
+    are not designed yet (the club dashboard and interests, the other admin pages, the parent's
+    account pages).
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).

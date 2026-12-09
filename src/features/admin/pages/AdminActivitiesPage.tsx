@@ -4,11 +4,13 @@ import { Link } from 'react-router';
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
+import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
+import { SelectField } from '../../../shared/ui/FormFields';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
-import { SelectField } from '../../../shared/ui/FormFields';
-import type { ApprovalStatus } from '../../activities/types';
+import type { Activity, ApprovalStatus } from '../../activities/types';
 import { adminApi } from '../api';
 
 /**
@@ -25,43 +27,72 @@ export function AdminActivitiesPage() {
   return (
     <section>
       <h1>Activiteiten beoordelen</h1>
-      <SelectField
-        label="Status"
-        value={query.approvalStatus ?? ''}
-        options={[{ value: '', label: 'Alle' }, ...toOptions(APPROVAL_STATUS_LABELS)]}
-        onChange={(e) =>
-          setQuery({
-            page: 1,
-            approvalStatus: (e.target.value || undefined) as ApprovalStatus | undefined,
-          })
-        }
-      />
+      <p>
+        Nieuwe en gewijzigde activiteiten zijn pas zichtbaar voor ouders als je ze goedkeurt. Open
+        een activiteit om haar te bekijken en een beslissing te nemen.
+      </p>
+      <fieldset className="grid gap-4 sm:grid-cols-3">
+        <legend>Filter</legend>
+        <SelectField
+          label="Status"
+          value={query.approvalStatus ?? ''}
+          options={[{ value: '', label: 'Alle' }, ...toOptions(APPROVAL_STATUS_LABELS)]}
+          onChange={(e) =>
+            setQuery({
+              page: 1,
+              approvalStatus: (e.target.value || undefined) as ApprovalStatus | undefined,
+            })
+          }
+        />
+      </fieldset>
       <AsyncContent state={activities}>
-        {({ data, pagination }) => (
-          <>
-            {data.length === 0 && <p>Geen activiteiten.</p>}
-            <ul>
-              {data.map((activity) => (
-                <li key={activity.id}>
-                  <span className="grow">
-                    <Link to={paths.adminActivity(activity.id)}>{activity.name}</Link>
-                    <span className="block text-sm text-gray-600">
-                      {activity.club.name} · {activity.sport.name} · bijgewerkt{' '}
-                      {new Date(activity.updatedAt).toLocaleDateString('nl-NL')}
-                    </span>
-                  </span>
-                  <ApprovalBadge status={activity.approvalStatus} />
-                  <Link to={paths.adminActivity(activity.id)}>Beoordelen</Link>
-                </li>
-              ))}
-            </ul>
-            <PaginationControls
-              pagination={pagination}
-              onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
-            />
-          </>
-        )}
+        {({ data, pagination }) =>
+          pagination.total === 0 ? (
+            <p>Geen activiteiten met deze status.</p>
+          ) : (
+            <>
+              <p>
+                <strong>{pagination.total} activiteiten</strong> gevonden
+              </p>
+              <ul className="md:grid-cols-2 xl:grid-cols-3">
+                {data.map((activity) => (
+                  <ReviewCard key={activity.id} activity={activity} />
+                ))}
+              </ul>
+              <PaginationControls
+                pagination={pagination}
+                onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
+              />
+            </>
+          )
+        }
       </AsyncContent>
     </section>
+  );
+}
+
+/** One activity in the queue: what it is, whose it is, and where it stands. */
+function ReviewCard({ activity }: { activity: Activity }) {
+  return (
+    <li>
+      <hgroup>
+        <Eyebrow>
+          {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
+        </Eyebrow>
+        <h3>
+          <Link to={paths.adminActivity(activity.id)}>{activity.name}</Link>
+        </h3>
+        <p>{activity.club.name}</p>
+      </hgroup>
+      <dl>
+        <dt>Status</dt>
+        <dd>
+          <ApprovalBadge status={activity.approvalStatus} />
+        </dd>
+        <dt>Bijgewerkt</dt>
+        <dd>{new Date(activity.updatedAt).toLocaleDateString('nl-NL')}</dd>
+      </dl>
+      <ArrowTextLink to={paths.adminActivity(activity.id)}>Beoordelen</ArrowTextLink>
+    </li>
   );
 }

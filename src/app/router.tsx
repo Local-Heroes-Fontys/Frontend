@@ -44,7 +44,8 @@ const club = (page: ReactNode) => only(['club_representative'], page);
 const admin = (page: ReactNode) => only(['administrator'], page);
 
 /**
- * The pages that already have the brand design: the parent's journey and account. Every other page
+ * The pages that already have the brand design: the parent's journey and the activity review
+ * (the admin's queue and decision, the club's own activities and editor). Every other page
  * keeps the grey skeleton look until it is designed (see AppLayout).
  */
 const BRAND: BrandHandle = { brand: true };
@@ -80,13 +81,21 @@ export const router = createBrowserRouter([
       { path: paths.myInterests, element: parent(<MyInterestsPage />) },
 
       { path: paths.club, element: club(<ClubDashboardPage />) },
-      { path: paths.clubActivities, element: club(<OwnActivitiesPage />) },
-      { path: paths.newClubActivity, element: club(<ClubActivityEditorPage />) },
-      { path: paths.editClubActivity(':id'), element: club(<ClubActivityEditorPage />) },
+      { path: paths.clubActivities, element: club(<OwnActivitiesPage />), handle: BRAND },
+      { path: paths.newClubActivity, element: club(<ClubActivityEditorPage />), handle: BRAND },
+      {
+        path: paths.editClubActivity(':id'),
+        element: club(<ClubActivityEditorPage />),
+        handle: BRAND,
+      },
       { path: paths.clubInterests, element: club(<ClubInterestsPage />) },
 
-      { path: paths.adminActivities, element: admin(<AdminActivitiesPage />) },
-      { path: paths.adminActivity(':id'), element: admin(<AdminActivityReviewPage />) },
+      { path: paths.adminActivities, element: admin(<AdminActivitiesPage />), handle: BRAND },
+      {
+        path: paths.adminActivity(':id'),
+        element: admin(<AdminActivityReviewPage />),
+        handle: BRAND,
+      },
       { path: paths.adminClubs, element: admin(<AdminClubsPage />) },
       { path: paths.adminNewClub, element: admin(<AdminNewClubPage />) },
       { path: paths.adminClub(':id'), element: admin(<AdminClubPage />) },

@@ -7,9 +7,10 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { blankToNull, fieldError } from '../../../shared/lib/forms';
 import { APPROVAL_STATUS_LABELS } from '../../../shared/lib/labels';
+import { Actions } from '../../../shared/ui/Actions';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { SelectField, TextAreaField } from '../../../shared/ui/FormFields';
+import { TextAreaField } from '../../../shared/ui/FormFields';
 import { ActivityDetails } from '../../activities/components/ActivityDetails';
 import type { ActivityDecision } from '../api';
 import { adminApi } from '../api';
@@ -30,7 +31,11 @@ export function AdminActivityReviewPage() {
         {(loaded) => (
           <>
             <ActivityDetails activity={loaded} showReview />
-            <h2>Beslissing</h2>
+            <h2 id={DECISION_HEADING}>Beslissing</h2>
+            <p>
+              Goedgekeurd is meteen zichtbaar voor ouders. Bij &quot;Aanpassen nodig&quot; of
+              &quot;Afgewezen&quot; ziet de club je opmerking bij haar activiteiten.
+            </p>
             <ReviewForm id={id} onReviewed={activity.reload} />
           </>
         )}
@@ -38,6 +43,8 @@ export function AdminActivityReviewPage() {
     </section>
   );
 }
+
+const DECISION_HEADING = 'review-decision';
 
 function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) {
   const [decision, setDecision] = useState<ActivityDecision>('APPROVED');
@@ -56,12 +63,20 @@ function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) 
 
   return (
     <form onSubmit={handleSubmit}>
-      <SelectField
-        label="Beslissing"
-        value={decision}
-        options={DECISIONS.map((value) => ({ value, label: APPROVAL_STATUS_LABELS[value] }))}
-        onChange={(e) => setDecision(e.target.value as ActivityDecision)}
-      />
+      {/* Three choices side by side, like the answers in the Jeugdfonds check: one tap each. */}
+      <Actions labelledBy={DECISION_HEADING}>
+        {DECISIONS.map((value) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={decision === value}
+            disabled={submitting}
+            onClick={() => setDecision(value)}
+          >
+            {APPROVAL_STATUS_LABELS[value]}
+          </button>
+        ))}
+      </Actions>
       {decision !== 'APPROVED' && (
         <TextAreaField
           label={
@@ -76,7 +91,7 @@ function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) 
       )}
       <ErrorMessage error={error} />
       <button type="submit" disabled={submitting}>
-        Opslaan
+        Beslissing opslaan
       </button>
     </form>
   );
