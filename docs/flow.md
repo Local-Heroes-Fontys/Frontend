@@ -89,4 +89,6 @@ The "Account needed" pop-up (`auth/SignupDialog.tsx`) has no code in the comment
 
 Missing in the Backend too, so not in the app: notifications (incl. the club's update to
 interested parents), forgotten password, keeping the old version of an edited
-activity, storing the privacy consent, and the real Jeugdfonds questions and text.
+activity, storing the privacy consent, a postcode at sign-up (to check that a family lives in
+Eindhoven; the Jeugdfonds check only asks it as a question), and the real Jeugdfonds questions and
+text.
