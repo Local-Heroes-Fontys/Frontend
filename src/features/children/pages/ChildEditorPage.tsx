@@ -1,7 +1,8 @@
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
+import { Actions } from '../../../shared/ui/Actions';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { childrenApi } from '../api';
 import { ChildForm } from '../components/ChildForm';
@@ -16,13 +17,15 @@ export function ChildEditorPage() {
     return (
       <section>
         <h1>Kind toevoegen</h1>
+        <Intro />
         <ChildForm
-          submitLabel="Toevoegen"
+          submitLabel="Kind toevoegen"
           onSubmit={async (input) => {
             await childrenApi.create(input);
             goBack();
           }}
         />
+        <BackToProfile />
       </section>
     );
   }
@@ -34,6 +37,7 @@ function EditChild({ id, onDone }: { id: number; onDone: () => void }) {
   return (
     <section>
       <h1>Kind wijzigen</h1>
+      <Intro />
       <AsyncContent state={child}>
         {(loaded) => (
           <ChildForm
@@ -46,6 +50,21 @@ function EditChild({ id, onDone }: { id: number; onDone: () => void }) {
           />
         )}
       </AsyncContent>
+      <BackToProfile />
     </section>
+  );
+}
+
+function Intro() {
+  return (
+    <p>Met de leeftijd en favoriete sporten van je kind laten we activiteiten zien die passen.</p>
+  );
+}
+
+function BackToProfile() {
+  return (
+    <Actions>
+      <Link to={paths.profile}>Terug naar mijn profiel</Link>
+    </Actions>
   );
 }

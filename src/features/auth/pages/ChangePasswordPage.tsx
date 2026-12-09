@@ -7,19 +7,22 @@ import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { TextField } from '../../../shared/ui/FormFields';
+import { Panel } from '../../../shared/ui/Panel';
 import { SignupPrompt } from '../SignupPrompt';
 import { authApi } from '../api';
 import { useAuth } from '../useAuth';
 
 /**
  * For every role. A club representative lands here after the first login, because the
- * administrator chose a temporary password (Backend docs/auth.md, "Temporary passwords").
+ * administrator chose a temporary password (Backend docs/auth.md, "Temporary passwords"), and then
+ * goes on to the club dashboard. Anyone else stays here and sees that the password was changed.
  */
 export function ChangePasswordPage() {
   const { account, initializing, refresh } = useAuth();
   const navigate = useNavigate();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [changed, setChanged] = useState(false);
   const { submit, submitting, error } = useSubmit(async () => {
     await authApi.changePassword({ currentPassword, newPassword });
     await refresh();
@@ -33,9 +36,25 @@ export function ChangePasswordPage() {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (await submit()) {
-      navigate(account?.role === 'club_representative' ? paths.club : paths.home);
+    if (!(await submit())) return;
+    if (account?.role === 'club_representative') {
+      navigate(paths.club);
+      return;
     }
+    setCurrentPassword('');
+    setNewPassword('');
+    setChanged(true);
+  }
+
+  if (changed) {
+    return (
+      <section>
+        <h1>Wachtwoord wijzigen</h1>
+        <Panel role="status">
+          <p>Je nieuwe wachtwoord is opgeslagen. Gebruik het de volgende keer dat je inlogt.</p>
+        </Panel>
+      </section>
+    );
   }
 
   return (
@@ -48,6 +67,7 @@ export function ChangePasswordPage() {
         <TextField
           label="Huidig wachtwoord"
           type="password"
+          autoComplete="current-password"
           value={currentPassword}
           onChange={(e) => setCurrentPassword(e.target.value)}
           error={fieldError(error, 'currentPassword')}
@@ -56,6 +76,9 @@ export function ChangePasswordPage() {
         <TextField
           label="Nieuw wachtwoord (minstens 8 tekens)"
           type="password"
+          autoComplete="new-password"
+          minLength={8}
+          maxLength={128}
           value={newPassword}
           onChange={(e) => setNewPassword(e.target.value)}
           error={fieldError(error, 'newPassword')}

@@ -62,7 +62,7 @@ export const router = createBrowserRouter([
       { path: paths.login, element: <LoginPage />, handle: BRAND },
       { path: paths.signup, element: <SignupPage />, handle: BRAND },
       // Guards itself (see the page), so a temporary password doesn't loop back to it.
-      { path: paths.changePassword, element: <ChangePasswordPage /> },
+      { path: paths.changePassword, element: <ChangePasswordPage />, handle: BRAND },
 
       // Details need a login (BPMN: "Please sign up first").
       {
@@ -73,11 +73,15 @@ export const router = createBrowserRouter([
 
       { path: paths.signupChildStep, element: parent(<SignupChildStepPage />), handle: BRAND },
       { path: paths.questionnaire, element: parent(<QuestionnairePage />), handle: BRAND },
-      { path: paths.profile, element: parent(<ProfilePage />) },
-      { path: paths.newChild, element: parent(<ChildEditorPage />) },
-      { path: paths.editChild(':id'), element: parent(<ChildEditorPage />) },
-      { path: paths.savedActivities(':childId'), element: parent(<SavedActivitiesPage />) },
-      { path: paths.myInterests, element: parent(<MyInterestsPage />) },
+      { path: paths.profile, element: parent(<ProfilePage />), handle: BRAND },
+      { path: paths.newChild, element: parent(<ChildEditorPage />), handle: BRAND },
+      { path: paths.editChild(':id'), element: parent(<ChildEditorPage />), handle: BRAND },
+      {
+        path: paths.savedActivities(':childId'),
+        element: parent(<SavedActivitiesPage />),
+        handle: BRAND,
+      },
+      { path: paths.myInterests, element: parent(<MyInterestsPage />), handle: BRAND },
 
       { path: paths.club, element: club(<ClubDashboardPage />) },
       { path: paths.clubActivities, element: club(<OwnActivitiesPage />) },
