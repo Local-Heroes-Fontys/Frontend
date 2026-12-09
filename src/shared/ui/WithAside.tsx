@@ -10,7 +10,9 @@ interface Props {
 /** A form with side information next to it, as on the log-in and sign-up pages. Layout only. */
 export function WithAside({ children, aside }: Props) {
   return (
-    <div className="with-aside grid items-start gap-x-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+    // The first column is as wide as a form (max-w-2xl), so the side information sits right next
+    // to it instead of at the far edge of a wide screen.
+    <div className="with-aside grid items-start gap-x-10 gap-y-6 lg:grid-cols-[minmax(0,42rem)_minmax(0,24rem)]">
       {children}
       {aside}
     </div>

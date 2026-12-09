@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
+import { formatEuro } from '../../../shared/lib/format';
 import {
   COST_FREQUENCY_LABELS,
   LOCATION_TYPE_LABELS,
@@ -84,7 +85,8 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
           <ul>
             {activity.costItems.map((item) => (
               <li key={item.id}>
-                {item.type}: € {item.amount} ({COST_FREQUENCY_LABELS[item.frequency].toLowerCase()})
+                {item.type}: {formatEuro(item.amount)} (
+                {COST_FREQUENCY_LABELS[item.frequency].toLowerCase()})
               </li>
             ))}
           </ul>
