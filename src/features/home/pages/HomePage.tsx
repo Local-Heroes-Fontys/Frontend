@@ -18,7 +18,7 @@ export function HomePage() {
 
   // React Router doesn't scroll to "#hoe-werkt-het" on its own, so the header and footer links
   // to a section would only open the top of the page. `key` changes on every click, also when the
-  // hash stays the same, so a second click on "Bekijk sporten" scrolls again.
+  // hash stays the same, so a second click on "Hoe werkt het?" scrolls again.
   useEffect(() => {
     if (!hash) return;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

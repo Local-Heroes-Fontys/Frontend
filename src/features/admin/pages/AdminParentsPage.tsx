@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { useAsync } from '../../../shared/hooks/useAsync';
+import { formatDate } from '../../../shared/lib/format';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { BlockedBadge } from '../../../shared/ui/StatusBadge';
@@ -49,7 +50,7 @@ export function AdminParentsPage() {
                   <span className="grow">
                     {parent.email}
                     <span className="block text-sm text-gray-600">
-                      Account sinds {new Date(parent.createdAt).toLocaleDateString('nl-NL')}
+                      Account sinds {formatDate(parent.createdAt)}
                     </span>
                   </span>
                   <BlockedBadge blocked={parent.blocked} />

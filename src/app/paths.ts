@@ -4,8 +4,6 @@ export const paths = {
   home: '/',
   /** The "Hoe werkt het?" section on the home page (HomePage scrolls to it). */
   howItWorks: '/#hoe-werkt-het',
-  /** The "Welke sport past bij jouw kind?" section on the home page. */
-  homeSports: '/#sporten',
   activities: '/activiteiten',
   /** The list filtered by one sport (the sport cards on the home page). */
   activitiesForSport: (sportId: number) => `/activiteiten?sportId=${sportId}`,

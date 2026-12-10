@@ -4,6 +4,7 @@ import { Link } from 'react-router';
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
+import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
@@ -113,7 +114,7 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
           <ApprovalBadge status={activity.approvalStatus} />
         </dd>
         <dt>Bijgewerkt</dt>
-        <dd>{new Date(activity.updatedAt).toLocaleDateString('nl-NL')}</dd>
+        <dd>{formatDate(activity.updatedAt)}</dd>
       </dl>
       {activity.reviewNote && (
         <p>

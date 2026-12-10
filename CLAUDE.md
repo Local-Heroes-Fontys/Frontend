@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 7 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 10 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
@@ -49,9 +49,13 @@ Last updated: 7 Dec 2026. `dev` is the stable branch; feature branches are compa
   - The activity review in the brand design: the admin's review queue as cards and the decision
     as three choice buttons (`/beheer/activiteiten`, `/:id`), and the club's own activities with
     their review result and the activity editor (`/club/activiteiten`, `/nieuw`, `/:id`).
+  - The parent's account pages in the brand design: profile and children, adding and editing a
+    child, saved activities, my interests (same cards as the activity list), and the password page
+    (shared with every role).
+  - The texts of the parent pages reviewed: one name per place (see docs/architecture.md, "Labels
+    and text"), and every link and button goes where its text says.
   - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) for the pages that
-    are not designed yet (the club dashboard and interests, the other admin pages, the parent's
-    account pages).
+    are not designed yet (club, admin).
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).
@@ -63,7 +67,7 @@ Last updated: 7 Dec 2026. `dev` is the stable branch; feature branches are compa
     statement, accessibility) are left out until those pages exist.
   - Texts still marked `TODO`: the Jeugdfonds information and the privacy statement at sign-up.
   - Missing in the Backend too: notifications, forgotten password, keeping the old version of an
-    edited activity.
+    edited activity, a postcode at sign-up (to check that a family lives in Eindhoven).
 
 ## Tech stack (decided)
 
@@ -105,7 +109,8 @@ src/
     api/                httpClient (the only fetch), ApiError/NetworkError, tokenStore, shared types
     config/env.ts       The only place that reads import.meta.env
     hooks/              useAsync (load data), useSubmit (forms and buttons)
-    lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers)
+    lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers),
+                        format.ts (formatDate, formatEuro: how dates and amounts are shown)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,
                         PaginationControls, ArrowLink (brand button link), ArrowTextLink (text
                         link with an arrow), BrandCard (card with the orange tab), Wordmark (logo),
@@ -206,6 +211,7 @@ in the PR template. See [docs/contributing.md](docs/contributing.md) for the rev
   Test data is fictional and in Dutch.
 - **Finish with** `npm run check && npm run build`, and say what you checked in the browser (or
   that you couldn't). Update `docs/flow.md` and the **Status** above when the flow changes.
+- **Reviewing a branch or PR:** follow `.claude/skills/review-branch/SKILL.md` (`/review-branch`).
 - **When unsure** what the flow should do, look at the BPMN mapping in [docs/flow.md](docs/flow.md)
   and ask; don't guess a business rule.
 

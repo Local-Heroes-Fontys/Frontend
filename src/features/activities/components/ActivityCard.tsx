@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { formatEuro } from '../../../shared/lib/format';
 import {
   COST_FREQUENCY_LABELS,
   LOCATION_TYPE_LABELS,
@@ -12,6 +13,13 @@ interface Props {
   activity: Activity;
   /** The name as a link or button: what clicking it does depends on who is looking. */
   title: ReactNode;
+  /** A status label in the top-right corner of the card, next to the title (e.g. InterestBadge). */
+  badge?: ReactNode;
+  /**
+   * Shown under the details, e.g. when it was saved. Small secondary actions go in a `<footer>`
+   * here: brand.css gives it the same look on every card.
+   */
+  children?: ReactNode;
 }
 
 /**
@@ -19,16 +27,19 @@ interface Props {
  * detail page. The order follows what parents asked about most: who it is for, where and when,
  * and what it costs.
  */
-export function ActivityCard({ activity, title }: Props) {
+export function ActivityCard({ activity, title, badge, children }: Props) {
   return (
     <li>
-      <hgroup>
-        <Eyebrow>
-          {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
-        </Eyebrow>
-        <h3>{title}</h3>
-        <p>{activity.club.name}</p>
-      </hgroup>
+      <header>
+        <hgroup>
+          <Eyebrow>
+            {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
+          </Eyebrow>
+          <h3>{title}</h3>
+          <p>{activity.club.name}</p>
+        </hgroup>
+        {badge}
+      </header>
       <dl>
         <dt>Waar</dt>
         <dd>
@@ -49,12 +60,13 @@ export function ActivityCard({ activity, title }: Props) {
                 activity.costItems
                   .map(
                     (item) =>
-                      `€ ${item.amount} ${COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}`,
+                      `${formatEuro(item.amount)} ${COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}`,
                   )
                   .join(' + ')}
           </strong>
         </dd>
       </dl>
+      {children}
     </li>
   );
 }

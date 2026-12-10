@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
+import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
@@ -10,6 +11,7 @@ import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField } from '../../../shared/ui/FormFields';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
+import { ActivityCardList } from '../../activities/components/ActivityCardList';
 import type { Activity, ApprovalStatus } from '../../activities/types';
 import { adminApi } from '../api';
 
@@ -52,13 +54,16 @@ export function AdminActivitiesPage() {
           ) : (
             <>
               <p>
-                <strong>{pagination.total} activiteiten</strong> gevonden
+                <strong>
+                  {pagination.total} {pagination.total === 1 ? 'activiteit' : 'activiteiten'}
+                </strong>{' '}
+                gevonden
               </p>
-              <ul className="md:grid-cols-2 xl:grid-cols-3">
+              <ActivityCardList>
                 {data.map((activity) => (
                   <ReviewCard key={activity.id} activity={activity} />
                 ))}
-              </ul>
+              </ActivityCardList>
               <PaginationControls
                 pagination={pagination}
                 onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
@@ -90,7 +95,7 @@ function ReviewCard({ activity }: { activity: Activity }) {
           <ApprovalBadge status={activity.approvalStatus} />
         </dd>
         <dt>Bijgewerkt</dt>
-        <dd>{new Date(activity.updatedAt).toLocaleDateString('nl-NL')}</dd>
+        <dd>{formatDate(activity.updatedAt)}</dd>
       </dl>
       <ArrowTextLink to={paths.adminActivity(activity.id)}>Beoordelen</ArrowTextLink>
     </li>

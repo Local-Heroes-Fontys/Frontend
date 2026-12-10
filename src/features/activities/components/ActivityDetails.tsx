@@ -1,6 +1,7 @@
 import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
+import { formatEuro } from '../../../shared/lib/format';
 import {
   COST_FREQUENCY_LABELS,
   LOCATION_TYPE_LABELS,
@@ -84,24 +85,23 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
           <ul>
             {activity.costItems.map((item) => (
               <li key={item.id}>
-                {item.type}: € {item.amount} ({COST_FREQUENCY_LABELS[item.frequency].toLowerCase()})
+                {item.type}: {formatEuro(item.amount)} (
+                {COST_FREQUENCY_LABELS[item.frequency].toLowerCase()})
               </li>
             ))}
           </ul>
         )}
-        {/* Flow screen M15: "How can the Jeugdfonds help?" right next to the costs. */}
-        <p>
-          <Link to={paths.jeugdfonds}>Hoe kan het Jeugdfonds helpen?</Link>
-        </p>
       </Card>
 
+      {/* Flow screen M15: "How can the Jeugdfonds help?", right below the costs. One link to
+          financial help, not one in each card. */}
       <Card title="Financiële hulp">
         <p>
           Zijn de kosten een probleem? Het Jeugdfonds Sport &amp; Cultuur kan helpen. Het geld gaat
           rechtstreeks naar de club.
         </p>
         <p>
-          <Link to={paths.jeugdfonds}>Bekijk het Jeugdfonds en andere hulp</Link>
+          <Link to={paths.jeugdfonds}>Bekijk financiële hulp</Link>
         </p>
       </Card>
     </article>
