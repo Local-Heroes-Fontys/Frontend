@@ -4,14 +4,19 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { MONTH_LABELS } from '../../../shared/lib/labels';
+import { Actions } from '../../../shared/ui/Actions';
+import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
+import { Panel } from '../../../shared/ui/Panel';
 import { childLabel, childrenApi } from '../api';
 import type { Child } from '../api';
 
 /**
- * The parent's children on the profile page: add, edit, delete, and per child the saved
- * activities and the activity list filtered for them.
+ * The parent's children on the profile page, one card each: add, edit, delete, and per child the
+ * activities that fit and the saved activities. A part of the page's one section (a heading and
+ * its blocks), so brand.css spaces it like the rest of the page.
  */
 export function ChildrenSection() {
   const children = useAsync(childrenApi.list, 'children');
@@ -21,49 +26,75 @@ export function ChildrenSection() {
   });
 
   return (
-    <section>
+    <>
       <h2>Mijn kinderen</h2>
-      <p>
-        Met de leeftijd en favoriete sporten van je kind laten we activiteiten zien die passen.{' '}
-        <Link to={paths.newChild}>Kind toevoegen</Link>
-      </p>
+      <p>Met de leeftijd en favoriete sporten van je kind laten we activiteiten zien die passen.</p>
       <ErrorMessage error={remove.error} />
       <AsyncContent state={children}>
         {(list) =>
           list.length === 0 ? (
-            <p>Nog geen kinderen toegevoegd.</p>
+            <Panel action={<ArrowLink to={paths.newChild}>Kind toevoegen</ArrowLink>}>
+              <p>Je hebt nog geen kind toegevoegd.</p>
+            </Panel>
           ) : (
-            <ul>
-              {list.map((child) => (
-                <li key={child.id}>
-                  {describe(child)} <Link to={paths.editChild(child.id)}>Wijzigen</Link>{' '}
-                  <Link to={paths.activitiesForChild(child.id)}>Activiteiten voor dit kind</Link>{' '}
-                  <Link to={paths.savedActivities(child.id)}>Opgeslagen activiteiten</Link>{' '}
-                  <button
-                    type="button"
-                    disabled={remove.submitting}
-                    onClick={() => {
-                      if (confirm('Dit kind en de opgeslagen activiteiten verwijderen?')) {
-                        void remove.submit(child.id);
-                      }
-                    }}
-                  >
-                    Verwijderen
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="md:grid-cols-2">
+                {list.map((child) => (
+                  <li key={child.id}>
+                    <hgroup>
+                      <Eyebrow>Geboren {born(child)}</Eyebrow>
+                      <h3>{childLabel(child)}</h3>
+                    </hgroup>
+                    <p>
+                      Favoriete sporten:{' '}
+                      {child.favouriteSports.map((sport) => sport.name).join(', ') || 'nog geen'}
+                    </p>
+                    <Actions>
+                      <ArrowLink to={paths.activitiesForChild(child.id)}>
+                        Activiteiten die passen
+                      </ArrowLink>
+                      <ArrowLink to={paths.savedActivities(child.id)} variant="brand">
+                        Opgeslagen activiteiten
+                      </ArrowLink>
+                    </Actions>
+                    <footer>
+                      <Link to={paths.editChild(child.id)}>Wijzigen</Link>
+                      <button
+                        type="button"
+                        disabled={remove.submitting}
+                        onClick={() => {
+                          // Backend docs/parents-and-children.md: the saved entries go with it.
+                          if (
+                            confirm(
+                              `${childLabel(child)} en de opgeslagen activiteiten verwijderen?`,
+                            )
+                          ) {
+                            void remove.submit(child.id);
+                          }
+                        }}
+                      >
+                        Verwijderen
+                      </button>
+                    </footer>
+                  </li>
+                ))}
+              </ul>
+              <Actions>
+                <ArrowLink to={paths.newChild} variant="brand">
+                  Nog een kind toevoegen
+                </ArrowLink>
+              </Actions>
+            </>
           )
         }
       </AsyncContent>
-    </section>
+    </>
   );
 }
 
-function describe(child: Child): string {
-  const born = child.birthMonth
+/** "april 2018": the Backend stores the month and the year, never the day. */
+function born(child: Child): string {
+  return child.birthMonth
     ? `${MONTH_LABELS[child.birthMonth - 1].toLowerCase()} ${child.birthYear}`
     : String(child.birthYear);
-  const sports = child.favouriteSports.map((sport) => sport.name).join(', ') || 'geen voorkeur';
-  return `${childLabel(child)}, geboren ${born}. Sporten: ${sports}.`;
 }

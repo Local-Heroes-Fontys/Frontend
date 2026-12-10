@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
+import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
@@ -47,7 +48,7 @@ export function AdminActivitiesPage() {
                     <Link to={paths.adminActivity(activity.id)}>{activity.name}</Link>
                     <span className="block text-sm text-gray-600">
                       {activity.club.name} · {activity.sport.name} · bijgewerkt{' '}
-                      {new Date(activity.updatedAt).toLocaleDateString('nl-NL')}
+                      {formatDate(activity.updatedAt)}
                     </span>
                   </span>
                   <ApprovalBadge status={activity.approvalStatus} />

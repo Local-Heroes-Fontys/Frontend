@@ -12,6 +12,7 @@ import { childrenApi } from '../../children/api';
 import { useSports } from '../../sports/api';
 import { activitiesApi } from '../api';
 import { ActivityCard } from '../components/ActivityCard';
+import { ActivityCardList } from '../components/ActivityCardList';
 import { ActivityFiltersForm } from '../components/ActivityFiltersForm';
 import type { Activity, ActivityList } from '../types';
 import { useActivityFilters } from '../useActivityFilters';
@@ -84,7 +85,7 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
       <p>
         <strong>{list.pagination.total} activiteiten</strong> gevonden
       </p>
-      <ul className="md:grid-cols-2 xl:grid-cols-3">
+      <ActivityCardList>
         {list.data.map((activity) => (
           <ActivityRow key={activity.id} activity={activity} onLockedClick={onLockedClick} />
         ))}
@@ -98,7 +99,7 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
               <p>Kosten</p>
             </li>
           ))}
-      </ul>
+      </ActivityCardList>
       {list.preview ? (
         hidden > 0 && (
           <Panel
