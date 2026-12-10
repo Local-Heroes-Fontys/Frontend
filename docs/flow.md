@@ -33,12 +33,12 @@ When the flow changes: change the code, then this page, then **Status** in [CLAU
 
 ## Club dashboard and activities (process 4) – club representatives
 
-| BPMN step                                                            | Route                              | File                                                                        | Who  |
-| -------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------- | ---- |
-| First login with the temporary password: choose a new one            | `/wachtwoord`                      | `auth/pages/ChangePasswordPage.tsx`                                         | Club |
-| Dashboard: club details (online at once, no review)                  | `/club`                            | `club/pages/ClubDashboardPage.tsx`                                          | Club |
-| Own activities and their review result (incl. the admin's note)      | `/club/activiteiten`               | `club/pages/OwnActivitiesPage.tsx`                                          | Club |
-| Create a new activity / edit one (goes to review, hidden until then) | `/club/activiteiten/nieuw`, `/:id` | `club/pages/ClubActivityEditorPage.tsx`, `club/components/ActivityForm.tsx` | Club |
+| BPMN step                                                           | Route                              | File                                                                        | Who  |
+| ------------------------------------------------------------------- | ---------------------------------- | --------------------------------------------------------------------------- | ---- |
+| First login with the temporary password: choose a new one           | `/wachtwoord`                      | `auth/pages/ChangePasswordPage.tsx`                                         | Club |
+| Dashboard: club details (online at once, no review)                 | `/club`                            | `club/pages/ClubDashboardPage.tsx`                                          | Club |
+| Own activities and their review result (incl. the admin's note)     | `/club/activiteiten`               | `club/pages/OwnActivitiesPage.tsx`                                          | Club |
+| Create / edit an activity in 4 steps (to review, hidden until then) | `/club/activiteiten/nieuw`, `/:id` | `club/pages/ClubActivityEditorPage.tsx`, `club/components/ActivityForm.tsx` | Club |
 
 ## Interests (processes 1 and 5) – a parent shows interest, the club follows up
 

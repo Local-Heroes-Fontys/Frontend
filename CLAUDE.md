@@ -48,7 +48,9 @@ Last updated: 7 Dec 2026. `dev` is the stable branch; feature branches are compa
     the child in two steps after sign-up, Jeugdfonds info and the check (one question per screen).
   - The activity review in the brand design: the admin's review queue as cards and the decision
     as three choice buttons (`/beheer/activiteiten`, `/:id`), and the club's own activities with
-    their review result and the activity editor (`/club/activiteiten`, `/nieuw`, `/:id`).
+    their review result and the activity editor (`/club/activiteiten`, `/nieuw`, `/:id`). The
+    editor works in four steps: about the activity, where and when, costs, then a check of
+    everything before it goes to the administrator.
   - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) for the pages that
     are not designed yet (the club dashboard and interests, the other admin pages, the parent's
     account pages).

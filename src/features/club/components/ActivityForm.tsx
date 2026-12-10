@@ -1,6 +1,7 @@
 import type { FormEvent, ReactNode } from 'react';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 
+import { isApiError } from '../../../shared/api/ApiError';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import {
@@ -9,8 +10,11 @@ import {
   WEEKDAY_LABELS,
   toOptions,
 } from '../../../shared/lib/labels';
+import { Actions } from '../../../shared/ui/Actions';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
+import { ProgressBar } from '../../../shared/ui/ProgressBar';
 import type { Sport } from '../../sports/api';
 import type {
   Activity,
@@ -27,16 +31,43 @@ interface Props {
   /** The activity to edit; empty for a new one. */
   initial?: Activity;
   onSubmit: (input: ActivityInput) => Promise<unknown>;
+  /** "Terug" on the first step: leave the form without saving. */
+  onCancel: () => void;
 }
 
 const NEW_SLOT: Schedule = { dayOfWeek: 'WEDNESDAY', startTime: '17:00', endTime: '18:00' };
 const NEW_COST: CostItem = { type: '', amount: '', frequency: 'MONTHLY' };
 
 /**
+ * The form in four short steps instead of one long page. Each step names the fields it shows, so a
+ * Backend error on one of them sends the club back to that step. The last step is a check of
+ * everything before it goes to the administrator.
+ */
+const STEPS: { title: string; fields: string[] }[] = [
+  { title: 'Over de activiteit', fields: ['name', 'description', 'sportId', 'minAge', 'maxAge'] },
+  { title: 'Waar en wanneer', fields: ['locationType', 'location', 'schedules'] },
+  { title: 'Kosten', fields: ['costItems'] },
+  { title: 'Controleren en versturen', fields: [] },
+];
+const LAST_STEP = STEPS.length;
+
+/** The first step with a Backend error on one of its fields (incl. `schedules.0.startTime`). */
+function stepWithError(error: unknown): number | undefined {
+  if (!isApiError(error)) return undefined;
+  const invalid = error.details.map((issue) => issue.field);
+  const index = STEPS.findIndex((step) =>
+    step.fields.some((field) =>
+      invalid.some((name) => name === field || name.startsWith(`${field}.`)),
+    ),
+  );
+  return index === -1 ? undefined : index + 1;
+}
+
+/**
  * BPMN process 4: "Create a new activity with all details" / "Edit an existing activity". Both go
  * to the administrator for review; an edited activity is hidden from parents until approved.
  */
-export function ActivityForm({ sports, initial, onSubmit }: Props) {
+export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
   const [name, setName] = useState(initial?.name ?? '');
   const [description, setDescription] = useState(initial?.description ?? '');
   const [sportId, setSportId] = useState(String(initial?.sport.id ?? sports[0]?.id ?? ''));
@@ -56,10 +87,27 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
   const [costItems, setCostItems] = useState<CostItem[]>(
     initial?.costItems.map(({ type, amount, frequency }) => ({ type, amount, frequency })) ?? [],
   );
-  const { submit, submitting, error } = useSubmit(onSubmit);
+  const [step, setStep] = useState(1);
+  const { submit, submitting, error } = useSubmit(async (input: ActivityInput) => {
+    try {
+      await onSubmit(input);
+    } catch (err) {
+      // The Backend checks more than the browser (e.g. minimum age <= maximum age): show the step
+      // with the field it complains about, where its message is.
+      const back = stepWithError(err);
+      if (back) setStep(back);
+      throw err;
+    }
+  });
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
+    // Only the fields of this step are on the page, so the browser has checked those; the
+    // Backend checks everything once more when the last step sends it.
+    if (step < LAST_STEP) {
+      setStep(step + 1);
+      return;
+    }
     void submit({
       name,
       description,
@@ -73,137 +121,267 @@ export function ActivityForm({ sports, initial, onSubmit }: Props) {
     });
   }
 
+  const sportName = sports.find((sport) => String(sport.id) === sportId)?.name ?? '';
+
   return (
     <form onSubmit={handleSubmit}>
-      <p>
-        Na het opslaan beoordeelt de beheerder de activiteit. Tot die tijd zien ouders haar niet.
-      </p>
-      <TextField
-        label="Naam"
-        value={name}
-        onChange={(e) => setName(e.target.value)}
-        error={fieldError(error, 'name')}
-        required
-      />
-      <TextAreaField
-        label="Omschrijving"
-        required
-        value={description}
-        onChange={setDescription}
-        error={fieldError(error, 'description')}
-      />
-      <SelectField
-        label="Sport"
-        value={sportId}
-        options={sports.map((sport) => ({ value: String(sport.id), label: sport.name }))}
-        onChange={(e) => setSportId(e.target.value)}
-        error={fieldError(error, 'sportId')}
-      />
-      <TextField
-        label="Minimum leeftijd"
-        type="number"
-        value={minAge}
-        onChange={(e) => setMinAge(e.target.value)}
-        error={fieldError(error, 'minAge')}
-        required
-      />
-      <TextField
-        label="Maximum leeftijd"
-        type="number"
-        value={maxAge}
-        onChange={(e) => setMaxAge(e.target.value)}
-        error={fieldError(error, 'maxAge')}
-        required
-      />
-      <SelectField
-        label="Binnen of buiten"
-        value={locationType}
-        options={toOptions(LOCATION_TYPE_LABELS)}
-        onChange={(e) => setLocationType(e.target.value as LocationType)}
-      />
-      <TextField
-        label="Locatie"
-        value={location}
-        onChange={(e) => setLocation(e.target.value)}
-        error={fieldError(error, 'location')}
-        required
-      />
+      <Eyebrow>
+        Stap {step} van {LAST_STEP}: {STEPS[step - 1].title}
+      </Eyebrow>
+      <ProgressBar value={step} max={LAST_STEP} label="Voortgang" />
 
-      <ListEditor
-        legend="Tijden (minstens één)"
-        items={schedules}
-        onChange={setSchedules}
-        newItem={NEW_SLOT}
-        error={error}
-        errorField="schedules"
-        renderItem={(slot, update, index) => (
-          <>
-            <SelectField
-              label="Dag"
-              value={slot.dayOfWeek}
-              options={toOptions(WEEKDAY_LABELS)}
-              onChange={(e) => update({ dayOfWeek: e.target.value as Weekday })}
-            />
-            <TextField
-              label="Van"
-              type="time"
-              required
-              value={slot.startTime}
-              onChange={(e) => update({ startTime: e.target.value })}
-              error={fieldError(error, `schedules.${index}.startTime`)}
-            />
-            <TextField
-              label="Tot"
-              type="time"
-              required
-              value={slot.endTime}
-              onChange={(e) => update({ endTime: e.target.value })}
-              error={fieldError(error, `schedules.${index}.endTime`)}
-            />
-          </>
-        )}
-      />
+      {step === 1 && (
+        <>
+          <TextField
+            label="Naam"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            error={fieldError(error, 'name')}
+            required
+          />
+          <TextAreaField
+            label="Omschrijving"
+            required
+            value={description}
+            onChange={setDescription}
+            error={fieldError(error, 'description')}
+          />
+          <SelectField
+            label="Sport"
+            value={sportId}
+            options={sports.map((sport) => ({ value: String(sport.id), label: sport.name }))}
+            onChange={(e) => setSportId(e.target.value)}
+            error={fieldError(error, 'sportId')}
+          />
+          <TextField
+            label="Minimum leeftijd"
+            type="number"
+            value={minAge}
+            onChange={(e) => setMinAge(e.target.value)}
+            error={fieldError(error, 'minAge')}
+            required
+          />
+          <TextField
+            label="Maximum leeftijd"
+            type="number"
+            value={maxAge}
+            onChange={(e) => setMaxAge(e.target.value)}
+            error={fieldError(error, 'maxAge')}
+            required
+          />
+        </>
+      )}
 
-      <ListEditor
-        legend="Kosten (leeg = gratis)"
-        items={costItems}
-        onChange={setCostItems}
-        newItem={NEW_COST}
-        error={error}
-        errorField="costItems"
-        renderItem={(item, update, index) => (
-          <>
-            <TextField
-              label="Soort (bijv. Contributie)"
-              required
-              value={item.type}
-              onChange={(e) => update({ type: e.target.value })}
-              error={fieldError(error, `costItems.${index}.type`)}
-            />
-            {/* Kept as text: amounts are exact strings like "12.50", never JavaScript numbers. */}
-            <TextField
-              label="Bedrag (€)"
-              inputMode="decimal"
-              required
-              value={item.amount}
-              onChange={(e) => update({ amount: e.target.value })}
-              error={fieldError(error, `costItems.${index}.amount`)}
-            />
-            <SelectField
-              label="Hoe vaak"
-              value={item.frequency}
-              options={toOptions(COST_FREQUENCY_LABELS)}
-              onChange={(e) => update({ frequency: e.target.value as CostFrequency })}
-            />
-          </>
-        )}
-      />
+      {step === 2 && (
+        <>
+          <SelectField
+            label="Binnen of buiten"
+            value={locationType}
+            options={toOptions(LOCATION_TYPE_LABELS)}
+            onChange={(e) => setLocationType(e.target.value as LocationType)}
+          />
+          <TextField
+            label="Locatie"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            error={fieldError(error, 'location')}
+            required
+          />
+
+          <ListEditor
+            legend="Tijden (minstens één)"
+            items={schedules}
+            onChange={setSchedules}
+            newItem={NEW_SLOT}
+            error={error}
+            errorField="schedules"
+            renderItem={(slot, update, index) => (
+              <>
+                <SelectField
+                  label="Dag"
+                  value={slot.dayOfWeek}
+                  options={toOptions(WEEKDAY_LABELS)}
+                  onChange={(e) => update({ dayOfWeek: e.target.value as Weekday })}
+                />
+                <TextField
+                  label="Van"
+                  type="time"
+                  required
+                  value={slot.startTime}
+                  onChange={(e) => update({ startTime: e.target.value })}
+                  error={fieldError(error, `schedules.${index}.startTime`)}
+                />
+                <TextField
+                  label="Tot"
+                  type="time"
+                  required
+                  value={slot.endTime}
+                  onChange={(e) => update({ endTime: e.target.value })}
+                  error={fieldError(error, `schedules.${index}.endTime`)}
+                />
+              </>
+            )}
+          />
+        </>
+      )}
+
+      {step === 3 && (
+        <ListEditor
+          legend="Kosten (leeg = gratis)"
+          items={costItems}
+          onChange={setCostItems}
+          newItem={NEW_COST}
+          error={error}
+          errorField="costItems"
+          renderItem={(item, update, index) => (
+            <>
+              <TextField
+                label="Soort (bijv. Contributie)"
+                required
+                value={item.type}
+                onChange={(e) => update({ type: e.target.value })}
+                error={fieldError(error, `costItems.${index}.type`)}
+              />
+              {/* Kept as text: amounts are exact strings like "12.50", never JavaScript numbers. */}
+              <TextField
+                label="Bedrag (€)"
+                inputMode="decimal"
+                required
+                value={item.amount}
+                onChange={(e) => update({ amount: e.target.value })}
+                error={fieldError(error, `costItems.${index}.amount`)}
+              />
+              <SelectField
+                label="Hoe vaak"
+                value={item.frequency}
+                options={toOptions(COST_FREQUENCY_LABELS)}
+                onChange={(e) => update({ frequency: e.target.value as CostFrequency })}
+              />
+            </>
+          )}
+        />
+      )}
+
+      {step === LAST_STEP && (
+        <Summary
+          name={name}
+          description={description}
+          sportName={sportName}
+          minAge={minAge}
+          maxAge={maxAge}
+          locationType={locationType}
+          location={location}
+          schedules={schedules}
+          costItems={costItems}
+          onEdit={setStep}
+        />
+      )}
 
       <ErrorMessage error={error} />
-      <button type="submit" disabled={submitting}>
-        Opslaan en ter beoordeling versturen
-      </button>
+      <Actions>
+        <button type="submit" disabled={submitting}>
+          {step < LAST_STEP
+            ? `Volgende: ${STEPS[step].title.toLowerCase()}`
+            : 'Opslaan en ter beoordeling versturen'}
+        </button>
+        {/* On the first step "Terug" leaves the form, so every step has a way back. */}
+        <button
+          type="button"
+          disabled={submitting}
+          onClick={() => (step > 1 ? setStep(step - 1) : onCancel())}
+        >
+          Terug
+        </button>
+      </Actions>
     </form>
+  );
+}
+
+interface SummaryProps {
+  name: string;
+  description: string;
+  sportName: string;
+  minAge: string;
+  maxAge: string;
+  locationType: LocationType;
+  location: string;
+  schedules: Schedule[];
+  costItems: CostItem[];
+  /** Opens a step again to change something. */
+  onEdit: (step: number) => void;
+}
+
+/** The last step: everything at a glance, each part with a way back to its step. */
+function Summary(props: SummaryProps) {
+  const { schedules, costItems, onEdit } = props;
+  return (
+    <>
+      <p>
+        Klopt alles? Na het versturen beoordeelt de beheerder de activiteit. Tot die tijd zien
+        ouders haar niet.
+      </p>
+      <fieldset>
+        <legend>{STEPS[0].title}</legend>
+        <dl>
+          <dt>Naam</dt>
+          <dd>{props.name}</dd>
+          <dt>Sport</dt>
+          <dd>{props.sportName}</dd>
+          <dt>Leeftijd</dt>
+          <dd>
+            {props.minAge}-{props.maxAge} jaar
+          </dd>
+          <dt>Omschrijving</dt>
+          <dd>{props.description}</dd>
+        </dl>
+        <EditStepButton step={1} onEdit={onEdit} />
+      </fieldset>
+      <fieldset>
+        <legend>{STEPS[1].title}</legend>
+        <dl>
+          <dt>Waar</dt>
+          <dd>
+            {LOCATION_TYPE_LABELS[props.locationType]}, {props.location}
+          </dd>
+          <dt>Wanneer</dt>
+          <dd>
+            {schedules
+              .map((slot) => `${WEEKDAY_LABELS[slot.dayOfWeek]} ${slot.startTime}-${slot.endTime}`)
+              .join(', ')}
+          </dd>
+        </dl>
+        <EditStepButton step={2} onEdit={onEdit} />
+      </fieldset>
+      <fieldset>
+        <legend>{STEPS[2].title}</legend>
+        {costItems.length === 0 ? (
+          <p>Gratis</p>
+        ) : (
+          // Each item with its own frequency; never one total (Backend docs/activities.md).
+          <dl>
+            {costItems.map((item, index) => (
+              <Fragment key={index}>
+                <dt>{item.type}</dt>
+                <dd>
+                  € {item.amount} {COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}
+                </dd>
+              </Fragment>
+            ))}
+          </dl>
+        )}
+        <EditStepButton step={3} onEdit={onEdit} />
+      </fieldset>
+    </>
+  );
+}
+
+function EditStepButton({ step, onEdit }: { step: number; onEdit: (step: number) => void }) {
+  return (
+    <Actions>
+      <button type="button" onClick={() => onEdit(step)}>
+        Wijzig {STEPS[step - 1].title.toLowerCase()}
+      </button>
+    </Actions>
   );
 }
 

@@ -1,4 +1,4 @@
-import { useNavigate, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
@@ -14,10 +14,14 @@ export function ClubActivityEditorPage() {
   const { id } = useParams();
   const navigate = useNavigate();
   const sports = useSports();
+  // Saving and leaving both end on the club's list, where the review status shows.
   const done = () => navigate(paths.clubActivities);
 
   return (
     <section>
+      <p>
+        <Link to={paths.clubActivities}>Terug naar mijn activiteiten</Link>
+      </p>
       <h1>{id ? 'Activiteit wijzigen' : 'Nieuwe activiteit'}</h1>
       <AsyncContent state={sports}>
         {(sportList) =>
@@ -30,6 +34,7 @@ export function ClubActivityEditorPage() {
                 await activitiesApi.create(input);
                 done();
               }}
+              onCancel={done}
             />
           )
         }
@@ -60,6 +65,7 @@ function EditActivity({ id, sports, onDone }: { id: number; sports: Sport[]; onD
                 await activitiesApi.update(id, input);
                 onDone();
               }}
+              onCancel={onDone}
             />
           </>
         ) : (
