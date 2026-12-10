@@ -1,8 +1,9 @@
 import type { FormEvent } from 'react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
+import { isApiError } from '../../../shared/api/ApiError';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { blankToNull, fieldError } from '../../../shared/lib/forms';
@@ -31,7 +32,7 @@ export function AdminActivityReviewPage() {
           <>
             <ActivityDetails activity={loaded} showReview />
             <h2>Beslissing</h2>
-            <ReviewForm id={id} onReviewed={activity.reload} />
+            <ReviewForm id={id} updatedAt={loaded.updatedAt} onReviewed={activity.reload} />
           </>
         )}
       </AsyncContent>
@@ -39,7 +40,14 @@ export function AdminActivityReviewPage() {
   );
 }
 
-function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) {
+interface ReviewFormProps {
+  id: number;
+  /** The `updatedAt` of the activity shown above the form: the version the decision is about. */
+  updatedAt: string;
+  onReviewed: () => void;
+}
+
+function ReviewForm({ id, updatedAt, onReviewed }: ReviewFormProps) {
   const [decision, setDecision] = useState<ActivityDecision>('APPROVED');
   const [note, setNote] = useState('');
   const { submit, submitting, error } = useSubmit(adminApi.reviewActivity);
@@ -48,11 +56,17 @@ function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) 
     event.preventDefault();
     // An approval never carries a note (the Backend refuses one), so a leftover text is dropped.
     const reviewNote = decision === 'APPROVED' ? null : blankToNull(note);
-    if (await submit(id, { approvalStatus: decision, reviewNote })) {
+    if (await submit(id, { approvalStatus: decision, reviewNote, updatedAt })) {
       setNote('');
       onReviewed();
     }
   }
+
+  // 409: the club changed the activity (or another administrator decided) after this page loaded
+  // it. Load the new version, so the administrator decides about what they see.
+  useEffect(() => {
+    if (isApiError(error, 409)) onReviewed();
+  }, [error, onReviewed]);
 
   return (
     <form onSubmit={handleSubmit}>
@@ -74,7 +88,14 @@ function ReviewForm({ id, onReviewed }: { id: number; onReviewed: () => void }) 
           error={fieldError(error, 'reviewNote')}
         />
       )}
-      <ErrorMessage error={error} />
+      {isApiError(error, 409) ? (
+        <p role="alert">
+          De club heeft deze activiteit intussen gewijzigd, of er is al een beslissing genomen. De
+          nieuwste versie staat hierboven: bekijk die en beslis opnieuw.
+        </p>
+      ) : (
+        <ErrorMessage error={error} />
+      )}
       <button type="submit" disabled={submitting}>
         Opslaan
       </button>
