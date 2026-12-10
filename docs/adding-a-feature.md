@@ -101,7 +101,7 @@ export function ChildrenSection() {
             <ul>
               {list.map((child) => (
                 <li key={child.id}>
-                  {childLabel(child)} <Link to={paths.editChild(child.id)}>Wijzigen</Link>{' '}
+                  {childLabel(child, list)} <Link to={paths.editChild(child.id)}>Wijzigen</Link>{' '}
                   <button
                     type="button"
                     disabled={remove.submitting}

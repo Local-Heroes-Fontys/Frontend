@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 9 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 10 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
@@ -49,6 +49,8 @@ Last updated: 9 Dec 2026. `dev` is the stable branch; feature branches are compa
   - The parent's account pages in the brand design: profile and children, adding and editing a
     child, saved activities, my interests (same cards as the activity list), and the password page
     (shared with every role).
+  - The texts of the parent pages reviewed: one name per place (see docs/architecture.md, "Labels
+    and text"), and every link and button goes where its text says.
   - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) for the pages that
     are not designed yet (club, admin).
 - **Not built yet / known gaps:**

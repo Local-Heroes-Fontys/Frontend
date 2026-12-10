@@ -146,6 +146,21 @@ converted once when the form is submitted.
   objects (`type CostFrequency = keyof typeof COST_FREQUENCY_LABELS`), so a missing label is a
   type error.
 - Status badges: `ApprovalBadge`, `InterestBadge`, `BlockedBadge` in `shared/ui/StatusBadge.tsx`.
+- One name per place, so a parent always knows where a link goes. Use these words in menus,
+  buttons and texts, and don't add a new word for a place that already has one:
+
+  | Place                     | In a menu        | On a button             |
+  | ------------------------- | ---------------- | ----------------------- |
+  | `/activiteiten`           | Activiteiten     | Bekijk activiteiten     |
+  | `/jeugdfonds`             | Financiële hulp  | Bekijk financiële hulp  |
+  | `/jeugdfonds/vragenlijst` | Jeugdfonds-check | Doe de check            |
+  | `/aanmelden`              | –                | Maak een gratis account |
+  | `/inloggen`               | Inloggen         | Ik heb al een account   |
+  | `/mijn/profiel`           | Mijn profiel     | Terug naar mijn profiel |
+  | `/mijn/interesses`        | Mijn interesses  | Bekijk mijn interesses  |
+
+- A button goes where its text says. A visitor never gets a link to a page that only asks them
+  to sign up (such as the check); show the sign-up pop-up from the button instead.
 
 ## Styling, in layers
 
