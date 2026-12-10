@@ -11,14 +11,18 @@ import { Panel } from '../../../shared/ui/Panel';
 import { InterestBadge } from '../../../shared/ui/StatusBadge';
 import { ActivityCard } from '../../activities/components/ActivityCard';
 import { ActivityCardList } from '../../activities/components/ActivityCardList';
+import type { Child } from '../../children/api';
 import { childLabel, childrenApi } from '../../children/api';
 import { interestsApi } from '../api';
 
 /** BPMN process 5: "See the status in their account" -> "Parent knows the next step". */
 export function MyInterestsPage() {
-  const interests = useAsync(interestsApi.listMine, 'my-interests');
-  // Only for the numbers in the labels of children without a name; a failure here changes nothing.
-  const children = useAsync(childrenApi.list, 'children');
+  // The children only give an unnamed child its number in the label. Loaded together with the
+  // interests, so the label doesn't change once they arrive; without them it has no number.
+  const interests = useAsync(
+    () => Promise.all([interestsApi.listMine(), childrenApi.list().catch((): Child[] => [])]),
+    'my-interests',
+  );
   const withdraw = useSubmit(async (id: number) => {
     await interestsApi.withdraw(id);
     interests.reload();
@@ -30,7 +34,7 @@ export function MyInterestsPage() {
       <p>De club neemt contact met je op en houdt hier de status bij.</p>
       <ErrorMessage error={withdraw.error} />
       <AsyncContent state={interests}>
-        {(list) =>
+        {([list, allChildren]) =>
           list.length === 0 ? (
             <Panel action={<ArrowLink to={paths.activities}>Bekijk activiteiten</ArrowLink>}>
               <p>Je hebt nog geen interesse getoond.</p>
@@ -49,7 +53,7 @@ export function MyInterestsPage() {
                   <p>
                     <small>
                       {interest.child
-                        ? `Voor ${childLabel(interest.child, children.data)}`
+                        ? `Voor ${childLabel(interest.child, allChildren)}`
                         : 'Geen kind gekozen'}{' '}
                       · verstuurd op {formatDate(interest.createdAt)}
                     </small>

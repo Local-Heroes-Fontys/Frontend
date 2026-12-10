@@ -17,8 +17,9 @@ import { savedActivitiesApi } from '../api';
 /** The activities saved for one child, newest first, as the same cards as the activity list. */
 export function SavedActivitiesPage() {
   const childId = Number(useParams().childId);
-  const child = useAsync(() => childrenApi.get(childId), `child-${childId}`);
-  const children = useAsync(childrenApi.list, 'children'); // for the number of an unnamed child
+  // The whole list, not only this child: an unnamed child's label needs its place in the list.
+  const children = useAsync(childrenApi.list, 'children');
+  const child = children.data?.find((each) => each.id === childId);
   const saved = useAsync(() => savedActivitiesApi.list(childId), String(childId));
   const remove = useSubmit(async (activityId: number) => {
     await savedActivitiesApi.remove(childId, activityId);
@@ -28,8 +29,9 @@ export function SavedActivitiesPage() {
   return (
     <section>
       <h1>Opgeslagen activiteiten</h1>
-      {/* Not AsyncContent: when the child fails to load, the list below shows the same error once. */}
-      {child.data && <p>Voor {childLabel(child.data, children.data)}.</p>}
+      {/* Not AsyncContent: when the children fail to load or this child isn't among them, the list
+          below shows the error once. */}
+      {child && children.data && <p>Voor {childLabel(child, children.data)}.</p>}
       <ErrorMessage error={remove.error} />
       <AsyncContent state={saved}>
         {(list) =>

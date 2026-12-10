@@ -176,7 +176,8 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
       <TextField
         label="Je telefoonnummer"
         type="tel"
-        placeholder="06 1234 5678"
+        // "bijv." so the example doesn't look like a number that is already filled in.
+        placeholder="bijv. 06 1234 5678"
         autoComplete="tel"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}

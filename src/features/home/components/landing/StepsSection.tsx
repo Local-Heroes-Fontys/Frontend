@@ -1,6 +1,7 @@
 import { paths } from '../../../../app/paths';
 import { ArrowLink } from '../../../../shared/ui/ArrowLink';
 import { BrandCard } from '../../../../shared/ui/BrandCard';
+import type { Account } from '../../../auth/types';
 import { useAuth } from '../../../auth/useAuth';
 import { SectionHeading } from './SectionHeading';
 
@@ -24,13 +25,7 @@ export function StepsSection() {
     {
       title: 'Toon interesse',
       text: account ? showInterest : `${showInterest} Hiervoor heb je een gratis account nodig.`,
-      // A visitor needs the account first; a parent follows up on their interests. A club or an
-      // administrator can't show interest, so they get no button here.
-      link: !account
-        ? { to: paths.signup, label: 'Maak een gratis account' }
-        : account.role === 'parent'
-          ? { to: paths.myInterests, label: 'Bekijk mijn interesses' }
-          : null,
+      link: showInterestLink(account),
     },
     {
       title: 'Hulp bij de kosten',
@@ -67,4 +62,14 @@ export function StepsSection() {
       </div>
     </section>
   );
+}
+
+/**
+ * The button of step 2. A visitor needs the account first; a parent follows up on their interests.
+ * A club or an administrator can't show interest, so they get no button.
+ */
+function showInterestLink(account: Account | null): { to: string; label: string } | null {
+  if (!account) return { to: paths.signup, label: 'Maak een gratis account' };
+  if (account.role === 'parent') return { to: paths.myInterests, label: 'Bekijk mijn interesses' };
+  return null;
 }
