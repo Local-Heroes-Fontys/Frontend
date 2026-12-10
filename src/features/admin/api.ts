@@ -40,6 +40,11 @@ export interface ActivityReviewInput {
   approvalStatus: ActivityDecision;
   /** Required with NEEDS_CHANGES, optional with REJECTED, must be null with APPROVED. */
   reviewNote: string | null;
+  /**
+   * The activity's `updatedAt` as the page showed it. The Backend answers 409 when the activity
+   * changed since then, so a decision is never about a version the administrator didn't see.
+   */
+  updatedAt: string;
 }
 
 export interface AdminParent {
