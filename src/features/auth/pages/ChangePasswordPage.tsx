@@ -1,10 +1,12 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
-import { useNavigate } from 'react-router';
+import { useLocation, useNavigate } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
+import { Actions } from '../../../shared/ui/Actions';
+import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { TextField } from '../../../shared/ui/FormFields';
 import { Panel } from '../../../shared/ui/Panel';
@@ -20,9 +22,13 @@ import { useAuth } from '../useAuth';
 export function ChangePasswordPage() {
   const { account, initializing, refresh } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
-  const [changed, setChanged] = useState(false);
+  // The key of the visit where the password was saved. Clicking "Wachtwoord" in the header again is
+  // a new visit with a new key, so the form comes back; a flag that stayed true would hide it.
+  const [changedAtKey, setChangedAtKey] = useState<string>();
+  const changed = changedAtKey === location.key;
   const { submit, submitting, error } = useSubmit(async () => {
     await authApi.changePassword({ currentPassword, newPassword });
     await refresh();
@@ -43,7 +49,7 @@ export function ChangePasswordPage() {
     }
     setCurrentPassword('');
     setNewPassword('');
-    setChanged(true);
+    setChangedAtKey(location.key);
   }
 
   if (changed) {
@@ -53,6 +59,13 @@ export function ChangePasswordPage() {
         <Panel role="status">
           <p>Je nieuwe wachtwoord is opgeslagen. Gebruik het de volgende keer dat je inlogt.</p>
         </Panel>
+        <Actions>
+          {account.role === 'administrator' ? (
+            <ArrowLink to={paths.adminActivities}>Naar de activiteiten</ArrowLink>
+          ) : (
+            <ArrowLink to={paths.profile}>Naar mijn profiel</ArrowLink>
+          )}
+        </Actions>
       </section>
     );
   }

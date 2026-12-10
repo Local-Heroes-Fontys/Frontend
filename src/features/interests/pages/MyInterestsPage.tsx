@@ -4,7 +4,6 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { formatDate } from '../../../shared/lib/format';
-import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
@@ -43,6 +42,7 @@ export function MyInterestsPage() {
                   title={
                     <Link to={paths.activity(interest.activity.id)}>{interest.activity.name}</Link>
                   }
+                  badge={<InterestBadge status={interest.status} />}
                 >
                   <p>
                     <small>
@@ -50,8 +50,7 @@ export function MyInterestsPage() {
                       getoond op {formatDate(interest.createdAt)}
                     </small>
                   </p>
-                  <Actions>
-                    <InterestBadge status={interest.status} />
+                  <footer>
                     <button
                       type="button"
                       disabled={withdraw.submitting}
@@ -64,7 +63,7 @@ export function MyInterestsPage() {
                     >
                       Intrekken
                     </button>
-                  </Actions>
+                  </footer>
                 </ActivityCard>
               ))}
             </ActivityCardList>

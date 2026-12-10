@@ -27,7 +27,8 @@ export function SavedActivitiesPage() {
   return (
     <section>
       <h1>Opgeslagen activiteiten</h1>
-      <AsyncContent state={child}>{(loaded) => <p>Voor {childLabel(loaded)}.</p>}</AsyncContent>
+      {/* Not AsyncContent: when the child fails to load, the list below shows the same error once. */}
+      {child.data && <p>Voor {childLabel(child.data)}.</p>}
       <ErrorMessage error={remove.error} />
       <AsyncContent state={saved}>
         {(list) =>
@@ -50,7 +51,7 @@ export function SavedActivitiesPage() {
                   <p>
                     <small>Opgeslagen op {formatDate(savedAt)}</small>
                   </p>
-                  <Actions>
+                  <footer>
                     <button
                       type="button"
                       disabled={remove.submitting}
@@ -58,7 +59,7 @@ export function SavedActivitiesPage() {
                     >
                       Verwijderen
                     </button>
-                  </Actions>
+                  </footer>
                 </ActivityCard>
               ))}
             </ActivityCardList>

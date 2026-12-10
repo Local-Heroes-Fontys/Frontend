@@ -9,5 +9,5 @@ export function formatDate(iso: string): string {
  * line.
  */
 export function formatEuro(amount: string): string {
-  return `€ ${amount}`;
+  return `€\u00A0${amount}`;
 }

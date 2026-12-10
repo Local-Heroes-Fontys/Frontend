@@ -53,7 +53,11 @@ export function ChildrenSection() {
                       <ArrowLink to={paths.activitiesForChild(child.id)}>
                         Activiteiten die passen
                       </ArrowLink>
-                      <Link to={paths.savedActivities(child.id)}>Opgeslagen</Link>
+                      <ArrowLink to={paths.savedActivities(child.id)} variant="brand">
+                        Opgeslagen activiteiten
+                      </ArrowLink>
+                    </Actions>
+                    <footer>
                       <Link to={paths.editChild(child.id)}>Wijzigen</Link>
                       <button
                         type="button"
@@ -71,7 +75,7 @@ export function ChildrenSection() {
                       >
                         Verwijderen
                       </button>
-                    </Actions>
+                    </footer>
                   </li>
                 ))}
               </ul>
