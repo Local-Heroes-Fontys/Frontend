@@ -80,7 +80,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Hoofdmenu" className="hidden lg:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-6 xl:gap-10">
             {PUBLIC_LINKS.map((item) => (
               <li key={item.to}>
                 <HeaderLink item={item} />
@@ -170,7 +170,7 @@ function headerLinkClass({ isActive }: { isActive: boolean }, block = false) {
   const active = isActive
     ? 'underline decoration-accent decoration-[3px] underline-offset-8'
     : 'hover:underline hover:underline-offset-8';
-  return `${layout} ${active} rounded text-base font-medium text-brand focus-ring`;
+  return `${layout} ${active} rounded text-base font-medium whitespace-nowrap text-brand focus-ring`;
 }
 
 function HeaderLink({ item, block = false }: { item: NavItem; block?: boolean }) {
