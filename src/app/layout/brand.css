@@ -100,9 +100,15 @@
   .brand :is(li):not(.landing *) {
     @apply brand-shape flex flex-col gap-3 bg-surface p-6;
   }
-  /* A card's title with a status badge in the top-right corner (ActivityCard `badge`). */
+  /*
+   * A card's title with a status badge in the top-right corner (ActivityCard `badge`). On a narrow
+   * screen a long badge ("Contact opgenomen") goes under the title instead of widening the card.
+   */
   .brand :is(li > header):not(.landing *) {
-    @apply flex items-start justify-between gap-3;
+    @apply flex flex-wrap items-start justify-between gap-x-3 gap-y-2;
+  }
+  .brand :is(li > header > hgroup):not(.landing *) {
+    @apply min-w-0 flex-1 basis-40;
   }
   /*
    * The small secondary actions of a card (change, delete, withdraw): one footer style for every
