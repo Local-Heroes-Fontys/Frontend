@@ -148,7 +148,7 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
       <p>De club neemt contact met je op. Controleer je gegevens:</p>
       {/* Shown, not editable: the email is the account's login and always goes to the club. */}
       <TextField
-        label="Je e-mail (van je account, altijd gedeeld met de club)"
+        label="Je e-mail (van je account)"
         type="email"
         value={parent?.email ?? ''}
         readOnly
@@ -171,8 +171,9 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
         optional
       />
       <TextField
-        label="Je telefoonnummer (bijv. 06 1234 5678)"
+        label="Je telefoonnummer"
         type="tel"
+        placeholder="06 1234 5678"
         autoComplete="tel"
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
@@ -181,9 +182,9 @@ function ShowInterest({ activityId, childList }: { activityId: number; childList
       />
       <p>
         <small>
-          De club krijgt altijd je e-mail. Je naam en telefoonnummer alleen als je ze invult, en van
-          je kind (als je er een kiest) de naam en leeftijd. Je naam en telefoonnummer worden
-          bewaard in <Link to={paths.profile}>je profiel</Link>.
+          De club krijgt je e-mail, en je naam en telefoonnummer als je die invult. Kies je een
+          kind, dan krijgt de club ook de naam en leeftijd van je kind. Je naam en telefoonnummer
+          worden bewaard in <Link to={paths.profile}>je profiel</Link>.
         </small>
       </p>
       <ErrorMessage error={error} />

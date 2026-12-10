@@ -28,7 +28,6 @@ export function QuestionnairePage() {
   return (
     <section>
       <h1>Kom ik in aanmerking?</h1>
-      <p>Voor het Jeugdfonds Sport &amp; Cultuur. Het antwoord zie je meteen.</p>
       <AsyncContent state={questions}>{(list) => <Questionnaire questions={list} />}</AsyncContent>
     </section>
   );
@@ -60,7 +59,8 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
   return (
     <>
       <p>
-        Beantwoord {questions.length} korte vragen met ja of nee. We bewaren je antwoorden niet.
+        Beantwoord {questions.length} korte vragen met ja of nee. Dan zie je of je in aanmerking
+        komt voor het Jeugdfonds Sport &amp; Cultuur. We bewaren je antwoorden niet.
       </p>
       {/* One question per screen; the key resets the focus per question. A Panel, not a form:
           each answer button acts on its own, there is nothing to submit. */}
@@ -111,8 +111,8 @@ function Outcome({ result }: { result: Result }) {
       <h2>{result.eligible ? 'Zo vraag je het aan' : 'Andere regelingen'}</h2>
       <FundList funds={result.funds} />
       <Actions>
-        <ArrowLink to={paths.activities}>Naar de activiteiten</ArrowLink>
-        <ArrowTextLink to={paths.jeugdfonds}>Terug naar het Jeugdfonds</ArrowTextLink>
+        <ArrowLink to={paths.activities}>Bekijk activiteiten</ArrowLink>
+        <ArrowTextLink to={paths.jeugdfonds}>Terug naar financiële hulp</ArrowTextLink>
       </Actions>
     </>
   );

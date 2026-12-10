@@ -40,8 +40,8 @@ export function ActivityListPage() {
     <section>
       <h1>Activiteiten</h1>
       <p>
-        Zoek een sport die past bij je kind. Je ziet meteen voor welke leeftijd een activiteit is,
-        waar en wanneer het is en wat het kost.
+        Zoek een sport die past bij je kind. Je ziet voor welke leeftijd een activiteit is, waar en
+        wanneer het is en wat het kost.
       </p>
       <ActivityFiltersForm
         filters={filters}
@@ -63,7 +63,7 @@ export function ActivityListPage() {
         open={askToSignUp}
         onClose={() => setAskToSignUp(false)}
         back={location.pathname + location.search}
-        message="Maak een gratis account aan om alle activiteiten en de details te zien."
+        message="Een account is gratis. Daarna zie je alle activiteiten en hun details."
       />
     </section>
   );
@@ -77,13 +77,17 @@ interface ResultsProps {
 }
 
 function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
-  const hidden = list.pagination.total - list.data.length;
-  if (list.pagination.total === 0) return <p>Geen activiteiten gevonden.</p>;
+  const { total, totalPages } = list.pagination;
+  const hidden = total - list.data.length;
+  if (total === 0) return <p>Geen activiteiten gevonden. Probeer een ander filter.</p>;
 
   return (
     <>
       <p>
-        <strong>{list.pagination.total} activiteiten</strong> gevonden
+        <strong>
+          {total} {total === 1 ? 'activiteit' : 'activiteiten'}
+        </strong>{' '}
+        gevonden
       </p>
       <ActivityCardList>
         {list.data.map((activity) => (
@@ -100,25 +104,28 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
             </li>
           ))}
       </ActivityCardList>
-      {list.preview ? (
-        hidden > 0 && (
-          <Panel
-            tone="brand"
-            action={
-              <button type="button" className="button-primary" onClick={onLockedClick}>
-                Maak een gratis account
-              </button>
-            }
-          >
-            <p>
-              <strong>Er zijn nog {hidden} activiteiten.</strong> Maak een gratis account aan om
-              alles te zien.
-            </p>
-          </Panel>
-        )
-      ) : (
-        <PaginationControls pagination={list.pagination} onPageChange={onPageChange} />
-      )}
+      {list.preview
+        ? hidden > 0 && (
+            <Panel
+              tone="brand"
+              action={
+                <button type="button" className="button-primary" onClick={onLockedClick}>
+                  Bekijk alle activiteiten
+                </button>
+              }
+            >
+              <p>
+                <strong>
+                  {hidden === 1 ? 'Er is nog 1 activiteit.' : `Er zijn nog ${hidden} activiteiten.`}
+                </strong>{' '}
+                Met een gratis account zie je alles.
+              </p>
+            </Panel>
+          )
+        : // One page needs no page buttons: "6 activiteiten gevonden" already gives the total.
+          totalPages > 1 && (
+            <PaginationControls pagination={list.pagination} onPageChange={onPageChange} />
+          )}
     </>
   );
 }
