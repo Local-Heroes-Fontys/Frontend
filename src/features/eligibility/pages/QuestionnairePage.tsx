@@ -59,8 +59,9 @@ function Questionnaire({ questions }: { questions: EligibilityQuestion[] }) {
   return (
     <>
       <p>
-        Beantwoord {questions.length} korte vragen met ja of nee. Dan zie je of je in aanmerking
-        komt voor het Jeugdfonds Sport &amp; Cultuur. We bewaren je antwoorden niet.
+        Beantwoord {questions.length} korte {questions.length === 1 ? 'vraag' : 'vragen'} met ja of
+        nee. Dan zie je of je in aanmerking komt voor het Jeugdfonds Sport &amp; Cultuur. We bewaren
+        je antwoorden niet.
       </p>
       {/* One question per screen; the key resets the focus per question. A Panel, not a form:
           each answer button acts on its own, there is nothing to submit. */}
