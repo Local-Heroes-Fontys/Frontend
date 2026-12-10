@@ -24,23 +24,22 @@ export function FinancialSection() {
         <div>
           <SectionHeading
             id="hulp-titel"
-            label="Financiële ondersteuning"
+            label="Financiële hulp"
             title="Sporten hoeft niet onbetaalbaar te zijn."
             tone="light"
           />
           <div className="mt-8 flex max-w-[37rem] flex-col gap-6 text-lg leading-relaxed">
             <p>Wil je jouw kind laten sporten, maar maak je je zorgen over de kosten?</p>
             <p>
-              Er zijn mogelijkheden voor financiële ondersteuning, zoals het Jeugdfonds Sport &amp;
-              Cultuur.
+              Het Jeugdfonds Sport &amp; Cultuur helpt gezinnen met een laag inkomen. Het fonds
+              betaalt bijvoorbeeld de contributie, rechtstreeks aan de club.
             </p>
             <p>
-              Local Heroes helpt je ontdekken welke ondersteuning er mogelijk is en waar je meer
-              informatie kunt vinden.
+              Met een paar korte vragen zie je of je in aanmerking komt en hoe je het aanvraagt.
             </p>
           </div>
           <div className="mt-10">
-            <ArrowLink to={paths.jeugdfonds}>Ontdek financiële hulp</ArrowLink>
+            <ArrowLink to={paths.jeugdfonds}>Bekijk financiële hulp</ArrowLink>
           </div>
         </div>
       </div>
