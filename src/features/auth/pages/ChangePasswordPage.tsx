@@ -17,7 +17,8 @@ import { useAuth } from '../useAuth';
 /**
  * For every role. A club representative lands here after the first login, because the
  * administrator chose a temporary password (Backend docs/auth.md, "Temporary passwords"), and then
- * goes on to the club dashboard. Anyone else stays here and sees that the password was changed.
+ * goes on to the club dashboard. Anyone else, also a representative who changes their own password
+ * later, stays here and sees that the password was changed.
  */
 export function ChangePasswordPage() {
   const { account, initializing, refresh } = useAuth();
@@ -43,7 +44,8 @@ export function ChangePasswordPage() {
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!(await submit())) return;
-    if (account?.role === 'club_representative') {
+    // Only a temporary password blocks the club pages; with that gone, the dashboard is the next step.
+    if (mustChange) {
       navigate(paths.club);
       return;
     }
@@ -60,11 +62,13 @@ export function ChangePasswordPage() {
           <p>Je nieuwe wachtwoord is opgeslagen. Gebruik het de volgende keer dat je inlogt.</p>
         </Panel>
         <Actions>
-          {account.role === 'administrator' ? (
+          {account.role === 'administrator' && (
             <ArrowLink to={paths.adminActivities}>Naar de activiteiten</ArrowLink>
-          ) : (
-            <ArrowLink to={paths.profile}>Naar mijn profiel</ArrowLink>
           )}
+          {account.role === 'club_representative' && (
+            <ArrowLink to={paths.club}>Naar mijn club</ArrowLink>
+          )}
+          {account.role === 'parent' && <ArrowLink to={paths.profile}>Naar mijn profiel</ArrowLink>}
         </Actions>
       </section>
     );

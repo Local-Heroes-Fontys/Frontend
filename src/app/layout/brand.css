@@ -118,7 +118,7 @@
   .brand :is(li > footer):not(.landing *) {
     @apply mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-muted pt-3;
   }
-  .brand li > footer :is(a, button):not(.landing *) {
+  .brand :is(li > footer :is(a, button)):not(.landing *) {
     @apply inline min-h-0 rounded border-0 bg-transparent p-0 text-base font-semibold text-brand underline decoration-2 underline-offset-4 hover:bg-transparent hover:decoration-accent;
   }
   /* A card's title and text are a size smaller than on the page. */

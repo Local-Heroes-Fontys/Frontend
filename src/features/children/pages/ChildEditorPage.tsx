@@ -73,7 +73,7 @@ function Intro() {
 function WhyWeAsk() {
   return (
     <Panel as="aside" tone="outline">
-      <h3>Waarom vragen we dit?</h3>
+      <h2>Waarom vragen we dit?</h2>
       <p>
         We bewaren alleen de maand en het jaar waarin je kind is geboren, nooit de dag. Daarmee
         laten we activiteiten zien die bij de leeftijd passen.

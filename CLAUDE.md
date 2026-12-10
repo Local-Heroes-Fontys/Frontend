@@ -206,6 +206,7 @@ in the PR template. See [docs/contributing.md](docs/contributing.md) for the rev
   Test data is fictional and in Dutch.
 - **Finish with** `npm run check && npm run build`, and say what you checked in the browser (or
   that you couldn't). Update `docs/flow.md` and the **Status** above when the flow changes.
+- **Reviewing a branch or PR:** follow `.claude/skills/review-branch/SKILL.md` (`/review-branch`).
 - **When unsure** what the flow should do, look at the BPMN mapping in [docs/flow.md](docs/flow.md)
   and ask; don't guess a business rule.
 

@@ -35,7 +35,10 @@ function ProfileForm({ profile }: { profile: Profile }) {
   const { refresh } = useAuth();
   const [name, setName] = useState(profile.name ?? '');
   const [phone, setPhone] = useState(profile.phone ?? '');
-  const [saved, setSaved] = useState(false);
+  // What was last saved: the message shows only while the fields still hold exactly that, so typing
+  // during or after a save (unsaved changes) hides it.
+  const [savedValues, setSavedValues] = useState<{ name: string; phone: string }>();
+  const saved = savedValues?.name === name && savedValues.phone === phone;
   const { submit, submitting, error } = useSubmit(async () => {
     await profileApi.update({ name: blankToNull(name), phone: blankToNull(phone) });
     await refresh();
@@ -44,7 +47,8 @@ function ProfileForm({ profile }: { profile: Profile }) {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    setSaved(Boolean(await submit()));
+    const sent = { name, phone };
+    if (await submit()) setSavedValues(sent);
   }
 
   return (
@@ -67,10 +71,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
           optional
           autoComplete="name"
           value={name}
-          onChange={(e) => {
-            setName(e.target.value);
-            setSaved(false);
-          }}
+          onChange={(e) => setName(e.target.value)}
           error={fieldError(error, 'name')}
         />
         <TextField
@@ -79,10 +80,7 @@ function ProfileForm({ profile }: { profile: Profile }) {
           type="tel"
           autoComplete="tel"
           value={phone}
-          onChange={(e) => {
-            setPhone(e.target.value);
-            setSaved(false);
-          }}
+          onChange={(e) => setPhone(e.target.value)}
           error={fieldError(error, 'phone')}
         />
         <ErrorMessage error={error} />
