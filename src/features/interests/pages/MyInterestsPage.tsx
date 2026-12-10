@@ -46,8 +46,8 @@ export function MyInterestsPage() {
                 >
                   <p>
                     <small>
-                      Voor {interest.child ? childLabel(interest.child) : 'geen kind gekozen'} ·
-                      getoond op {formatDate(interest.createdAt)}
+                      {interest.child ? `Voor ${childLabel(interest.child)}` : 'Geen kind gekozen'}{' '}
+                      · verstuurd op {formatDate(interest.createdAt)}
                     </small>
                   </p>
                   <footer>

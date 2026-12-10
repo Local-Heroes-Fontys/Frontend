@@ -19,7 +19,6 @@ export function ChildEditorPage() {
     return (
       <section>
         <h1>Kind toevoegen</h1>
-        <Intro />
         <WithAside aside={<WhyWeAsk />}>
           <ChildForm
             stepped
@@ -42,7 +41,6 @@ function EditChild({ id, onDone }: { id: number; onDone: () => void }) {
   return (
     <section>
       <h1>Kind wijzigen</h1>
-      <Intro />
       <AsyncContent state={child}>
         {(loaded) => (
           <WithAside aside={<WhyWeAsk />}>
@@ -60,12 +58,6 @@ function EditChild({ id, onDone }: { id: number; onDone: () => void }) {
       </AsyncContent>
       <BackToProfile />
     </section>
-  );
-}
-
-function Intro() {
-  return (
-    <p>Met de leeftijd en favoriete sporten van je kind laten we activiteiten zien die passen.</p>
   );
 }
 

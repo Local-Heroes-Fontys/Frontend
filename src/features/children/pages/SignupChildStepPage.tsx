@@ -67,9 +67,9 @@ export function SignupChildStepPage() {
         <h1>{phase.child.name ? `${phase.child.name} is toegevoegd` : 'Je kind is toegevoegd'}</h1>
         <p>
           {forList
-            ? `We laten nu eerst activiteiten zien die passen bij ${childLabel(phase.child)}.`
+            ? `Bekijk nu de activiteiten die passen bij ${childLabel(phase.child)}.`
             : 'Je kunt verder waar je gebleven was.'}{' '}
-          Je kinderen staan ook in je profiel.
+          Wijzigen kan later in je profiel.
         </p>
         <Actions>
           <ArrowLink to={forList ? paths.activitiesForChild(phase.child.id) : next}>

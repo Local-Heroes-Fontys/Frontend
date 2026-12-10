@@ -115,10 +115,7 @@ export function ChildForm({ initial, submitLabel, onSubmit, stepped = false }: P
             Welke sporten vindt je kind leuk?
             <OptionalMark />
           </legend>
-          <p>
-            Kies er één of meer, dan laten we activiteiten van deze sporten zien. Je mag dit ook
-            leeg laten.
-          </p>
+          <p>Kies er één of meer, dan laten we activiteiten van deze sporten zien.</p>
           <AsyncContent state={sports}>
             {(list) =>
               list.map((sport) => (

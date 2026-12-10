@@ -31,7 +31,11 @@ export const childrenApi = {
   remove: (id: number) => http.delete(`/me/children/${id}`),
 };
 
-/** "Sam (9 jaar)", or "Kind 3 (9 jaar)" when the name is not shared. */
-export function childLabel(child: Pick<Child, 'id' | 'name' | 'age'>): string {
-  return `${child.name ?? `Kind ${child.id}`} (${child.age} jaar)`;
+/**
+ * "Sam (9 jaar)", or "Kind (9 jaar)" when the name is not shared. Not the database id: "Kind 16"
+ * means nothing to a parent with one child. The age tells their children apart, and the form asks
+ * for a name or nickname for that reason.
+ */
+export function childLabel(child: Pick<Child, 'name' | 'age'>): string {
+  return `${child.name ?? 'Kind'} (${child.age} jaar)`;
 }

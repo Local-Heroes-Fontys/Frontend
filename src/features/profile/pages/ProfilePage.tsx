@@ -22,7 +22,7 @@ export function ProfilePage() {
   const profile = useAsync(profileApi.get, 'profile');
   return (
     <section>
-      <h1>Mijn profiel en kinderen</h1>
+      <h1>Mijn profiel</h1>
       <p>Hier beheer je je kinderen en je contactgegevens.</p>
       <ChildrenSection />
       <h2>Mijn contactgegevens</h2>
