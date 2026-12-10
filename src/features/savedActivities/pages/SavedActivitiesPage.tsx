@@ -18,6 +18,7 @@ import { savedActivitiesApi } from '../api';
 export function SavedActivitiesPage() {
   const childId = Number(useParams().childId);
   const child = useAsync(() => childrenApi.get(childId), `child-${childId}`);
+  const children = useAsync(childrenApi.list, 'children'); // for the number of an unnamed child
   const saved = useAsync(() => savedActivitiesApi.list(childId), String(childId));
   const remove = useSubmit(async (activityId: number) => {
     await savedActivitiesApi.remove(childId, activityId);
@@ -28,7 +29,7 @@ export function SavedActivitiesPage() {
     <section>
       <h1>Opgeslagen activiteiten</h1>
       {/* Not AsyncContent: when the child fails to load, the list below shows the same error once. */}
-      {child.data && <p>Voor {childLabel(child.data)}.</p>}
+      {child.data && <p>Voor {childLabel(child.data, children.data)}.</p>}
       <ErrorMessage error={remove.error} />
       <AsyncContent state={saved}>
         {(list) =>

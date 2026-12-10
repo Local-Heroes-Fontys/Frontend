@@ -43,7 +43,7 @@ export function ChildrenSection() {
                   <li key={child.id}>
                     <hgroup>
                       <Eyebrow>Geboren {born(child)}</Eyebrow>
-                      <h3>{childLabel(child)}</h3>
+                      <h3>{childLabel(child, list)}</h3>
                     </hgroup>
                     <p>
                       Favoriete sporten:{' '}
@@ -66,7 +66,7 @@ export function ChildrenSection() {
                           // Backend docs/parents-and-children.md: the saved entries go with it.
                           if (
                             confirm(
-                              `${childLabel(child)} en de opgeslagen activiteiten verwijderen?`,
+                              `${childLabel(child, list)} en de opgeslagen activiteiten verwijderen?`,
                             )
                           ) {
                             void remove.submit(child.id);

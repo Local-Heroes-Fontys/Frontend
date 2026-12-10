@@ -32,10 +32,16 @@ export const childrenApi = {
 };
 
 /**
- * "Sam (9 jaar)", or "Kind (9 jaar)" when the name is not shared. Not the database id: "Kind 16"
- * means nothing to a parent with one child. The age tells their children apart, and the form asks
- * for a name or nickname for that reason.
+ * "Sam (9 jaar)". A child without a name is "Kind (9 jaar)", and "Kind 2 (9 jaar)" when the parent
+ * has more children: the number is the child's place in the parent's own list, so two unnamed
+ * children of the same age are still told apart. Not the database id: "Kind 16" means nothing to a
+ * parent. Pass the whole list (as the Backend sends it); without it the number is left out.
  */
-export function childLabel(child: Pick<Child, 'name' | 'age'>): string {
-  return `${child.name ?? 'Kind'} (${child.age} jaar)`;
+export function childLabel(
+  child: Pick<Child, 'id' | 'name' | 'age'>,
+  allChildren: Pick<Child, 'id'>[] = [],
+): string {
+  const place = allChildren.findIndex((other) => other.id === child.id) + 1;
+  const unnamed = allChildren.length > 1 && place > 0 ? `Kind ${place}` : 'Kind';
+  return `${child.name ?? unnamed} (${child.age} jaar)`;
 }

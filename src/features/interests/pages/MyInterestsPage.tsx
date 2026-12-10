@@ -11,12 +11,14 @@ import { Panel } from '../../../shared/ui/Panel';
 import { InterestBadge } from '../../../shared/ui/StatusBadge';
 import { ActivityCard } from '../../activities/components/ActivityCard';
 import { ActivityCardList } from '../../activities/components/ActivityCardList';
-import { childLabel } from '../../children/api';
+import { childLabel, childrenApi } from '../../children/api';
 import { interestsApi } from '../api';
 
 /** BPMN process 5: "See the status in their account" -> "Parent knows the next step". */
 export function MyInterestsPage() {
   const interests = useAsync(interestsApi.listMine, 'my-interests');
+  // Only for the numbers in the labels of children without a name; a failure here changes nothing.
+  const children = useAsync(childrenApi.list, 'children');
   const withdraw = useSubmit(async (id: number) => {
     await interestsApi.withdraw(id);
     interests.reload();
@@ -46,7 +48,9 @@ export function MyInterestsPage() {
                 >
                   <p>
                     <small>
-                      {interest.child ? `Voor ${childLabel(interest.child)}` : 'Geen kind gekozen'}{' '}
+                      {interest.child
+                        ? `Voor ${childLabel(interest.child, children.data)}`
+                        : 'Geen kind gekozen'}{' '}
                       · verstuurd op {formatDate(interest.createdAt)}
                     </small>
                   </p>

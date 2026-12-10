@@ -9,7 +9,8 @@ import type { Child } from '../api';
 import { childLabel, childrenApi } from '../api';
 import { ChildForm } from '../components/ChildForm';
 
-type Phase = { name: 'created' } | { name: 'child' } | { name: 'added'; child: Child };
+type Phase =
+  { name: 'created' } | { name: 'child' } | { name: 'added'; child: Child; allChildren: Child[] };
 
 /**
  * BPMN process 2, step 2: "Add a child now? (optional)", as the flow screens after sign-up:
@@ -67,7 +68,7 @@ export function SignupChildStepPage() {
         <h1>{phase.child.name ? `${phase.child.name} is toegevoegd` : 'Je kind is toegevoegd'}</h1>
         <p>
           {forList
-            ? `Bekijk nu de activiteiten die passen bij ${childLabel(phase.child)}.`
+            ? `Bekijk nu de activiteiten die passen bij ${childLabel(phase.child, phase.allChildren)}.`
             : 'Je kunt verder waar je gebleven was.'}{' '}
           Wijzigen kan later in je profiel.
         </p>
@@ -95,7 +96,9 @@ export function SignupChildStepPage() {
         submitLabel="Kind toevoegen"
         onSubmit={async (input) => {
           const child = await childrenApi.create(input);
-          setPhase({ name: 'added', child });
+          // The list gives the child its number when the parent has more children (childLabel).
+          const allChildren = await childrenApi.list().catch(() => [child]);
+          setPhase({ name: 'added', child, allChildren });
         }}
       />
       <p>

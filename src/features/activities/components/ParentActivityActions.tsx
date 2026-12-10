@@ -51,7 +51,10 @@ export function ParentActivityActions({ activityId }: { activityId: number }) {
 }
 
 function childOptions(childList: Child[], emptyLabel?: string) {
-  const options = childList.map((child) => ({ value: String(child.id), label: childLabel(child) }));
+  const options = childList.map((child) => ({
+    value: String(child.id),
+    label: childLabel(child, childList),
+  }));
   return emptyLabel ? [{ value: '', label: emptyLabel }, ...options] : options;
 }
 
