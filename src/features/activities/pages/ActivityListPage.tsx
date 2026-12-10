@@ -77,7 +77,7 @@ interface ResultsProps {
 }
 
 function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
-  const { total, totalPages } = list.pagination;
+  const { total } = list.pagination;
   const hidden = total - list.data.length;
   if (total === 0) return <p>Geen activiteiten gevonden. Probeer een ander filter.</p>;
 
@@ -104,28 +104,27 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
             </li>
           ))}
       </ActivityCardList>
-      {list.preview
-        ? hidden > 0 && (
-            <Panel
-              tone="brand"
-              action={
-                <button type="button" className="button-primary" onClick={onLockedClick}>
-                  Bekijk alle activiteiten
-                </button>
-              }
-            >
-              <p>
-                <strong>
-                  {hidden === 1 ? 'Er is nog 1 activiteit.' : `Er zijn nog ${hidden} activiteiten.`}
-                </strong>{' '}
-                Met een gratis account zie je alles.
-              </p>
-            </Panel>
-          )
-        : // One page needs no page buttons: "6 activiteiten gevonden" already gives the total.
-          totalPages > 1 && (
-            <PaginationControls pagination={list.pagination} onPageChange={onPageChange} />
-          )}
+      {list.preview ? (
+        hidden > 0 && (
+          <Panel
+            tone="brand"
+            action={
+              <button type="button" className="button-primary" onClick={onLockedClick}>
+                Bekijk alle activiteiten
+              </button>
+            }
+          >
+            <p>
+              <strong>
+                {hidden === 1 ? 'Er is nog 1 activiteit.' : `Er zijn nog ${hidden} activiteiten.`}
+              </strong>{' '}
+              Met een gratis account zie je alles.
+            </p>
+          </Panel>
+        )
+      ) : (
+        <PaginationControls pagination={list.pagination} onPageChange={onPageChange} />
+      )}
     </>
   );
 }
