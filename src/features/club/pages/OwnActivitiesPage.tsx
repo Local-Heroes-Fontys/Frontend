@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
@@ -16,22 +15,21 @@ import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
 import { activitiesApi } from '../../activities/api';
 import type { Activity, ApprovalStatus } from '../../activities/types';
+import { useApprovalListQuery } from '../../activities/useApprovalListQuery';
 
 /**
  * The club's own activities with their review status, so it "knows the result" (BPMN process 4):
  * a NEEDS_CHANGES activity shows what to fix, and editing it sends it again.
  */
 export function OwnActivitiesPage() {
-  const [query, setQuery] = useState<{ approvalStatus?: ApprovalStatus; page: number }>({
-    page: 1,
-  });
+  const [query, setQuery] = useApprovalListQuery();
   const activities = useAsync(() => activitiesApi.listOwn(query), JSON.stringify(query));
   // Deleting the only activity on a later page goes back one page, so the club doesn't land on an
   // empty page ("Pagina 2 van 1"); the new page loads because `query` is the key.
   const remove = useSubmit(async (id: number, lastOnPage: boolean) => {
     await activitiesApi.remove(id);
     if (lastOnPage && query.page > 1) {
-      setQuery((current) => ({ ...current, page: current.page - 1 }));
+      setQuery({ ...query, page: query.page - 1 });
     } else {
       activities.reload();
     }
@@ -92,7 +90,7 @@ export function OwnActivitiesPage() {
               )}
               <PaginationControls
                 pagination={pagination}
-                onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
+                onPageChange={(page) => setQuery({ ...query, page })}
               />
             </>
           )

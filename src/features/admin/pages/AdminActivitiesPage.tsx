@@ -15,18 +15,16 @@ import { Panel } from '../../../shared/ui/Panel';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
 import { ActivityCardList } from '../../activities/components/ActivityCardList';
 import type { Activity, ApprovalStatus } from '../../activities/types';
+import { useApprovalListQuery } from '../../activities/useApprovalListQuery';
 import { adminApi } from '../api';
-import { readReviewed, REVIEWED_TEXT } from '../reviewed';
+import { fromQueue, readReviewed, REVIEWED_TEXT } from '../reviewed';
 
 /**
  * The review queue (BPMN process 5): new and changed activities wait as PENDING. Opens on PENDING,
  * because that is what needs a decision; "Alle" shows everything.
  */
 export function AdminActivitiesPage() {
-  const [query, setQuery] = useState<{ approvalStatus?: ApprovalStatus; page: number }>({
-    approvalStatus: 'PENDING',
-    page: 1,
-  });
+  const [query, setQuery] = useApprovalListQuery('PENDING');
   const activities = useAsync(() => adminApi.listActivities(query), JSON.stringify(query));
   const location = useLocation();
   const navigate = useNavigate();
@@ -93,7 +91,7 @@ export function AdminActivitiesPage() {
               </ActivityCardList>
               <PaginationControls
                 pagination={pagination}
-                onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
+                onPageChange={(page) => setQuery({ ...query, page })}
               />
             </>
           )
@@ -105,6 +103,8 @@ export function AdminActivitiesPage() {
 
 /** One activity in the queue: what it is, whose it is, and where it stands. */
 function ReviewCard({ activity }: { activity: Activity }) {
+  // The review page goes back to this view of the queue (filter and page).
+  const back = fromQueue(useLocation().search);
   return (
     <li>
       <hgroup>
@@ -112,7 +112,9 @@ function ReviewCard({ activity }: { activity: Activity }) {
           {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
         </Eyebrow>
         <h3>
-          <Link to={paths.adminActivity(activity.id)}>{activity.name}</Link>
+          <Link to={paths.adminActivity(activity.id)} state={back}>
+            {activity.name}
+          </Link>
         </h3>
         <p>{activity.club.name}</p>
       </hgroup>
@@ -125,7 +127,9 @@ function ReviewCard({ activity }: { activity: Activity }) {
         <dd>{formatDate(activity.updatedAt)}</dd>
       </dl>
       <Actions>
-        <ArrowLink to={paths.adminActivity(activity.id)}>Beoordelen</ArrowLink>
+        <ArrowLink to={paths.adminActivity(activity.id)} state={back}>
+          Beoordelen
+        </ArrowLink>
       </Actions>
     </li>
   );
