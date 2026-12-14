@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router';
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Panel } from '../../../shared/ui/Panel';
 import { activitiesApi } from '../../activities/api';
 import type { Sport } from '../../sports/api';
 import { useSports } from '../../sports/api';
@@ -45,7 +46,13 @@ function EditActivity({ id, sports, onDone }: { id: number; sports: Sport[]; onD
       {(loaded) =>
         loaded ? (
           <>
-            {loaded.reviewNote && <p>Opmerking van de beheerder: {loaded.reviewNote}</p>}
+            {loaded.reviewNote && (
+              <Panel tone="outline">
+                <p>
+                  <strong>Opmerking van de beheerder:</strong> {loaded.reviewNote}
+                </p>
+              </Panel>
+            )}
             <ActivityForm
               sports={sports}
               initial={loaded}
