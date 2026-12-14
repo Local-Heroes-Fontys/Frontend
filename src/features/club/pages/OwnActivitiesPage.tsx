@@ -46,7 +46,7 @@ export function OwnActivitiesPage() {
       <Actions>
         <ArrowLink to={paths.newClubActivity}>Nieuwe activiteit</ArrowLink>
       </Actions>
-      <fieldset className="grid gap-4 sm:grid-cols-3">
+      <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend>Filter</legend>
         <SelectField
           label="Status"

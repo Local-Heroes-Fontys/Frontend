@@ -54,7 +54,7 @@ export function AdminActivitiesPage() {
           </p>
         </Panel>
       )}
-      <fieldset className="grid gap-4 sm:grid-cols-3">
+      <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend>Filter</legend>
         <SelectField
           label="Status"
