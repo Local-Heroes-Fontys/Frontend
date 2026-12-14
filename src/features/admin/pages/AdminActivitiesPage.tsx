@@ -84,11 +84,17 @@ export function AdminActivitiesPage() {
                 </strong>{' '}
                 gevonden
               </p>
-              <ActivityCardList>
-                {data.map((activity) => (
-                  <ReviewCard key={activity.id} activity={activity} />
-                ))}
-              </ActivityCardList>
+              {/* A decision on the only activity of a later page returns here with that page
+                  empty ("Pagina 2 van 1"); "Vorige" below leads back. */}
+              {data.length === 0 ? (
+                <p>Geen activiteiten op deze pagina.</p>
+              ) : (
+                <ActivityCardList>
+                  {data.map((activity) => (
+                    <ReviewCard key={activity.id} activity={activity} />
+                  ))}
+                </ActivityCardList>
+              )}
               <PaginationControls
                 pagination={pagination}
                 onPageChange={(page) => setQuery({ ...query, page })}

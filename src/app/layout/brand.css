@@ -149,6 +149,11 @@
   .brand :is(fieldset):not(.landing *) {
     @apply flex flex-col gap-3 rounded-xl border border-muted bg-white p-5;
   }
+  /* A row of a list inside a fieldset (the time slots and cost items of an activity): light blue,
+     so each row stands out from the white list around it. */
+  .brand :is(fieldset fieldset):not(.landing *) {
+    @apply bg-surface;
+  }
   /* The legend sits inside the box as its title (float takes it off the border line), so a long
      legend wraps like normal text. */
   .brand :is(legend):not(.landing *) {
