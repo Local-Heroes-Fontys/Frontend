@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
+import { formatDate } from '../../../shared/lib/format';
 import { INTEREST_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
@@ -82,7 +83,7 @@ function InterestItem({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <strong>{interest.activity.name}</strong>
         <span className="flex items-center gap-2 text-sm text-gray-600">
-          {new Date(interest.createdAt).toLocaleDateString('nl-NL')}
+          {formatDate(interest.createdAt)}
           <InterestBadge status={interest.status} />
         </span>
       </div>

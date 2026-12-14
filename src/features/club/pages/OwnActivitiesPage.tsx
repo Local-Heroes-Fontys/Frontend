@@ -1,13 +1,12 @@
-import { useState } from 'react';
 import { Link } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
+import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
-import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
@@ -16,19 +15,24 @@ import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
 import { activitiesApi } from '../../activities/api';
 import type { Activity, ApprovalStatus } from '../../activities/types';
+import { useApprovalListQuery } from '../../activities/useApprovalListQuery';
 
 /**
  * The club's own activities with their review status, so it "knows the result" (BPMN process 4):
  * a NEEDS_CHANGES activity shows what to fix, and editing it sends it again.
  */
 export function OwnActivitiesPage() {
-  const [query, setQuery] = useState<{ approvalStatus?: ApprovalStatus; page: number }>({
-    page: 1,
-  });
+  const [query, setQuery] = useApprovalListQuery();
   const activities = useAsync(() => activitiesApi.listOwn(query), JSON.stringify(query));
-  const remove = useSubmit(async (id: number) => {
+  // Deleting the only activity on a later page goes back one page, so the club doesn't land on an
+  // empty page ("Pagina 2 van 1"); the new page loads because `query` is the key.
+  const remove = useSubmit(async (id: number, lastOnPage: boolean) => {
     await activitiesApi.remove(id);
-    activities.reload();
+    if (lastOnPage && query.page > 1) {
+      setQuery({ ...query, page: query.page - 1 });
+    } else {
+      activities.reload();
+    }
   });
 
   return (
@@ -42,7 +46,7 @@ export function OwnActivitiesPage() {
       <Actions>
         <ArrowLink to={paths.newClubActivity}>Nieuwe activiteit</ArrowLink>
       </Actions>
-      <fieldset className="grid gap-4 sm:grid-cols-3">
+      <fieldset className="grid gap-4 sm:grid-cols-2">
         <legend>Filter</legend>
         <SelectField
           label="Status"
@@ -60,25 +64,33 @@ export function OwnActivitiesPage() {
       <AsyncContent state={activities}>
         {({ data, pagination }) =>
           pagination.total === 0 ? (
-            <p>Geen activiteiten met deze status.</p>
+            <p>
+              {query.approvalStatus
+                ? 'Geen activiteiten met deze status.'
+                : 'Je hebt nog geen activiteiten.'}
+            </p>
           ) : (
             <>
-              <ul className="md:grid-cols-2 xl:grid-cols-3">
-                {data.map((activity) => (
-                  <OwnActivityCard
-                    key={activity.id}
-                    activity={activity}
-                    removing={remove.submitting}
-                    onRemove={() => {
-                      if (confirm(`"${activity.name}" verwijderen?`))
-                        void remove.submit(activity.id);
-                    }}
-                  />
-                ))}
-              </ul>
+              {data.length === 0 ? (
+                <p>Geen activiteiten op deze pagina.</p>
+              ) : (
+                <ul className="md:grid-cols-2 xl:grid-cols-3">
+                  {data.map((activity) => (
+                    <OwnActivityCard
+                      key={activity.id}
+                      activity={activity}
+                      removing={remove.submitting}
+                      onRemove={() => {
+                        if (confirm(`"${activity.name}" verwijderen?`))
+                          void remove.submit(activity.id, data.length === 1);
+                      }}
+                    />
+                  ))}
+                </ul>
+              )}
               <PaginationControls
                 pagination={pagination}
-                onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
+                onPageChange={(page) => setQuery({ ...query, page })}
               />
             </>
           )
@@ -113,7 +125,7 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
           <ApprovalBadge status={activity.approvalStatus} />
         </dd>
         <dt>Bijgewerkt</dt>
-        <dd>{new Date(activity.updatedAt).toLocaleDateString('nl-NL')}</dd>
+        <dd>{formatDate(activity.updatedAt)}</dd>
       </dl>
       {activity.reviewNote && (
         <p>
@@ -121,15 +133,17 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
         </p>
       )}
       <Actions>
-        <ArrowTextLink to={editPath}>
+        <ArrowLink to={editPath}>
           {activity.approvalStatus === 'NEEDS_CHANGES'
             ? 'Aanpassen en opnieuw versturen'
             : 'Wijzigen'}
-        </ArrowTextLink>
+        </ArrowLink>
+      </Actions>
+      <footer>
         <button type="button" disabled={removing} onClick={onRemove}>
           Verwijderen
         </button>
-      </Actions>
+      </footer>
     </li>
   );
 }

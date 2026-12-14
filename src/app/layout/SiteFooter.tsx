@@ -19,23 +19,22 @@ interface FooterColumn {
  * and "Toegankelijkheid": add them here when those pages are built.
  */
 function footerColumns(account: Account | null): FooterColumn[] {
-  // The Jeugdfonds questionnaire is for parents; a visitor sees it so they know it exists.
-  const mayDoQuestionnaire = !account || account.role === 'parent';
+  // The check is for parents: a visitor would only get "make an account first" there, so a
+  // visitor reaches it through "Financiële hulp", which explains it first.
+  const mayDoQuestionnaire = account?.role === 'parent';
   const columns: FooterColumn[] = [
     {
-      title: 'Ontdekken',
+      title: 'Voor ouders',
       links: [
-        { to: paths.activities, label: 'Sportactiviteiten' },
+        { to: paths.activities, label: 'Activiteiten' },
         { to: paths.howItWorks, label: 'Hoe werkt het?' },
       ],
     },
     {
-      title: 'Ondersteuning',
+      title: 'Hulp bij de kosten',
       links: [
         { to: paths.jeugdfonds, label: 'Financiële hulp' },
-        ...(mayDoQuestionnaire
-          ? [{ to: paths.questionnaire, label: 'Vragenlijst Jeugdfonds' }]
-          : []),
+        ...(mayDoQuestionnaire ? [{ to: paths.questionnaire, label: 'Jeugdfonds-check' }] : []),
       ],
     },
   ];
@@ -44,7 +43,7 @@ function footerColumns(account: Account | null): FooterColumn[] {
     columns.push({
       title: 'Account',
       links: [
-        { to: paths.signup, label: 'Gratis account maken' },
+        { to: paths.signup, label: 'Maak een gratis account' },
         { to: paths.login, label: 'Inloggen' },
       ],
     });

@@ -80,6 +80,8 @@ Use this when you review a PR, and on your own code before you ask for a review.
 **User and privacy**
 
 - [ ] All text the user sees is Dutch, and clear for a parent who is not technical.
+- [ ] Links and buttons use the names in [architecture.md](architecture.md#labels-and-text), and
+      each one goes where its text says. No text that only repeats the text next to it.
 - [ ] The form says why it asks for personal data and who will see it.
 - [ ] Loading, empty and error states are handled.
 

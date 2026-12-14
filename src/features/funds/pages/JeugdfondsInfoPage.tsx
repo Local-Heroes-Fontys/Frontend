@@ -18,7 +18,7 @@ const STEPS = [
   { title: 'Toon interesse', text: 'De club neemt contact met je op en spreekt een proefles af.' },
   {
     title: 'Vraag het aan',
-    text: 'Doe de check hieronder, dan zie je meteen hoe je het Jeugdfonds aanvraagt.',
+    text: 'Doe de check hieronder. Daarna zie je hoe je het Jeugdfonds aanvraagt.',
   },
   { title: 'Het fonds betaalt', text: 'Na goedkeuring betaalt het Jeugdfonds de club direct.' },
 ];
@@ -64,13 +64,13 @@ export function JeugdfondsInfoPage() {
 
       <Panel action={<CheckAction onAskToSignUp={() => setAskToSignUp(true)} />}>
         <h2>Kom ik in aanmerking?</h2>
-        <p>Een paar korte vragen. Je ziet meteen het resultaat en hoe je het aanvraagt.</p>
+        <p>Met een paar korte vragen zie je of je in aanmerking komt en hoe je het aanvraagt.</p>
       </Panel>
       <SignupDialog
         open={askToSignUp}
         onClose={() => setAskToSignUp(false)}
         back={paths.questionnaire}
-        message="Maak eerst een gratis account aan. Daarna ga je meteen verder met de check."
+        message="Een account is gratis. Daarna ga je verder met de check."
       />
     </section>
   );

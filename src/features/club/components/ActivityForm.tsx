@@ -190,6 +190,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
 
           <ListEditor
             legend="Tijden (minstens één)"
+            itemLegend="Tijd"
             items={schedules}
             onChange={setSchedules}
             newItem={NEW_SLOT}
@@ -228,6 +229,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
       {step === 3 && (
         <ListEditor
           legend="Kosten (leeg = gratis)"
+          itemLegend="Kostenpost"
           items={costItems}
           onChange={setCostItems}
           newItem={NEW_COST}
@@ -387,6 +389,8 @@ function EditStepButton({ step, onEdit }: { step: number; onEdit: (step: number)
 
 interface ListEditorProps<T> {
   legend: string;
+  /** The title of one row, numbered: "Tijd 1", "Kostenpost 2". */
+  itemLegend: string;
   items: T[];
   onChange: (items: T[]) => void;
   newItem: T;
@@ -398,6 +402,7 @@ interface ListEditorProps<T> {
 /** A list of rows that can be added and removed, e.g. time slots or cost items. */
 function ListEditor<T>({
   legend,
+  itemLegend,
   items,
   onChange,
   newItem,
@@ -412,13 +417,17 @@ function ListEditor<T>({
     <fieldset>
       <legend>{legend}</legend>
       {items.map((item, index) => (
-        // The index is the identity here: rows have no id until the Backend saves them.
-        <div key={index}>
+        // The index is the identity here: rows have no id until the Backend saves them. Each row is
+        // its own box with a title, so it is clear which fields "Verwijderen" removes.
+        <fieldset key={index}>
+          <legend>
+            {itemLegend} {index + 1}
+          </legend>
           {renderItem(item, update(index), index)}
           <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))}>
             Verwijderen
           </button>
-        </div>
+        </fieldset>
       ))}
       {fieldError(error, errorField) && <p role="alert">{fieldError(error, errorField)}</p>}
       <button type="button" onClick={() => onChange([...items, newItem])}>

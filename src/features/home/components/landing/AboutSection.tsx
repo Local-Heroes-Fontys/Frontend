@@ -1,8 +1,9 @@
-import { paths } from '../../../../app/paths';
-import { ArrowTextLink } from '../../../../shared/ui/ArrowTextLink';
 import { SectionHeading } from './SectionHeading';
 
-/** Why Local Heroes exists, in two short paragraphs for parents. */
+/**
+ * Why Local Heroes exists, in two short paragraphs for parents. No link: "Hoe werkt het?" is the
+ * next section, right below.
+ */
 export function AboutSection() {
   return (
     <section aria-labelledby="waarom-titel" className="bg-white">
@@ -19,12 +20,9 @@ export function AboutSection() {
             gezond te blijven. Toch is deelnemen niet voor ieder gezin vanzelfsprekend.
           </p>
           <p>
-            Local Heroes helpt ouders om sportactiviteiten te ontdekken en inzicht te krijgen in de
-            kosten en beschikbare ondersteuning.
+            Daarom zie je op Local Heroes bij elke activiteit wat het kost. En is het te duur, dan
+            laten we zien welke hulp er is.
           </p>
-          <div>
-            <ArrowTextLink to={paths.howItWorks}>Ontdek hoe Local Heroes werkt</ArrowTextLink>
-          </div>
         </div>
       </div>
     </section>

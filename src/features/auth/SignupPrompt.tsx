@@ -18,13 +18,13 @@ interface Props {
  */
 export function SignupPrompt({
   back,
-  message = 'Maak een gratis account aan om dit te zien.',
+  message = 'Een account is gratis. Daarna kom je terug op deze pagina.',
 }: Props) {
   const { pathname, search } = useLocation();
   const target = back ?? pathname + search;
   return (
     <section>
-      <h2>Maak eerst een gratis account</h2>
+      <h2>Je hebt een account nodig</h2>
       <p>{message}</p>
       <Actions>
         <ArrowLink to={withRedirect(paths.signup, target)}>Maak een gratis account</ArrowLink>

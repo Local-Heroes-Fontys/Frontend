@@ -12,6 +12,7 @@ import { childrenApi } from '../../children/api';
 import { useSports } from '../../sports/api';
 import { activitiesApi } from '../api';
 import { ActivityCard } from '../components/ActivityCard';
+import { ActivityCardList } from '../components/ActivityCardList';
 import { ActivityFiltersForm } from '../components/ActivityFiltersForm';
 import type { Activity, ActivityList } from '../types';
 import { useActivityFilters } from '../useActivityFilters';
@@ -39,8 +40,8 @@ export function ActivityListPage() {
     <section>
       <h1>Activiteiten</h1>
       <p>
-        Zoek een sport die past bij je kind. Je ziet meteen voor welke leeftijd een activiteit is,
-        waar en wanneer het is en wat het kost.
+        Zoek een sport die past bij je kind. Je ziet voor welke leeftijd een activiteit is, waar en
+        wanneer het is en wat het kost.
       </p>
       <ActivityFiltersForm
         filters={filters}
@@ -62,7 +63,7 @@ export function ActivityListPage() {
         open={askToSignUp}
         onClose={() => setAskToSignUp(false)}
         back={location.pathname + location.search}
-        message="Maak een gratis account aan om alle activiteiten en de details te zien."
+        message="Een account is gratis. Daarna zie je alle activiteiten en hun details."
       />
     </section>
   );
@@ -76,15 +77,19 @@ interface ResultsProps {
 }
 
 function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
-  const hidden = list.pagination.total - list.data.length;
-  if (list.pagination.total === 0) return <p>Geen activiteiten gevonden.</p>;
+  const { total } = list.pagination;
+  const hidden = total - list.data.length;
+  if (total === 0) return <p>Geen activiteiten gevonden. Probeer een ander filter.</p>;
 
   return (
     <>
       <p>
-        <strong>{list.pagination.total} activiteiten</strong> gevonden
+        <strong>
+          {total} {total === 1 ? 'activiteit' : 'activiteiten'}
+        </strong>{' '}
+        gevonden
       </p>
-      <ul className="md:grid-cols-2 xl:grid-cols-3">
+      <ActivityCardList>
         {list.data.map((activity) => (
           <ActivityRow key={activity.id} activity={activity} onLockedClick={onLockedClick} />
         ))}
@@ -98,20 +103,22 @@ function ActivityResults({ list, onLockedClick, onPageChange }: ResultsProps) {
               <p>Kosten</p>
             </li>
           ))}
-      </ul>
+      </ActivityCardList>
       {list.preview ? (
         hidden > 0 && (
           <Panel
             tone="brand"
             action={
               <button type="button" className="button-primary" onClick={onLockedClick}>
-                Maak een gratis account
+                Bekijk alle activiteiten
               </button>
             }
           >
             <p>
-              <strong>Er zijn nog {hidden} activiteiten.</strong> Maak een gratis account aan om
-              alles te zien.
+              <strong>
+                {hidden === 1 ? 'Er is nog 1 activiteit.' : `Er zijn nog ${hidden} activiteiten.`}
+              </strong>{' '}
+              Met een gratis account zie je alles.
             </p>
           </Panel>
         )

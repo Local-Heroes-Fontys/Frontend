@@ -26,7 +26,10 @@ export function ActivityFiltersForm({ filters, sports, childList, onChange }: Pr
           value={filters.childId ?? ''}
           options={[
             { value: '', label: 'Alle activiteiten' },
-            ...childList.map((child) => ({ value: String(child.id), label: childLabel(child) })),
+            ...childList.map((child) => ({
+              value: String(child.id),
+              label: childLabel(child, childList),
+            })),
           ]}
           // A child brings its own age, so the age filter is cleared (the API refuses both).
           onChange={(e) => change({ childId: toOptionalNumber(e.target.value), age: undefined })}

@@ -61,7 +61,8 @@ export function LoginPage() {
           <Panel as="aside" tone="outline">
             <h2>Nog geen account?</h2>
             <p>
-              Ouders maken gratis een account. Dan zie je alle activiteiten, de kosten en de hulp.
+              Met een gratis account zie je alle activiteiten en laat je een club weten dat je kind
+              wil meedoen.
             </p>
             <p>
               <Link to={withRedirect(paths.signup, readRedirect(searchParams, paths.activities))}>

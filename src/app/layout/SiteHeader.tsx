@@ -15,16 +15,16 @@ interface NavItem {
 // The four links from the homepage design. "Hoe werkt het?" is a section on the home page.
 const PUBLIC_LINKS: NavItem[] = [
   { to: paths.home, label: 'Home' },
-  { to: paths.activities, label: 'Sporten ontdekken' },
+  { to: paths.activities, label: 'Activiteiten' },
   { to: paths.jeugdfonds, label: 'Financiële hulp' },
   { to: paths.howItWorks, label: 'Hoe werkt het?' },
 ];
 
 const ROLE_LINKS: Record<Role, NavItem[]> = {
   parent: [
-    { to: paths.profile, label: 'Mijn profiel en kinderen' },
+    { to: paths.profile, label: 'Mijn profiel' },
     { to: paths.myInterests, label: 'Mijn interesses' },
-    { to: paths.questionnaire, label: 'Vragenlijst Jeugdfonds' },
+    { to: paths.questionnaire, label: 'Jeugdfonds-check' },
   ],
   club_representative: [
     { to: paths.club, label: 'Clubdashboard' },
@@ -47,10 +47,10 @@ const ROLE_NAMES: Record<Role, string> = {
 };
 
 /**
- * The white top bar from the homepage design, on every page: wordmark, the public links, the
- * "Bekijk sportaanbod" button and "Inloggen". A logged-in account gets a second bar with the links
- * for its role and, on the right, the account (email, password, log out). Below 1024 px the links
- * fold into a menu, so nothing overflows on a phone.
+ * The white top bar from the homepage design, on every page: wordmark and the public links; for a
+ * visitor also "Inloggen" and the "Maak een gratis account" button. A logged-in account gets a
+ * second bar with the links for its role and, on the right, the account (email, password, log
+ * out). Below 1024 px the links fold into a menu, so nothing overflows on a phone.
  *
  * `landing` keeps the temporary skeleton styles (skeleton.css) off the header.
  */
@@ -80,7 +80,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Hoofdmenu" className="hidden lg:block">
-          <ul className="flex items-center gap-10">
+          <ul className="flex items-center gap-6 xl:gap-10">
             {PUBLIC_LINKS.map((item) => (
               <li key={item.to}>
                 <HeaderLink item={item} />
@@ -90,13 +90,17 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden items-center gap-6 lg:flex">
-          {/* A logged-in account is shown in the bar below, so the top bar fits at 1024 px. */}
+          {/* A logged-in account is shown in the bar below, so the top bar fits at 1024 px. No
+              "Activiteiten" button: it is in the menu already. The button is the one thing a
+              visitor can't do yet. */}
           {!account && (
-            <NavLink to={paths.login} className={headerLinkClass}>
-              Inloggen
-            </NavLink>
+            <>
+              <NavLink to={paths.login} className={headerLinkClass}>
+                Inloggen
+              </NavLink>
+              <ArrowLink to={paths.signup}>Maak een gratis account</ArrowLink>
+            </>
           )}
-          <ArrowLink to={paths.activities}>Bekijk sportaanbod</ArrowLink>
         </div>
 
         <button
@@ -122,15 +126,17 @@ export function SiteHeader() {
                 <AccountMenu account={account} onLogout={handleLogout} block />
               </div>
             ) : (
-              <NavLink to={paths.login} className={(state) => headerLinkClass(state, true)}>
-                Inloggen
-              </NavLink>
+              <>
+                <NavLink to={paths.login} className={(state) => headerLinkClass(state, true)}>
+                  Inloggen
+                </NavLink>
+                <div className="mt-3">
+                  <ArrowLink to={paths.signup} fullWidth>
+                    Maak een gratis account
+                  </ArrowLink>
+                </div>
+              </>
             )}
-            <div className="mt-3">
-              <ArrowLink to={paths.activities} fullWidth>
-                Bekijk sportaanbod
-              </ArrowLink>
-            </div>
           </nav>
         </div>
       )}
@@ -164,7 +170,7 @@ function headerLinkClass({ isActive }: { isActive: boolean }, block = false) {
   const active = isActive
     ? 'underline decoration-accent decoration-[3px] underline-offset-8'
     : 'hover:underline hover:underline-offset-8';
-  return `${layout} ${active} rounded text-base font-medium text-brand focus-ring`;
+  return `${layout} ${active} rounded text-base font-medium whitespace-nowrap text-brand focus-ring`;
 }
 
 function HeaderLink({ item, block = false }: { item: NavItem; block?: boolean }) {
