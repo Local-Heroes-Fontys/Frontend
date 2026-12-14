@@ -26,9 +26,15 @@ export function OwnActivitiesPage() {
     page: 1,
   });
   const activities = useAsync(() => activitiesApi.listOwn(query), JSON.stringify(query));
-  const remove = useSubmit(async (id: number) => {
+  // Deleting the only activity on a later page goes back one page, so the club doesn't land on an
+  // empty page ("Pagina 2 van 1"); the new page loads because `query` is the key.
+  const remove = useSubmit(async (id: number, lastOnPage: boolean) => {
     await activitiesApi.remove(id);
-    activities.reload();
+    if (lastOnPage && query.page > 1) {
+      setQuery((current) => ({ ...current, page: current.page - 1 }));
+    } else {
+      activities.reload();
+    }
   });
 
   return (
@@ -63,19 +69,23 @@ export function OwnActivitiesPage() {
             <p>Geen activiteiten met deze status.</p>
           ) : (
             <>
-              <ul className="md:grid-cols-2 xl:grid-cols-3">
-                {data.map((activity) => (
-                  <OwnActivityCard
-                    key={activity.id}
-                    activity={activity}
-                    removing={remove.submitting}
-                    onRemove={() => {
-                      if (confirm(`"${activity.name}" verwijderen?`))
-                        void remove.submit(activity.id);
-                    }}
-                  />
-                ))}
-              </ul>
+              {data.length === 0 ? (
+                <p>Geen activiteiten op deze pagina.</p>
+              ) : (
+                <ul className="md:grid-cols-2 xl:grid-cols-3">
+                  {data.map((activity) => (
+                    <OwnActivityCard
+                      key={activity.id}
+                      activity={activity}
+                      removing={remove.submitting}
+                      onRemove={() => {
+                        if (confirm(`"${activity.name}" verwijderen?`))
+                          void remove.submit(activity.id, data.length === 1);
+                      }}
+                    />
+                  ))}
+                </ul>
+              )}
               <PaginationControls
                 pagination={pagination}
                 onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
