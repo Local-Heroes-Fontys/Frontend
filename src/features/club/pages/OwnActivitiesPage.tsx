@@ -66,7 +66,11 @@ export function OwnActivitiesPage() {
       <AsyncContent state={activities}>
         {({ data, pagination }) =>
           pagination.total === 0 ? (
-            <p>Geen activiteiten met deze status.</p>
+            <p>
+              {query.approvalStatus
+                ? 'Geen activiteiten met deze status.'
+                : 'Je hebt nog geen activiteiten.'}
+            </p>
           ) : (
             <>
               {data.length === 0 ? (
