@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
@@ -11,10 +11,12 @@ import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField } from '../../../shared/ui/FormFields';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { Panel } from '../../../shared/ui/Panel';
 import { ApprovalBadge } from '../../../shared/ui/StatusBadge';
 import { ActivityCardList } from '../../activities/components/ActivityCardList';
 import type { Activity, ApprovalStatus } from '../../activities/types';
 import { adminApi } from '../api';
+import { readReviewed, REVIEWED_TEXT } from '../reviewed';
 
 /**
  * The review queue (BPMN process 5): new and changed activities wait as PENDING. Opens on PENDING,
@@ -26,6 +28,19 @@ export function AdminActivitiesPage() {
     page: 1,
   });
   const activities = useAsync(() => adminApi.listActivities(query), JSON.stringify(query));
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [reviewed] = useState(() => readReviewed(location.state));
+
+  // Read the review page's decision once, then clear it from the history: a reload or the back
+  // button doesn't confirm it again. The page opens at the top, where the confirmation is: the
+  // router keeps the review page's scroll position, which is usually at its form.
+  useEffect(() => {
+    if (readReviewed(location.state)) {
+      window.scrollTo(0, 0);
+      navigate(location.pathname + location.search, { replace: true, state: null });
+    }
+  }, [location, navigate]);
 
   return (
     <section>
@@ -34,6 +49,13 @@ export function AdminActivitiesPage() {
         Nieuwe en gewijzigde activiteiten zijn pas zichtbaar voor ouders als je ze goedkeurt. Open
         een activiteit om haar te bekijken en een beslissing te nemen.
       </p>
+      {reviewed && (
+        <Panel role="status">
+          <p>
+            „{reviewed.name}” {REVIEWED_TEXT[reviewed.decision]}
+          </p>
+        </Panel>
+      )}
       <fieldset className="grid gap-4 sm:grid-cols-3">
         <legend>Filter</legend>
         <SelectField

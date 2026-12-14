@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react';
 import { useEffect, useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useNavigate, useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { isApiError } from '../../../shared/api/ApiError';
@@ -15,6 +15,7 @@ import { TextAreaField } from '../../../shared/ui/FormFields';
 import { ActivityDetails } from '../../activities/components/ActivityDetails';
 import type { ActivityDecision } from '../api';
 import { adminApi } from '../api';
+import { reviewedState } from '../reviewed';
 
 const DECISIONS: ActivityDecision[] = ['APPROVED', 'NEEDS_CHANGES', 'REJECTED'];
 
@@ -37,7 +38,12 @@ export function AdminActivityReviewPage() {
               Goedgekeurd is meteen zichtbaar voor ouders. Bij &quot;Aanpassen nodig&quot; of
               &quot;Afgewezen&quot; ziet de club je opmerking bij haar activiteiten.
             </p>
-            <ReviewForm id={id} updatedAt={loaded.updatedAt} onReviewed={activity.reload} />
+            <ReviewForm
+              id={id}
+              name={loaded.name}
+              updatedAt={loaded.updatedAt}
+              onOutdated={activity.reload}
+            />
           </>
         )}
       </AsyncContent>
@@ -49,12 +55,16 @@ const DECISION_HEADING = 'review-decision';
 
 interface ReviewFormProps {
   id: number;
+  /** The activity's name, for the confirmation in the review queue. */
+  name: string;
   /** The `updatedAt` of the activity shown above the form: the version the decision is about. */
   updatedAt: string;
-  onReviewed: () => void;
+  /** Loads the activity again when it changed after this page loaded it (409). */
+  onOutdated: () => void;
 }
 
-function ReviewForm({ id, updatedAt, onReviewed }: ReviewFormProps) {
+function ReviewForm({ id, name, updatedAt, onOutdated }: ReviewFormProps) {
+  const navigate = useNavigate();
   const [decision, setDecision] = useState<ActivityDecision>('APPROVED');
   const [note, setNote] = useState('');
   const { submit, submitting, error } = useSubmit(adminApi.reviewActivity);
@@ -64,16 +74,17 @@ function ReviewForm({ id, updatedAt, onReviewed }: ReviewFormProps) {
     // An approval never carries a note (the Backend refuses one), so a leftover text is dropped.
     const reviewNote = decision === 'APPROVED' ? null : blankToNull(note);
     if (await submit(id, { approvalStatus: decision, reviewNote, updatedAt })) {
-      setNote('');
-      onReviewed();
+      // Back to the queue, which confirms the decision once, so the administrator can go on to the
+      // next activity. On an error they stay here and see it below the form.
+      navigate(paths.adminActivities, { state: reviewedState({ name, decision }) });
     }
   }
 
   // 409: the club changed the activity (or another administrator decided) after this page loaded
   // it. Load the new version, so the administrator decides about what they see.
   useEffect(() => {
-    if (isApiError(error, 409)) onReviewed();
-  }, [error, onReviewed]);
+    if (isApiError(error, 409)) onOutdated();
+  }, [error, onOutdated]);
 
   return (
     <form onSubmit={handleSubmit}>
