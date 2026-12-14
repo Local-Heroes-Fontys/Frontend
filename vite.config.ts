@@ -10,5 +10,7 @@ export default defineConfig({
     proxy: {
       '/api': 'http://localhost:3000',
     },
+    // Temporary, for the demo: lets a Cloudflare quick tunnel reach the dev server.
+    allowedHosts: ['.trycloudflare.com'],
   },
 });
