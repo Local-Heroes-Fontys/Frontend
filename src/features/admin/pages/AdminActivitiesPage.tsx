@@ -5,7 +5,8 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
-import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
+import { Actions } from '../../../shared/ui/Actions';
+import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField } from '../../../shared/ui/FormFields';
@@ -97,7 +98,9 @@ function ReviewCard({ activity }: { activity: Activity }) {
         <dt>Bijgewerkt</dt>
         <dd>{formatDate(activity.updatedAt)}</dd>
       </dl>
-      <ArrowTextLink to={paths.adminActivity(activity.id)}>Beoordelen</ArrowTextLink>
+      <Actions>
+        <ArrowLink to={paths.adminActivity(activity.id)}>Beoordelen</ArrowLink>
+      </Actions>
     </li>
   );
 }

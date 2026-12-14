@@ -8,7 +8,6 @@ import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
 import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
-import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
@@ -122,15 +121,17 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
         </p>
       )}
       <Actions>
-        <ArrowTextLink to={editPath}>
+        <ArrowLink to={editPath}>
           {activity.approvalStatus === 'NEEDS_CHANGES'
             ? 'Aanpassen en opnieuw versturen'
             : 'Wijzigen'}
-        </ArrowTextLink>
+        </ArrowLink>
+      </Actions>
+      <footer>
         <button type="button" disabled={removing} onClick={onRemove}>
           Verwijderen
         </button>
-      </Actions>
+      </footer>
     </li>
   );
 }
