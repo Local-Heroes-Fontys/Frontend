@@ -203,6 +203,14 @@
   .brand :is(button[aria-pressed='true']):not(.landing *) {
     @apply border-accent bg-accent text-brand-dark hover:border-accent-hover hover:bg-accent-hover;
   }
+  /*
+   * `button-secondary`: a submit button in the default look (white, blue outline). For a form whose
+   * choices are orange when chosen (the review decision), so the chosen answer and the save button
+   * don't look like two main actions.
+   */
+  .brand :is(button.button-secondary):not(.landing *) {
+    @apply border-brand bg-white text-brand hover:border-brand hover:bg-surface;
+  }
   .brand :is(form > button):not(.landing *) {
     @apply self-start;
   }

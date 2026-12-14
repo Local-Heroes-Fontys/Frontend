@@ -126,7 +126,7 @@ function ReviewForm({ id, name, queue, updatedAt, onOutdated }: ReviewFormProps)
       ) : (
         <ErrorMessage error={error} />
       )}
-      <button type="submit" disabled={submitting}>
+      <button type="submit" className="button-secondary" disabled={submitting}>
         Beslissing opslaan
       </button>
     </form>
