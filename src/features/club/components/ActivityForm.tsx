@@ -1,5 +1,5 @@
 import type { FormEvent, ReactNode } from 'react';
-import { Fragment, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { useBlocker } from 'react-router';
 
 import { isApiError } from '../../../shared/api/ApiError';
@@ -91,6 +91,19 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
     initial?.costItems.map(({ type, amount, frequency }) => ({ type, amount, frequency })) ?? [],
   );
   const [step, setStep] = useState(1);
+  const stepTitle = useRef<HTMLHeadingElement>(null);
+  const shownStep = useRef(step);
+
+  // "Volgende" is at the bottom of a step: after it, the page would stay scrolled down and focus on
+  // the button, so a screen reader wouldn't hear the new step. Each new step (also when the Backend
+  // sends the club back) starts at its title instead. Not on the first render: the page opens normally.
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    stepTitle.current?.focus({ preventScroll: true });
+    // index.css's scroll-padding keeps it clear of the sticky header.
+    stepTitle.current?.scrollIntoView({ block: 'start' });
+  }, [step]);
 
   // The step lives only in this component, so leaving the page loses everything typed. When
   // something was changed, every way out (the browser's back button, "Terug" on step 1, "Terug naar
@@ -182,8 +195,14 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
   return (
     <form onSubmit={handleSubmit}>
       <Eyebrow>
-        Stap {step} van {LAST_STEP}: {STEPS[step - 1].title}
+        Stap {step} van {LAST_STEP}
       </Eyebrow>
+      <h2 ref={stepTitle} tabIndex={-1}>
+        <span className="sr-only">
+          Stap {step} van {LAST_STEP}:{' '}
+        </span>
+        {STEPS[step - 1].title}
+      </h2>
       <ProgressBar value={step} max={LAST_STEP} label="Voortgang" />
 
       {step === 1 && (
