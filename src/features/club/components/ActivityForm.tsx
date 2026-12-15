@@ -15,6 +15,7 @@ import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
 import { ProgressBar } from '../../../shared/ui/ProgressBar';
+import { checkStep } from '../activityFormChecks';
 import type { Sport } from '../../sports/api';
 import type {
   Activity,
@@ -88,6 +89,9 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
     initial?.costItems.map(({ type, amount, frequency }) => ({ type, amount, frequency })) ?? [],
   );
   const [step, setStep] = useState(1);
+  // The step the club tried to leave with mistakes. Its messages then follow what the club types,
+  // so each one goes as soon as that field is right.
+  const [checkedStep, setCheckedStep] = useState<number>();
   const { submit, submitting, error, reset } = useSubmit(async (input: ActivityInput) => {
     try {
       await onSubmit(input);
@@ -105,14 +109,36 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
   // club back to a step uses setStep, so that error stays.)
   function goToStep(next: number) {
     reset();
+    setCheckedStep(undefined);
     setStep(next);
   }
+
+  const problems =
+    checkedStep === step
+      ? checkStep(step, { name, description, minAge, maxAge, location, schedules, costItems })
+      : {};
+  /** The form's own message for a field, else the Backend's. */
+  const problem = (field: string) => problems[field] ?? fieldError(error, field);
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     // Only the fields of this step are on the page, so the browser has checked those; the
     // Backend checks everything once more when the last step sends it.
     if (step < LAST_STEP) {
+      // The browser has checked `required`; the rest of this step's rules are checked here.
+      const found = checkStep(step, {
+        name,
+        description,
+        minAge,
+        maxAge,
+        location,
+        schedules,
+        costItems,
+      });
+      if (Object.keys(found).length > 0) {
+        setCheckedStep(step);
+        return;
+      }
       goToStep(step + 1);
       return;
     }
@@ -144,7 +170,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
             label="Naam"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            error={fieldError(error, 'name')}
+            error={problem('name')}
             required
           />
           <TextAreaField
@@ -152,7 +178,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
             required
             value={description}
             onChange={setDescription}
-            error={fieldError(error, 'description')}
+            error={problem('description')}
           />
           <SelectField
             label="Sport"
@@ -166,7 +192,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
             type="number"
             value={minAge}
             onChange={(e) => setMinAge(e.target.value)}
-            error={fieldError(error, 'minAge')}
+            error={problem('minAge')}
             required
           />
           <TextField
@@ -174,7 +200,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
             type="number"
             value={maxAge}
             onChange={(e) => setMaxAge(e.target.value)}
-            error={fieldError(error, 'maxAge')}
+            error={problem('maxAge')}
             required
           />
         </>
@@ -192,7 +218,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
             label="Locatie"
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            error={fieldError(error, 'location')}
+            error={problem('location')}
             required
           />
 
@@ -204,6 +230,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
             newItem={NEW_SLOT}
             error={error}
             errorField="schedules"
+            message={problems.schedules}
             renderItem={(slot, update, index) => (
               <>
                 <SelectField
@@ -218,7 +245,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
                   required
                   value={slot.startTime}
                   onChange={(e) => update({ startTime: e.target.value })}
-                  error={fieldError(error, `schedules.${index}.startTime`)}
+                  error={problem(`schedules.${index}.startTime`)}
                 />
                 <TextField
                   label="Tot"
@@ -226,7 +253,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
                   required
                   value={slot.endTime}
                   onChange={(e) => update({ endTime: e.target.value })}
-                  error={fieldError(error, `schedules.${index}.endTime`)}
+                  error={problem(`schedules.${index}.endTime`)}
                 />
               </>
             )}
@@ -243,6 +270,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
           newItem={NEW_COST}
           error={error}
           errorField="costItems"
+          message={problems.costItems}
           renderItem={(item, update, index) => (
             <>
               <TextField
@@ -250,7 +278,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
                 required
                 value={item.type}
                 onChange={(e) => update({ type: e.target.value })}
-                error={fieldError(error, `costItems.${index}.type`)}
+                error={problem(`costItems.${index}.type`)}
               />
               {/* Kept as text: amounts are exact strings like "12.50", never JavaScript numbers. */}
               <TextField
@@ -259,7 +287,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
                 required
                 value={item.amount}
                 onChange={(e) => update({ amount: e.target.value })}
-                error={fieldError(error, `costItems.${index}.amount`)}
+                error={problem(`costItems.${index}.amount`)}
               />
               <SelectField
                 label="Hoe vaak"
@@ -404,6 +432,8 @@ interface ListEditorProps<T> {
   newItem: T;
   error: unknown;
   errorField: string;
+  /** A message from the form itself (e.g. an empty list), shown where the Backend's error goes. */
+  message?: string;
   renderItem: (item: T, update: (patch: Partial<T>) => void, index: number) => ReactNode;
 }
 
@@ -416,8 +446,10 @@ function ListEditor<T>({
   newItem,
   error,
   errorField,
+  message,
   renderItem,
 }: ListEditorProps<T>) {
+  const alert = message ?? fieldError(error, errorField);
   const update = (index: number) => (patch: Partial<T>) =>
     onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
 
@@ -437,7 +469,7 @@ function ListEditor<T>({
           </button>
         </fieldset>
       ))}
-      {fieldError(error, errorField) && <p role="alert">{fieldError(error, errorField)}</p>}
+      {alert && <p role="alert">{alert}</p>}
       <button type="button" onClick={() => onChange([...items, newItem])}>
         Toevoegen
       </button>
