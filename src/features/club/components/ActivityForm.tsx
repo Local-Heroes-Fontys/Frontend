@@ -88,7 +88,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
     initial?.costItems.map(({ type, amount, frequency }) => ({ type, amount, frequency })) ?? [],
   );
   const [step, setStep] = useState(1);
-  const { submit, submitting, error } = useSubmit(async (input: ActivityInput) => {
+  const { submit, submitting, error, reset } = useSubmit(async (input: ActivityInput) => {
     try {
       await onSubmit(input);
     } catch (err) {
@@ -100,12 +100,20 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
     }
   });
 
+  // Moving to another step clears the Backend's error: it belongs to the attempt that was sent, and
+  // the club may have fixed it. Sending again checks everything once more. (The Backend sending the
+  // club back to a step uses setStep, so that error stays.)
+  function goToStep(next: number) {
+    reset();
+    setStep(next);
+  }
+
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     // Only the fields of this step are on the page, so the browser has checked those; the
     // Backend checks everything once more when the last step sends it.
     if (step < LAST_STEP) {
-      setStep(step + 1);
+      goToStep(step + 1);
       return;
     }
     void submit({
@@ -275,7 +283,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
           location={location}
           schedules={schedules}
           costItems={costItems}
-          onEdit={setStep}
+          onEdit={goToStep}
         />
       )}
 
@@ -290,7 +298,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
         <button
           type="button"
           disabled={submitting}
-          onClick={() => (step > 1 ? setStep(step - 1) : onCancel())}
+          onClick={() => (step > 1 ? goToStep(step - 1) : onCancel())}
         >
           Terug
         </button>
