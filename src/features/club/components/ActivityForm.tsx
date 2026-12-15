@@ -4,6 +4,7 @@ import { useBlocker } from 'react-router';
 
 import { isApiError } from '../../../shared/api/ApiError';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
+import { formatEuro } from '../../../shared/lib/format';
 import { fieldError } from '../../../shared/lib/forms';
 import {
   COST_FREQUENCY_LABELS,
@@ -443,7 +444,7 @@ function Summary(props: SummaryProps) {
               <Fragment key={index}>
                 <dt>{item.type}</dt>
                 <dd>
-                  € {item.amount} {COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}
+                  {formatEuro(item.amount)} {COST_FREQUENCY_LABELS[item.frequency].toLowerCase()}
                 </dd>
               </Fragment>
             ))}
