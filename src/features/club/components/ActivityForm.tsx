@@ -1,5 +1,6 @@
 import type { FormEvent, ReactNode } from 'react';
-import { Fragment, useState } from 'react';
+import { Fragment, useRef, useState } from 'react';
+import { useBlocker } from 'react-router';
 
 import { isApiError } from '../../../shared/api/ApiError';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
@@ -14,6 +15,7 @@ import { Actions } from '../../../shared/ui/Actions';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
+import { LeaveFormDialog } from '../../../shared/ui/LeaveFormDialog';
 import { ProgressBar } from '../../../shared/ui/ProgressBar';
 import { checkStep } from '../activityFormChecks';
 import type { Sport } from '../../sports/api';
@@ -89,13 +91,33 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
     initial?.costItems.map(({ type, amount, frequency }) => ({ type, amount, frequency })) ?? [],
   );
   const [step, setStep] = useState(1);
+
+  // The step lives only in this component, so leaving the page loses everything typed. When
+  // something was changed, every way out (the browser's back button, "Terug" on step 1, "Terug naar
+  // mijn activiteiten") asks first. Saving leaves without asking.
+  const current = JSON.stringify({
+    name,
+    description,
+    sportId,
+    minAge,
+    maxAge,
+    locationType,
+    location,
+    schedules,
+    costItems,
+  });
+  const [start] = useState(current);
+  const saving = useRef(false);
+  const blocker = useBlocker(() => current !== start && !saving.current);
   // The step the club tried to leave with mistakes. Its messages then follow what the club types,
   // so each one goes as soon as that field is right.
   const [checkedStep, setCheckedStep] = useState<number>();
   const { submit, submitting, error, reset } = useSubmit(async (input: ActivityInput) => {
+    saving.current = true;
     try {
       await onSubmit(input);
     } catch (err) {
+      saving.current = false;
       // The Backend checks more than the browser (e.g. minimum age <= maximum age): show the step
       // with the field it complains about, where its message is.
       const back = stepWithError(err);
@@ -316,6 +338,7 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
       )}
 
       <ErrorMessage error={error} />
+      <LeaveFormDialog blocker={blocker} />
       <Actions>
         <button type="submit" disabled={submitting}>
           {step < LAST_STEP
