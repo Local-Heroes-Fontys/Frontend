@@ -1,15 +1,4 @@
-import type { CostItem, Schedule } from '../activities/types';
-
-/** What the club has filled in so far, as the form holds it (ages still as text). */
-export interface ActivityDraft {
-  name: string;
-  description: string;
-  minAge: string;
-  maxAge: string;
-  location: string;
-  schedules: Schedule[];
-  costItems: CostItem[];
-}
+import type { ActivityFormValues } from './activityForm';
 
 /** A message per field, keyed like the Backend's field names (`schedules.0.endTime`). */
 export type StepProblems = Record<string, string>;
@@ -24,7 +13,7 @@ const MAX_COST_ITEMS = 20;
  * lengths, the age range, an empty list, the format of an amount. The Backend checks everything
  * again when the form is sent; overlapping times only the Backend checks.
  */
-export function checkStep(step: number, draft: ActivityDraft): StepProblems {
+export function checkStep(step: number, draft: ActivityFormValues): StepProblems {
   const problems: StepProblems = {};
 
   if (step === 1) {
