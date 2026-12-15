@@ -149,6 +149,12 @@
   .brand :is(fieldset):not(.landing *) {
     @apply flex flex-col gap-3 rounded-xl border border-muted bg-white p-5;
   }
+  /* A part of a form that only shows text (the check before sending an activity): a section with
+     an h3, not a fieldset (that is for controls), in the same white box. The section rules above
+     space its content; inside a form the form's gap spaces the sections. */
+  .brand :is(form > section):not(.landing *) {
+    @apply m-0 rounded-xl border border-muted bg-white p-5;
+  }
   /* A row of a list inside a fieldset (the time slots and cost items of an activity): light blue,
      so each row stands out from the white list around it. */
   .brand :is(fieldset fieldset):not(.landing *) {

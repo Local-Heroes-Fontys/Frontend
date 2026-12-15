@@ -400,8 +400,8 @@ function Summary(props: SummaryProps) {
         Klopt alles? Na het versturen beoordeelt de beheerder de activiteit. Tot die tijd zien
         ouders haar niet.
       </p>
-      <fieldset>
-        <legend>{STEPS[0].title}</legend>
+      <section>
+        <h3>{STEPS[0].title}</h3>
         <dl>
           <dt>Naam</dt>
           <dd>{props.name}</dd>
@@ -415,9 +415,9 @@ function Summary(props: SummaryProps) {
           <dd>{props.description}</dd>
         </dl>
         <EditStepButton step={1} onEdit={onEdit} />
-      </fieldset>
-      <fieldset>
-        <legend>{STEPS[1].title}</legend>
+      </section>
+      <section>
+        <h3>{STEPS[1].title}</h3>
         <dl>
           <dt>Waar</dt>
           <dd>
@@ -431,9 +431,9 @@ function Summary(props: SummaryProps) {
           </dd>
         </dl>
         <EditStepButton step={2} onEdit={onEdit} />
-      </fieldset>
-      <fieldset>
-        <legend>{STEPS[2].title}</legend>
+      </section>
+      <section>
+        <h3>{STEPS[2].title}</h3>
         {costItems.length === 0 ? (
           <p>Gratis</p>
         ) : (
@@ -450,7 +450,7 @@ function Summary(props: SummaryProps) {
           </dl>
         )}
         <EditStepButton step={3} onEdit={onEdit} />
-      </fieldset>
+      </section>
     </>
   );
 }
