@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 10 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 15 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
@@ -117,7 +117,8 @@ src/
                         PaginationControls, ArrowLink (brand button link), ArrowTextLink (text
                         link with an arrow), BrandCard (card with the orange tab), Wordmark (logo),
                         Panel (block in the brand shape), Eyebrow (small label above a title),
-                        Actions (row of buttons and links), ProgressBar, WithAside (form + side info)
+                        Actions (row of buttons and links), ProgressBar, WithAside (form + side info),
+                        LeaveFormDialog (asks before leaving a form with unsaved changes)
 docs/                   Architecture, the BPMN flow, how to add a feature, contributing
 ```
 
@@ -139,9 +140,10 @@ questionnaire), `funds`, `home` (incl. the design team's landing sections), `int
    (`shared/lib/labels.ts`, one place), and URLs (`app/paths.ts`, one place).
 4. **Loading data:** `useAsync(load, key)` + `<AsyncContent state={...}>`. Put everything the
    request depends on in the `key`. Never `useEffect` + `fetch` + `useState` by hand.
-5. **Changing data:** `useSubmit(action)` gives `submit`, `submitting` and `error`. Show the error
-   with `<ErrorMessage error={error} />` and put field messages next to their field with
-   `fieldError(error, 'fieldName')`. Disable the button while `submitting`.
+5. **Changing data:** `useSubmit(action)` gives `submit`, `submitting`, `error` and `reset` (clears
+   the error, e.g. on another step of a form). Show the error with `<ErrorMessage error={error} />`
+   and put field messages next to their field with `fieldError(error, 'fieldName')`. Disable the
+   button while `submitting`.
 6. **Forms use the shared fields** from `shared/ui/FormFields.tsx` (`TextField`, `TextAreaField`,
    `SelectField`, `CheckboxField`). A field the user may leave empty gets `optional` (the label then
    says "(optioneel)"); every other field gets `required`. Match what the Backend requires. A value

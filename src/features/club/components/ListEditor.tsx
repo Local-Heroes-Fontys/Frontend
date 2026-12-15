@@ -1,7 +1,5 @@
 import type { ReactNode } from 'react';
 
-import { fieldError } from '../../../shared/lib/forms';
-
 interface Props<T> {
   legend: string;
   /** The title of one row, numbered: "Tijd 1", "Kostenpost 2". */
@@ -9,10 +7,13 @@ interface Props<T> {
   items: T[];
   onChange: (items: T[]) => void;
   newItem: T;
-  error: unknown;
-  errorField: string;
-  /** A message from the form itself (e.g. an empty list), shown where the Backend's error goes. */
-  message?: string;
+  /** The list's field name, as the Backend names it: `schedules`, `costItems`. */
+  field: string;
+  /**
+   * The message for a field name, from the form's own checks or the Backend. Asked for the list
+   * (`schedules`: e.g. an empty list) and for each row (`schedules.1`: e.g. an overlapping time).
+   */
+  messageFor: (field: string) => string | undefined;
   renderItem: (item: T, update: (patch: Partial<T>) => void, index: number) => ReactNode;
 }
 
@@ -26,31 +27,34 @@ export function ListEditor<T>({
   items,
   onChange,
   newItem,
-  error,
-  errorField,
-  message,
+  field,
+  messageFor,
   renderItem,
 }: Props<T>) {
-  const alert = message ?? fieldError(error, errorField);
+  const alert = messageFor(field);
   const update = (index: number) => (patch: Partial<T>) =>
     onChange(items.map((item, i) => (i === index ? { ...item, ...patch } : item)));
 
   return (
     <fieldset>
       <legend>{legend}</legend>
-      {items.map((item, index) => (
-        // The index is the identity here: rows have no id until the Backend saves them. Each row is
-        // its own box with a title, so it is clear which fields "Verwijderen" removes.
-        <fieldset key={index}>
-          <legend>
-            {itemLegend} {index + 1}
-          </legend>
-          {renderItem(item, update(index), index)}
-          <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))}>
-            Verwijderen
-          </button>
-        </fieldset>
-      ))}
+      {items.map((item, index) => {
+        const rowAlert = messageFor(`${field}.${index}`);
+        return (
+          // The index is the identity here: rows have no id until the Backend saves them. Each row
+          // is its own box with a title, so it is clear which fields "Verwijderen" removes.
+          <fieldset key={index}>
+            <legend>
+              {itemLegend} {index + 1}
+            </legend>
+            {renderItem(item, update(index), index)}
+            {rowAlert && <p role="alert">{rowAlert}</p>}
+            <button type="button" onClick={() => onChange(items.filter((_, i) => i !== index))}>
+              Verwijderen
+            </button>
+          </fieldset>
+        );
+      })}
       {alert && <p role="alert">{alert}</p>}
       <button type="button" onClick={() => onChange([...items, newItem])}>
         Toevoegen

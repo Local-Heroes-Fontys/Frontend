@@ -1,3 +1,4 @@
+import type { Schedule } from '../activities/types';
 import type { ActivityFormValues } from './activityForm';
 
 /** A message per field, keyed like the Backend's field names (`schedules.0.endTime`). */
@@ -5,13 +6,14 @@ export type StepProblems = Record<string, string>;
 
 // Mirrors the Backend's activityBodySchema (src/validators/activities.validator.ts).
 const AMOUNT = /^\d{1,6}(\.\d{1,2})?$/;
+const MAX_SCHEDULES = 14;
 const MAX_COST_ITEMS = 20;
 
 /**
  * Checks one step of the activity form before "Volgende", so the club hears about a mistake on
  * that step and not after step 4. Only what the browser can't check itself (`required` it can):
- * lengths, the age range, an empty list, the format of an amount. The Backend checks everything
- * again when the form is sent; overlapping times only the Backend checks.
+ * lengths, the age range, the number of rows, overlapping times, the format of an amount. The
+ * Backend checks everything again when the form is sent.
  */
 export function checkStep(step: number, draft: ActivityFormValues): StepProblems {
   const problems: StepProblems = {};
@@ -22,17 +24,25 @@ export function checkStep(step: number, draft: ActivityFormValues): StepProblems
     const minAge = age(problems, 'minAge', draft.minAge);
     const maxAge = age(problems, 'maxAge', draft.maxAge);
     if (minAge !== undefined && maxAge !== undefined && minAge > maxAge) {
-      problems.maxAge = 'De maximum leeftijd is lager dan de minimum leeftijd.';
+      // On minAge, where the Backend puts it too.
+      problems.minAge = 'De minimum leeftijd is hoger dan de maximum leeftijd.';
     }
   }
 
   if (step === 2) {
     lengthBetween(problems, 'location', draft.location, 3, 255, 'Een locatie');
     if (draft.schedules.length === 0) problems.schedules = 'Voeg minstens één tijd toe.';
+    if (draft.schedules.length > MAX_SCHEDULES) {
+      problems.schedules = `Hoogstens ${MAX_SCHEDULES} tijden.`;
+    }
     draft.schedules.forEach((slot, index) => {
       // "HH:MM" strings compare in time order.
       if (slot.startTime >= slot.endTime) {
         problems[`schedules.${index}.endTime`] = 'De eindtijd moet na de begintijd liggen.';
+      } else if (draft.schedules.slice(0, index).some((earlier) => overlaps(earlier, slot))) {
+        // On the later row, as the Backend does.
+        problems[`schedules.${index}`] =
+          'Deze tijd valt samen met een andere tijd op dezelfde dag.';
       }
     });
   }
@@ -43,7 +53,8 @@ export function checkStep(step: number, draft: ActivityFormValues): StepProblems
     }
     draft.costItems.forEach((item, index) => {
       lengthBetween(problems, `costItems.${index}.type`, item.type, 1, 100, 'Een soort');
-      if (!AMOUNT.test(item.amount.trim())) {
+      // Not trimmed: the Backend doesn't trim amounts, so " 12.50" would pass here and fail there.
+      if (!AMOUNT.test(item.amount)) {
         problems[`costItems.${index}.amount`] =
           'Schrijf het bedrag als 12.50: met een punt en hoogstens 2 cijfers erna.';
       }
@@ -51,6 +62,14 @@ export function checkStep(step: number, draft: ActivityFormValues): StepProblems
   }
 
   return problems;
+}
+
+/**
+ * As the Backend: same day, and each starts before the other ends. Touching slots (17:00-18:00
+ * and 18:00-19:00) are fine.
+ */
+function overlaps(a: Schedule, b: Schedule) {
+  return a.dayOfWeek === b.dayOfWeek && a.startTime < b.endTime && b.startTime < a.endTime;
 }
 
 /** The Backend trims text before it counts, so spaces alone don't count. */

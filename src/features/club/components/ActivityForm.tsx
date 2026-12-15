@@ -47,8 +47,18 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
   // When something was changed, every way out (the browser's back button, "Terug" on step 1,
   // "Terug naar mijn activiteiten") asks first. Saving leaves without asking.
   const [start] = useState(() => JSON.stringify(values));
+  const changed = JSON.stringify(values) !== start;
   const saving = useRef(false);
-  const blocker = useBlocker(() => JSON.stringify(values) !== start && !saving.current);
+  const blocker = useBlocker(() => changed && !saving.current);
+
+  // Reloading or closing the tab is not a route change, so useBlocker doesn't see it: there the
+  // browser asks, with its own text.
+  useEffect(() => {
+    if (!changed) return;
+    const ask = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener('beforeunload', ask);
+    return () => window.removeEventListener('beforeunload', ask);
+  }, [changed]);
 
   const { submit, submitting, error, reset } = useSubmit(async (input: ActivityInput) => {
     saving.current = true;
@@ -114,12 +124,9 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
 
       <ErrorMessage error={error} />
       <LeaveFormDialog blocker={blocker} />
+      {/* "Terug" left, forward right, as in the order of the steps. Enter still goes forward:
+          "Terug" is not a submit button. */}
       <Actions>
-        <button type="submit" disabled={submitting}>
-          {step < LAST_STEP
-            ? `Volgende: ${STEPS[step].title.toLowerCase()}`
-            : 'Opslaan en ter beoordeling versturen'}
-        </button>
         {/* On the first step "Terug" leaves the form, so every step has a way back. */}
         <button
           type="button"
@@ -127,6 +134,11 @@ export function ActivityForm({ sports, initial, onSubmit, onCancel }: Props) {
           onClick={() => (step > 1 ? goToStep(step - 1) : onCancel())}
         >
           Terug
+        </button>
+        <button type="submit" disabled={submitting}>
+          {step < LAST_STEP
+            ? `Volgende: ${STEPS[step].title.toLowerCase()}`
+            : 'Opslaan en ter beoordeling versturen'}
         </button>
       </Actions>
     </form>

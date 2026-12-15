@@ -41,9 +41,8 @@ export function ActivityPlaceTimeFields({ values, onChange, error, problems }: P
         items={values.schedules}
         onChange={(schedules) => set({ schedules })}
         newItem={NEW_SLOT}
-        error={error}
-        errorField="schedules"
-        message={problems.schedules}
+        field="schedules"
+        messageFor={err}
         renderItem={(slot, update, index) => (
           <>
             <SelectField

@@ -25,9 +25,8 @@ export function ActivityCostFields({ values, onChange, error, problems }: Props)
       items={values.costItems}
       onChange={(costItems) => onChange({ ...values, costItems })}
       newItem={NEW_COST}
-      error={error}
-      errorField="costItems"
-      message={problems.costItems}
+      field="costItems"
+      messageFor={err}
       renderItem={(item, update, index) => (
         <>
           <TextField

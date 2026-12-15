@@ -1,4 +1,3 @@
-import { fieldError } from '../../../shared/lib/forms';
 import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
 import type { Sport } from '../../sports/api';
 import type { ActivityFormValues } from '../activityForm';
@@ -40,7 +39,7 @@ export function ActivityAboutFields({ values, onChange, error, problems, sports 
         value={values.sportId}
         options={sports.map((sport) => ({ value: String(sport.id), label: sport.name }))}
         onChange={(e) => set({ sportId: e.target.value })}
-        error={fieldError(error, 'sportId')}
+        error={err('sportId')}
       />
       <TextField
         label="Minimum leeftijd"
