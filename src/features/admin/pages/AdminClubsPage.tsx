@@ -117,11 +117,7 @@ function ClubCard({ club, onChanged }: { club: Club; onChanged: () => void }) {
           <BlockedBadge blocked={club.blocked} />
         </dd>
       </dl>
-      <Actions>
-        <ArrowLink to={paths.adminClub(club.id)} state={back} variant="brand">
-          Bekijken
-        </ArrowLink>
-      </Actions>
+      {/* Blocking on the left, the main action on the right (brand.css, `li > footer`). */}
       <footer>
         <BlockToggle
           subject={`club "${club.name}"`}
@@ -131,6 +127,9 @@ function ClubCard({ club, onChanged }: { club: Club; onChanged: () => void }) {
             onChanged();
           }}
         />
+        <ArrowLink to={paths.adminClub(club.id)} state={back} variant="brand">
+          Bekijken
+        </ArrowLink>
       </footer>
     </li>
   );

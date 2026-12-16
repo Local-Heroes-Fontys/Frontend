@@ -133,17 +133,16 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
           <strong>Opmerking van de beheerder:</strong> {activity.reviewNote}
         </p>
       )}
-      <Actions>
+      {/* Deleting on the left, the main action on the right (brand.css, `li > footer`). */}
+      <footer>
+        <button type="button" disabled={removing} onClick={onRemove}>
+          Verwijderen
+        </button>
         <ArrowLink to={editPath}>
           {activity.approvalStatus === 'NEEDS_CHANGES'
             ? 'Aanpassen en opnieuw versturen'
             : 'Wijzigen'}
         </ArrowLink>
-      </Actions>
-      <footer>
-        <button type="button" disabled={removing} onClick={onRemove}>
-          Verwijderen
-        </button>
       </footer>
     </li>
   );

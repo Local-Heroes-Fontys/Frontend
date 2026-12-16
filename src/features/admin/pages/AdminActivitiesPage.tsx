@@ -5,7 +5,6 @@ import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { formatDate } from '../../../shared/lib/format';
 import { APPROVAL_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
-import { Actions } from '../../../shared/ui/Actions';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Eyebrow } from '../../../shared/ui/Eyebrow';
@@ -132,11 +131,12 @@ function ReviewCard({ activity }: { activity: Activity }) {
         <dt>Bijgewerkt</dt>
         <dd>{formatDate(activity.updatedAt)}</dd>
       </dl>
-      <Actions>
+      {/* On the right, as on the other admin cards (brand.css, `li > footer`). */}
+      <footer>
         <ArrowLink to={paths.adminActivity(activity.id)} state={back}>
           Beoordelen
         </ArrowLink>
-      </Actions>
+      </footer>
     </li>
   );
 }

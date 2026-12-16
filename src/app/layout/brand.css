@@ -114,13 +114,17 @@
   }
   /*
    * The small secondary actions of a card (change, delete, withdraw): one footer style for every
-   * card in the app. The main action of a card stays a button above it; here links and buttons
-   * look the same, so they read as one group.
+   * card in the app. Here links and buttons look the same, so they read as one group. The main
+   * action of a card is a button above it, or (cards of one size, `even-cards`) an `ArrowLink` in
+   * the footer itself, on the right: then every card has its button in the same place.
    */
   .brand :is(li > footer):not(.landing *) {
     @apply mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-muted pt-3;
   }
-  .brand :is(li > footer :is(a, button)):not(.landing *) {
+  .brand :is(li > footer > .arrow-link):not(.landing *) {
+    @apply ml-auto;
+  }
+  .brand :is(li > footer :is(a:not(.arrow-link), button)):not(.landing *) {
     @apply inline min-h-0 rounded border-0 bg-transparent p-0 text-base font-semibold text-brand underline decoration-2 underline-offset-4 hover:bg-transparent hover:decoration-accent;
   }
   /*
@@ -128,19 +132,13 @@
    * above it (one line), so the cards in a row are the same size and their buttons line up. A
    * longer title is cut off with "…"; give the h3 a `title` with the full text.
    */
+  /* Only from `md`, where the cards stand side by side: in one column on a phone nothing has to
+     line up, so the whole name shows. */
   .brand :is(.even-cards > li hgroup > p:first-child):not(.landing *) {
-    @apply truncate;
+    @apply md:truncate;
   }
   .brand :is(.even-cards > li h3):not(.landing *) {
-    @apply line-clamp-2 min-h-[2lh];
-  }
-  /* Text that only some cards have (the administrator's note) doesn't move the buttons: they sit
-     at the bottom of the card, right above its footer. */
-  .brand :is(.even-cards > li > .actions):not(.landing *) {
-    @apply mt-auto;
-  }
-  .brand :is(.even-cards > li > .actions + footer):not(.landing *) {
-    @apply mt-0;
+    @apply md:line-clamp-2 md:min-h-[2lh];
   }
   /* A card's title and text are a size smaller than on the page. A long title without spaces (a
      parent's email address) wraps inside the card. */
