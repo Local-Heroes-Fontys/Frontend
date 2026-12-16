@@ -1,12 +1,14 @@
 import type { FormEvent } from 'react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
 import { FUND_APPLICANT_LABELS, toOptions } from '../../../shared/lib/labels';
+import { Actions } from '../../../shared/ui/Actions';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField, TextAreaField, TextField } from '../../../shared/ui/FormFields';
 import type { Fund, FundInput } from '../../funds/api';
 import { fundsApi } from '../../funds/api';
@@ -24,8 +26,19 @@ export function AdminFundsPage() {
   const [editing, setEditing] = useState<Fund>();
   const remove = useSubmit(async (id: number) => {
     await fundsApi.remove(id);
+    // A deleted fund can't be saved any more: the form goes back to "Nieuw fonds".
+    setEditing((current) => (current?.id === id ? undefined : current));
     funds.reload();
   });
+
+  // "Wijzigen" on a card fills the form below the list: go to it, as the activity form goes to
+  // each new step's title, so the administrator (and a screen reader) sees what changed.
+  const formTitle = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!editing) return;
+    formTitle.current?.focus({ preventScroll: true });
+    formTitle.current?.scrollIntoView({ block: 'start' }); // index.css's scroll-padding: below the header
+  }, [editing]);
 
   function saved() {
     setEditing(undefined);
@@ -35,32 +48,55 @@ export function AdminFundsPage() {
   return (
     <section>
       <h1>Fondsen</h1>
+      <p>
+        Ouders zien deze fondsen op de pagina over het Jeugdfonds en na de check. Een wijziging is
+        meteen zichtbaar.
+      </p>
       <ErrorMessage error={remove.error} />
       <AsyncContent state={funds}>
-        {(list) => (
-          <ul>
-            {list.map((fund) => (
-              <li key={fund.id}>
-                {fund.name} ({FUND_APPLICANT_LABELS[fund.applicant]}){' '}
-                <button type="button" onClick={() => setEditing(fund)}>
-                  Wijzigen
-                </button>{' '}
-                <button
-                  type="button"
-                  disabled={remove.submitting}
-                  onClick={() => {
-                    if (confirm(`"${fund.name}" verwijderen?`)) void remove.submit(fund.id);
-                  }}
-                >
-                  Verwijderen
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
+        {(list) =>
+          list.length === 0 ? (
+            <p>Er zijn nog geen fondsen.</p>
+          ) : (
+            // The same card as the parent's FundList, with the administrator's actions below.
+            <ul className="md:grid-cols-2">
+              {list.map((fund) => (
+                <li key={fund.id}>
+                  <hgroup>
+                    <Eyebrow>{FUND_APPLICANT_LABELS[fund.applicant]}</Eyebrow>
+                    <h3>{fund.name}</h3>
+                  </hgroup>
+                  <p>{fund.description}</p>
+                  <p>
+                    <a href={fund.applicationLink} target="_blank" rel="noreferrer">
+                      Link om aan te vragen
+                      <span className="sr-only"> (opent een andere website)</span>
+                    </a>
+                  </p>
+                  <footer>
+                    <button type="button" onClick={() => setEditing(fund)}>
+                      Wijzigen
+                    </button>
+                    <button
+                      type="button"
+                      disabled={remove.submitting}
+                      onClick={() => {
+                        if (confirm(`"${fund.name}" verwijderen?`)) void remove.submit(fund.id);
+                      }}
+                    >
+                      Verwijderen
+                    </button>
+                  </footer>
+                </li>
+              ))}
+            </ul>
+          )
+        }
       </AsyncContent>
 
-      <h2>{editing ? `"${editing.name}" wijzigen` : 'Nieuw fonds'}</h2>
+      <h2 ref={formTitle} tabIndex={-1}>
+        {editing ? `"${editing.name}" wijzigen` : 'Nieuw fonds'}
+      </h2>
       {/* The key resets the form when another fund is picked. */}
       <FundForm
         key={editing?.id ?? 'new'}
@@ -134,14 +170,16 @@ function FundForm({ initial, onSaved, onCancel }: FundFormProps) {
         required
       />
       <ErrorMessage error={error} />
-      <button type="submit" disabled={submitting}>
-        Opslaan
-      </button>
-      {onCancel && (
-        <button type="button" onClick={onCancel}>
-          Annuleren
+      <Actions>
+        <button type="submit" disabled={submitting}>
+          Opslaan
         </button>
-      )}
+        {onCancel && (
+          <button type="button" onClick={onCancel}>
+            Annuleren
+          </button>
+        )}
+      </Actions>
     </form>
   );
 }

@@ -13,7 +13,7 @@ function isBrandHandle(handle: unknown): handle is BrandHandle {
 
 /**
  * True on the pages that already have the brand design (the parent's pages); false on the pages
- * that still use the grey skeleton (club and admin). Shared components use it to pick their look,
+ * that still use the grey skeleton (the club's dashboard and interests). Shared components use it to pick their look,
  * so a page itself never needs to know.
  */
 export function useBrandLook(): boolean {

@@ -44,9 +44,9 @@ const club = (page: ReactNode) => only(['club_representative'], page);
 const admin = (page: ReactNode) => only(['administrator'], page);
 
 /**
- * The pages that already have the brand design: the parent's journey and the activity review
- * (the admin's queue and decision, the club's own activities and editor). Every other page
- * keeps the grey skeleton look until it is designed (see AppLayout).
+ * The pages that already have the brand design: the parent's journey, the activity review (the
+ * admin's queue and decision, the club's own activities and editor) and every other admin page.
+ * Every other page keeps the grey skeleton look until it is designed (see AppLayout).
  */
 const BRAND: BrandHandle = { brand: true };
 
@@ -100,12 +100,12 @@ export const router = createBrowserRouter([
         element: admin(<AdminActivityReviewPage />),
         handle: BRAND,
       },
-      { path: paths.adminClubs, element: admin(<AdminClubsPage />) },
-      { path: paths.adminNewClub, element: admin(<AdminNewClubPage />) },
-      { path: paths.adminClub(':id'), element: admin(<AdminClubPage />) },
-      { path: paths.adminParents, element: admin(<AdminParentsPage />) },
-      { path: paths.adminSports, element: admin(<AdminSportsPage />) },
-      { path: paths.adminFunds, element: admin(<AdminFundsPage />) },
+      { path: paths.adminClubs, element: admin(<AdminClubsPage />), handle: BRAND },
+      { path: paths.adminNewClub, element: admin(<AdminNewClubPage />), handle: BRAND },
+      { path: paths.adminClub(':id'), element: admin(<AdminClubPage />), handle: BRAND },
+      { path: paths.adminParents, element: admin(<AdminParentsPage />), handle: BRAND },
+      { path: paths.adminSports, element: admin(<AdminSportsPage />), handle: BRAND },
+      { path: paths.adminFunds, element: admin(<AdminFundsPage />), handle: BRAND },
 
       { path: '*', element: <p>Deze pagina bestaat niet.</p> },
     ],

@@ -34,14 +34,16 @@
     @apply flex flex-col gap-1;
   }
   /* Label and value side by side, e.g. "Waar", "Wanneer", "Kosten" on an activity card. */
+  /* `minmax(0, …)` and `break-words`: a long value (an email address) wraps instead of widening
+     the card. */
   .brand :is(dl):not(.landing *) {
-    @apply m-0 grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1.5;
+    @apply m-0 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5;
   }
   .brand :is(dt):not(.landing *) {
     @apply font-semibold text-brand;
   }
   .brand :is(dd):not(.landing *) {
-    @apply m-0;
+    @apply m-0 break-words;
   }
   .brand :is(strong):not(.landing *) {
     @apply font-semibold text-brand-dark;
@@ -121,9 +123,10 @@
   .brand :is(li > footer :is(a, button)):not(.landing *) {
     @apply inline min-h-0 rounded border-0 bg-transparent p-0 text-base font-semibold text-brand underline decoration-2 underline-offset-4 hover:bg-transparent hover:decoration-accent;
   }
-  /* A card's title and text are a size smaller than on the page. */
+  /* A card's title and text are a size smaller than on the page. A long title without spaces (a
+     parent's email address) wraps inside the card. */
   .brand :is(li h3):not(.landing *) {
-    @apply text-card-title leading-tight;
+    @apply text-card-title leading-tight break-words;
   }
   .brand :is(li, form, fieldset) :is(p, dl):not(.landing *) {
     @apply text-base;

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { fieldError } from '../../../shared/lib/forms';
+import { Actions } from '../../../shared/ui/Actions';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { TextField } from '../../../shared/ui/FormFields';
@@ -32,7 +33,7 @@ export function AdminSportsPage() {
           list.length === 0 ? (
             <p>Nog geen sporten.</p>
           ) : (
-            <ul>
+            <ul className="sm:grid-cols-2 lg:grid-cols-3">
               {list.map((sport) => (
                 <SportRow key={sport.id} sport={sport} onChanged={sports.reload} />
               ))}
@@ -102,7 +103,7 @@ function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void })
   if (editing) {
     return (
       <li>
-        <form onSubmit={handleRename} className="w-full">
+        <form onSubmit={handleRename}>
           <TextField
             label="Nieuwe naam"
             value={name}
@@ -111,7 +112,7 @@ function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void })
             required
           />
           <ErrorMessage error={rename.error} />
-          <div className="flex-row gap-2">
+          <Actions>
             <button type="submit" disabled={rename.submitting}>
               Opslaan
             </button>
@@ -124,7 +125,7 @@ function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void })
             >
               Annuleren
             </button>
-          </div>
+          </Actions>
         </form>
       </li>
     );
@@ -132,18 +133,16 @@ function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void })
 
   return (
     <li>
-      <strong className="grow">{sport.name}</strong>
-      <button type="button" onClick={() => setEditing(true)}>
-        Naam wijzigen
-      </button>
-      <button type="button" disabled={remove.submitting} onClick={() => void handleRemove()}>
-        Verwijderen
-      </button>
-      {remove.error !== undefined && (
-        <div className="w-full">
-          <ErrorMessage error={remove.error} />
-        </div>
-      )}
+      <h3>{sport.name}</h3>
+      <ErrorMessage error={remove.error} />
+      <footer>
+        <button type="button" onClick={() => setEditing(true)}>
+          Naam wijzigen
+        </button>
+        <button type="button" disabled={remove.submitting} onClick={() => void handleRemove()}>
+          Verwijderen
+        </button>
+      </footer>
     </li>
   );
 }

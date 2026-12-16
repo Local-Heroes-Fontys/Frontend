@@ -10,7 +10,7 @@ import { SiteHeader } from './SiteHeader';
  * the page, and the brand footer.
  * - The home page is full width, because its sections have their own background colours.
  * - Pages marked `BRAND` in the router (the parent's pages) get the brand look from `brand.css`.
- * - Every other page (club, admin) keeps the grey skeleton look from `skeleton.css` for now.
+ * - Every other page (the club's dashboard and interests) keeps the grey skeleton look from `skeleton.css` for now.
  */
 export function AppLayout() {
   const isHome = useMatch({ path: paths.home, end: true }) !== null;
