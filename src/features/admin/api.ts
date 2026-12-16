@@ -60,9 +60,15 @@ export interface AdminParentFilters {
   page?: number;
 }
 
+/**
+ * The page size of the admin's card lists (the review queue, the clubs): four full rows of the
+ * three-column grid, where the Backend's default of 20 leaves a half-empty last row.
+ */
+const CARD_PAGE_SIZE = 12;
+
 export const adminApi = {
   listClubs: (query: { approvalStatus?: ClubApprovalStatus; page?: number }) =>
-    http.get<PaginatedResponse<Club>>('/admin/clubs', query),
+    http.get<PaginatedResponse<Club>>('/admin/clubs', { ...query, pageSize: CARD_PAGE_SIZE }),
   getClub: (id: number) => http.get<Club>(`/admin/clubs/${id}`),
   /** The club is APPROVED at once and gets its first representative. */
   createClub: (club: ClubInput, representative: NewRepresentativeInput) =>
@@ -73,7 +79,10 @@ export const adminApi = {
     http.put<Club>(`/admin/clubs/${id}/blocked`, { blocked }),
 
   listActivities: (query: { approvalStatus?: ApprovalStatus; page?: number }) =>
-    http.get<PaginatedResponse<Activity>>('/admin/activities', query),
+    http.get<PaginatedResponse<Activity>>('/admin/activities', {
+      ...query,
+      pageSize: CARD_PAGE_SIZE,
+    }),
   getActivity: (id: number) => http.get<Activity>(`/admin/activities/${id}`),
   reviewActivity: (id: number, input: ActivityReviewInput) =>
     http.put<Activity>(`/admin/activities/${id}/approval-status`, input),

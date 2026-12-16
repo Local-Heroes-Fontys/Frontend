@@ -8,6 +8,7 @@ import { Actions } from '../../../shared/ui/Actions';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
 import { TextField } from '../../../shared/ui/FormFields';
+import { WithAside } from '../../../shared/ui/WithAside';
 import type { Sport } from '../../sports/api';
 import { sportsApi } from '../../sports/api';
 
@@ -25,22 +26,42 @@ export function AdminSportsPage() {
         Clubs kiezen een sport voor elke activiteit; ouders kiezen de favoriete sporten van hun kind
         en filteren daarop. Een nieuwe naam is meteen overal zichtbaar.
       </p>
-      <h2>Sport toevoegen</h2>
-      <NewSportForm onSaved={sports.reload} />
-      <h2>Alle sporten</h2>
-      <AsyncContent state={sports}>
-        {(list) =>
-          list.length === 0 ? (
-            <p>Nog geen sporten.</p>
-          ) : (
-            <ul className="sm:grid-cols-2 lg:grid-cols-3">
-              {list.map((sport) => (
-                <SportRow key={sport.id} sport={sport} onChanged={sports.reload} />
-              ))}
-            </ul>
-          )
+      {/* The list next to the form to add one, so a new sport shows up right beside it. */}
+      <WithAside
+        aside={
+          <section>
+            <h2>Sport toevoegen</h2>
+            <NewSportForm onSaved={sports.reload} />
+          </section>
         }
-      </AsyncContent>
+      >
+        <section>
+          <h2>Alle sporten</h2>
+          <AsyncContent state={sports}>
+            {(list) =>
+              list.length === 0 ? (
+                <p>Nog geen sporten.</p>
+              ) : (
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Sport</th>
+                      <th scope="col">
+                        <span className="sr-only">Acties</span>
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {list.map((sport) => (
+                      <SportRow key={sport.id} sport={sport} onChanged={sports.reload} />
+                    ))}
+                  </tbody>
+                </table>
+              )
+            }
+          </AsyncContent>
+        </section>
+      </WithAside>
     </section>
   );
 }
@@ -74,7 +95,7 @@ function NewSportForm({ onSaved }: { onSaved: () => void }) {
   );
 }
 
-/** One sport: shown as text, or as a small form while it is being renamed. */
+/** One sport as a table row, or a small form in the row while it is being renamed. */
 function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void }) {
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(sport.name);
@@ -102,47 +123,52 @@ function SportRow({ sport, onChanged }: { sport: Sport; onChanged: () => void })
 
   if (editing) {
     return (
-      <li>
-        <form onSubmit={handleRename}>
-          <TextField
-            label="Nieuwe naam"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            error={fieldError(rename.error, 'name')}
-            required
-          />
-          <ErrorMessage error={rename.error} />
-          <Actions>
-            <button type="submit" disabled={rename.submitting}>
-              Opslaan
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setEditing(false);
-                setName(sport.name);
-              }}
-            >
-              Annuleren
-            </button>
-          </Actions>
-        </form>
-      </li>
+      <tr>
+        <td colSpan={2}>
+          <form onSubmit={handleRename}>
+            <TextField
+              label={`Nieuwe naam voor ${sport.name}`}
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              error={fieldError(rename.error, 'name')}
+              required
+            />
+            <ErrorMessage error={rename.error} />
+            <Actions>
+              <button type="submit" disabled={rename.submitting}>
+                Opslaan
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setEditing(false);
+                  setName(sport.name);
+                }}
+              >
+                Annuleren
+              </button>
+            </Actions>
+          </form>
+        </td>
+      </tr>
     );
   }
 
   return (
-    <li>
-      <h3>{sport.name}</h3>
-      <ErrorMessage error={remove.error} />
-      <footer>
+    <tr>
+      <th scope="row">
+        {sport.name}
+        {/* E.g. "still used by activities" (409). */}
+        <ErrorMessage error={remove.error} />
+      </th>
+      <td>
         <button type="button" onClick={() => setEditing(true)}>
           Naam wijzigen
         </button>
         <button type="button" disabled={remove.submitting} onClick={() => void handleRemove()}>
           Verwijderen
         </button>
-      </footer>
-    </li>
+      </td>
+    </tr>
   );
 }

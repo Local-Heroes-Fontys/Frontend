@@ -3,7 +3,6 @@ import { useState } from 'react';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { formatDate } from '../../../shared/lib/format';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
-import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField, TextField } from '../../../shared/ui/FormFields';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { BlockedBadge } from '../../../shared/ui/StatusBadge';
@@ -63,11 +62,23 @@ export function AdminParentsPage() {
                 </strong>{' '}
                 gevonden
               </p>
-              <ul className="md:grid-cols-2 xl:grid-cols-3">
-                {data.map((parent) => (
-                  <ParentCard key={parent.id} parent={parent} onChanged={parents.reload} />
-                ))}
-              </ul>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">E-mail</th>
+                    <th scope="col">Account sinds</th>
+                    <th scope="col">Account</th>
+                    <th scope="col">
+                      <span className="sr-only">Acties</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.map((parent) => (
+                    <ParentRow key={parent.id} parent={parent} onChanged={parents.reload} />
+                  ))}
+                </tbody>
+              </table>
               <PaginationControls
                 pagination={pagination}
                 onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
@@ -93,20 +104,21 @@ function EmailWithBreak({ email }: { email: string }) {
   );
 }
 
-/** One parent account: only what the Backend shares with an administrator (no children). */
-function ParentCard({ parent, onChanged }: { parent: AdminParent; onChanged: () => void }) {
+/**
+ * One parent account: only what the Backend shares with an administrator (no children). The
+ * `data-label`s name the cells on a phone, where the table's header row is hidden (brand.css).
+ */
+function ParentRow({ parent, onChanged }: { parent: AdminParent; onChanged: () => void }) {
   return (
-    <li>
-      <header>
-        <hgroup>
-          <Eyebrow>Account sinds {formatDate(parent.createdAt)}</Eyebrow>
-          <h3>
-            <EmailWithBreak email={parent.email} />
-          </h3>
-        </hgroup>
+    <tr>
+      <th scope="row">
+        <EmailWithBreak email={parent.email} />
+      </th>
+      <td data-label="Account sinds">{formatDate(parent.createdAt)}</td>
+      <td data-label="Account">
         <BlockedBadge blocked={parent.blocked} />
-      </header>
-      <footer>
+      </td>
+      <td>
         <BlockToggle
           subject={parent.email}
           blocked={parent.blocked}
@@ -115,7 +127,7 @@ function ParentCard({ parent, onChanged }: { parent: AdminParent; onChanged: () 
             onChanged();
           }}
         />
-      </footer>
-    </li>
+      </td>
+    </tr>
   );
 }

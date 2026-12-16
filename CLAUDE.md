@@ -51,9 +51,10 @@ Last updated: 15 Dec 2026. `dev` is the stable branch; feature branches are comp
     their review result and the activity editor (`/club/activiteiten`, `/nieuw`, `/:id`). The
     editor works in four steps: about the activity, where and when, costs, then a check of
     everything before it goes to the administrator.
-  - The other admin pages in the brand design: clubs and parents as cards (blocking in the card
-    footer), a club's details and a new club or representative with a note on the temporary
-    password, sports and funds as cards (funds look as parents see them).
+  - The other admin pages in the brand design: clubs as cards of one size (blocking in the card
+    footer; the review queue and the clubs show 12 per page), parents and sports as tables
+    (`table` in brand.css; a block per row on a phone), a club's details and a new club or
+    representative with a note on the temporary password, funds as cards as parents see them.
   - The parent's account pages in the brand design: profile and children, adding and editing a
     child, saved activities, my interests (same cards as the activity list), and the password page
     (shared with every role).

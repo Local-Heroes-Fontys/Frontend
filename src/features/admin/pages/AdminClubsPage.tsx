@@ -69,7 +69,7 @@ export function AdminClubsPage() {
                 </strong>{' '}
                 gevonden
               </p>
-              <ul className="md:grid-cols-2 xl:grid-cols-3">
+              <ul className="even-cards md:grid-cols-2 xl:grid-cols-3">
                 {data.map((club) => (
                   <ClubCard key={club.id} club={club} onChanged={clubs.reload} />
                 ))}
@@ -92,7 +92,8 @@ function ClubCard({ club, onChanged }: { club: Club; onChanged: () => void }) {
     <li>
       <hgroup>
         <Eyebrow>{club.address}</Eyebrow>
-        <h3>
+        {/* even-cards cuts a long name off after two lines; the full name shows on hover. */}
+        <h3 title={club.name}>
           <Link to={paths.adminClub(club.id)}>{club.name}</Link>
         </h3>
       </hgroup>
