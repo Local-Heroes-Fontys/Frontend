@@ -32,6 +32,8 @@ export interface ClubInterestFilters {
   status?: InterestStatus;
   activityId?: number;
   page?: number;
+  /** 1 to 50 (Backend default 20); 1 when only the total is needed (the club dashboard). */
+  pageSize?: number;
 }
 
 export const interestsApi = {

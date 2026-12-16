@@ -140,6 +140,10 @@
   .brand :is(.even-cards > li h3):not(.landing *) {
     @apply md:line-clamp-2 md:min-h-[2lh];
   }
+  /* A field at the end of such a card (the status of an interest) sits at the bottom too. */
+  .brand :is(.even-cards > li > div:has(> label)):not(.landing *) {
+    @apply mt-auto;
+  }
   /* A card's title and text are a size smaller than on the page. A long title without spaces (a
      parent's email address) wraps inside the card. */
   .brand :is(li h3):not(.landing *) {
@@ -190,8 +194,9 @@
   .brand :is(fieldset.grid > legend):not(.landing *) {
     @apply col-span-full;
   }
-  /* A field (shared/ui/FormFields): the label above the control, the message below it. */
-  .brand :is(form, fieldset) > div:has(> label):not(.landing *) {
+  /* A field (shared/ui/FormFields): the label above the control, the message below it. Also a
+     field right in a card that saves on its own (the status of a club's interest). */
+  .brand :is(form, fieldset, li) > div:has(> label):not(.landing *) {
     @apply flex flex-col gap-1.5;
   }
   .brand :is(label):not(.landing *) {

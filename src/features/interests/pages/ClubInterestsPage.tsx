@@ -1,16 +1,19 @@
-import { useState } from 'react';
-
+import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { useSubmit } from '../../../shared/hooks/useSubmit';
 import { formatDate } from '../../../shared/lib/format';
 import { INTEREST_STATUS_LABELS, toOptions } from '../../../shared/lib/labels';
+import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { ErrorMessage } from '../../../shared/ui/ErrorMessage';
-import { PaginationControls } from '../../../shared/ui/PaginationControls';
-import { InterestBadge } from '../../../shared/ui/StatusBadge';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField } from '../../../shared/ui/FormFields';
-import type { ClubInterest, ClubInterestFilters, InterestStatus } from '../api';
+import { PaginationControls } from '../../../shared/ui/PaginationControls';
+import { Panel } from '../../../shared/ui/Panel';
+import { InterestBadge } from '../../../shared/ui/StatusBadge';
+import type { ClubInterest, InterestStatus } from '../api';
 import { interestsApi } from '../api';
+import { useInterestFilters } from '../useInterestFilters';
 
 const STATUS_OPTIONS = toOptions(INTEREST_STATUS_LABELS);
 
@@ -20,94 +23,118 @@ const STATUS_OPTIONS = toOptions(INTEREST_STATUS_LABELS);
  * child's interests, but the favourite sports are private: the Backend doesn't send them to clubs.
  */
 export function ClubInterestsPage() {
-  const [filters, setFilters] = useState<ClubInterestFilters>({ page: 1 });
-  const interests = useAsync(() => interestsApi.listForClub(filters), JSON.stringify(filters));
-  const update = useSubmit(async (id: number, status: InterestStatus) => {
-    await interestsApi.updateStatus(id, status);
-    interests.reload();
-  });
+  const [query, setQuery] = useInterestFilters();
+  const interests = useAsync(() => interestsApi.listForClub(query), JSON.stringify(query));
 
   return (
     <section>
       <h1>Interesse van ouders</h1>
-      <p>Neem contact op met de ouder en houd hier bij hoe het ging.</p>
-      <SelectField
-        label="Status"
-        value={filters.status ?? ''}
-        options={[{ value: '', label: 'Alle' }, ...STATUS_OPTIONS]}
-        onChange={(e) =>
-          setFilters({
-            page: 1,
-            status: (e.target.value || undefined) as InterestStatus | undefined,
-          })
-        }
-      />
-      <ErrorMessage error={update.error} />
+      <p>
+        Neem contact op met de ouder en houd hier bij hoe het ging. Een naam of telefoonnummer staat
+        er alleen als de ouder die heeft ingevuld.
+      </p>
+      <fieldset className="grid gap-4 sm:grid-cols-2">
+        <legend>Filter</legend>
+        <SelectField
+          label="Status"
+          value={query.status ?? ''}
+          options={[{ value: '', label: 'Alle' }, ...STATUS_OPTIONS]}
+          onChange={(e) =>
+            setQuery({
+              page: 1,
+              status: (e.target.value || undefined) as InterestStatus | undefined,
+            })
+          }
+        />
+      </fieldset>
       <AsyncContent state={interests}>
-        {({ data, pagination }) => (
-          <>
-            {data.length === 0 && <p>Geen interesse gevonden.</p>}
-            <ul>
-              {data.map((interest) => (
-                <InterestItem
-                  key={interest.id}
-                  interest={interest}
-                  disabled={update.submitting}
-                  onStatusChange={(status) => void update.submit(interest.id, status)}
-                />
-              ))}
-            </ul>
-            <PaginationControls
-              pagination={pagination}
-              onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
-            />
-          </>
-        )}
+        {({ data, pagination }) =>
+          pagination.total === 0 ? (
+            query.status ? (
+              <p>Geen interesse met deze status.</p>
+            ) : (
+              <Panel action={<ArrowLink to={paths.clubActivities}>Mijn activiteiten</ArrowLink>}>
+                <p>
+                  Er heeft nog geen ouder interesse getoond. Ouders zien een activiteit zodra de
+                  beheerder haar heeft goedgekeurd.
+                </p>
+              </Panel>
+            )
+          ) : (
+            <>
+              {data.length === 0 ? (
+                <p>Geen interesse op deze pagina.</p>
+              ) : (
+                <ul className="even-cards md:grid-cols-2 xl:grid-cols-3">
+                  {data.map((interest) => (
+                    <InterestCard
+                      key={interest.id}
+                      interest={interest}
+                      onChanged={interests.reload}
+                    />
+                  ))}
+                </ul>
+              )}
+              <PaginationControls
+                pagination={pagination}
+                onPageChange={(page) => setQuery({ ...query, page })}
+              />
+            </>
+          )
+        }
       </AsyncContent>
     </section>
   );
 }
 
-function InterestItem({
-  interest,
-  disabled,
-  onStatusChange,
-}: {
+interface CardProps {
   interest: ClubInterest;
-  disabled: boolean;
-  onStatusChange: (status: InterestStatus) => void;
-}) {
+  onChanged: () => void;
+}
+
+/** One interest: the activity, who to contact, and the status the club keeps up to date. */
+function InterestCard({ interest, onChanged }: CardProps) {
   const { parent, child } = interest;
+  // Per card, so a failed change shows next to the status that didn't change.
+  const update = useSubmit(async (status: InterestStatus) => {
+    await interestsApi.updateStatus(interest.id, status);
+    onChanged();
+  });
+
   return (
-    <li className="flex-col items-stretch">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <strong>{interest.activity.name}</strong>
-        <span className="flex items-center gap-2 text-sm text-gray-600">
-          {formatDate(interest.createdAt)}
-          <InterestBadge status={interest.status} />
-        </span>
-      </div>
-      <dl className="m-0 grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1 text-sm">
-        <dt className="text-gray-500">Ouder</dt>
+    <li>
+      <header>
+        <hgroup>
+          <Eyebrow>Interesse op {formatDate(interest.createdAt)}</Eyebrow>
+          <h3 title={interest.activity.name}>{interest.activity.name}</h3>
+        </hgroup>
+        <InterestBadge status={interest.status} />
+      </header>
+      {/* Wide enough for "Telefoon". */}
+      <dl className="grid-cols-[6.5rem_minmax(0,1fr)]">
+        <dt>Ouder</dt>
         <dd>{parent.name ?? '(naam niet gedeeld)'}</dd>
-        <dt className="text-gray-500">E-mail</dt>
+        <dt>E-mail</dt>
         <dd>
           <a href={`mailto:${parent.email}`}>{parent.email}</a>
         </dd>
-        <dt className="text-gray-500">Telefoon</dt>
-        <dd>{parent.phone ?? '(niet gedeeld)'}</dd>
-        <dt className="text-gray-500">Kind</dt>
+        <dt>Telefoon</dt>
+        <dd>
+          {parent.phone ? <a href={`tel:${parent.phone}`}>{parent.phone}</a> : '(niet gedeeld)'}
+        </dd>
+        <dt>Kind</dt>
         <dd>
           {child ? `${child.name ?? '(naam niet gedeeld)'}, ${child.age} jaar` : 'niet gekozen'}
         </dd>
       </dl>
       <SelectField
-        label="Status bijwerken"
+        label="Status wijzigen"
         value={interest.status}
         options={STATUS_OPTIONS}
-        disabled={disabled}
-        onChange={(e) => onStatusChange(e.target.value as InterestStatus)}
+        disabled={update.submitting}
+        onChange={(e) => void update.submit(e.target.value as InterestStatus)}
       />
+      <ErrorMessage error={update.error} />
     </li>
   );
 }
