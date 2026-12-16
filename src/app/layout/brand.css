@@ -134,6 +134,14 @@
   .brand :is(.even-cards > li h3):not(.landing *) {
     @apply line-clamp-2 min-h-[2lh];
   }
+  /* Text that only some cards have (the administrator's note) doesn't move the buttons: they sit
+     at the bottom of the card, right above its footer. */
+  .brand :is(.even-cards > li > .actions):not(.landing *) {
+    @apply mt-auto;
+  }
+  .brand :is(.even-cards > li > .actions + footer):not(.landing *) {
+    @apply mt-0;
+  }
   /* A card's title and text are a size smaller than on the page. A long title without spaces (a
      parent's email address) wraps inside the card. */
   .brand :is(li h3):not(.landing *) {

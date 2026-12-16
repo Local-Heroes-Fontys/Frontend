@@ -1,6 +1,6 @@
 import type { FormEvent } from 'react';
 import { useState } from 'react';
-import { Link, useParams } from 'react-router';
+import { Link, useLocation, useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
@@ -15,16 +15,19 @@ import { adminApi, EMPTY_REPRESENTATIVE } from '../api';
 import { BlockToggle } from '../components/BlockToggle';
 import { RepresentativeFields } from '../components/RepresentativeFields';
 import { TemporaryPasswordInfo } from '../components/TemporaryPasswordInfo';
+import { queuePath } from '../reviewed';
 
 /** One club: its details, blocking, and adding another representative. */
 export function AdminClubPage() {
   const id = Number(useParams().id);
   const club = useAsync(() => adminApi.getClub(id), String(id));
+  // The club list with the filter and page it was opened from.
+  const list = queuePath(useLocation().state, paths.adminClubs);
 
   return (
     <section>
       <p>
-        <Link to={paths.adminClubs}>Terug naar de clubs</Link>
+        <Link to={list}>Terug naar de clubs</Link>
       </p>
       <AsyncContent state={club}>
         {(loaded) => (

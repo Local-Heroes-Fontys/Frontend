@@ -74,7 +74,8 @@ export function OwnActivitiesPage() {
               {data.length === 0 ? (
                 <p>Geen activiteiten op deze pagina.</p>
               ) : (
-                <ul className="md:grid-cols-2 xl:grid-cols-3">
+                // Cards of one size (brand.css), so their buttons line up.
+                <ul className="even-cards md:grid-cols-2 xl:grid-cols-3">
                   {data.map((activity) => (
                     <OwnActivityCard
                       key={activity.id}
@@ -115,7 +116,7 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
         <Eyebrow>
           {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
         </Eyebrow>
-        <h3>
+        <h3 title={activity.name}>
           <Link to={editPath}>{activity.name}</Link>
         </h3>
       </hgroup>

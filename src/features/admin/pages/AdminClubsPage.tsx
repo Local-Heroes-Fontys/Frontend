@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useLocation } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
@@ -11,10 +10,12 @@ import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import { SelectField } from '../../../shared/ui/FormFields';
 import { PaginationControls } from '../../../shared/ui/PaginationControls';
 import { ApprovalBadge, BlockedBadge } from '../../../shared/ui/StatusBadge';
+import type { ApprovalStatus } from '../../activities/types';
+import { useApprovalListQuery } from '../../activities/useApprovalListQuery';
 import type { Club } from '../../club/api';
-import type { ClubApprovalStatus } from '../api';
 import { adminApi } from '../api';
 import { BlockToggle } from '../components/BlockToggle';
+import { fromQueue } from '../reviewed';
 
 const CLUB_STATUS_OPTIONS = [
   { value: '', label: 'Alle' },
@@ -26,10 +27,17 @@ const CLUB_STATUS_OPTIONS = [
 
 /** Every club with any status; blocking takes a whole club offline. */
 export function AdminClubsPage() {
-  const [query, setQuery] = useState<{ approvalStatus?: ClubApprovalStatus; page: number }>({
-    page: 1,
-  });
-  const clubs = useAsync(() => adminApi.listClubs(query), JSON.stringify(query));
+  // In the URL, like the review queue: a reload, the back button and "Terug naar de clubs" keep
+  // the filter and the page.
+  const [query, setQuery] = useApprovalListQuery();
+  // Clubs have no NEEDS_CHANGES; a URL typed by hand could still ask for it: show every club then.
+  const approvalStatus =
+    query.approvalStatus === 'NEEDS_CHANGES' ? undefined : query.approvalStatus;
+  const page = query.page;
+  const clubs = useAsync(
+    () => adminApi.listClubs({ approvalStatus, page }),
+    JSON.stringify([approvalStatus, page]),
+  );
 
   return (
     <section>
@@ -45,12 +53,12 @@ export function AdminClubsPage() {
         <legend>Filter</legend>
         <SelectField
           label="Status"
-          value={query.approvalStatus ?? ''}
+          value={approvalStatus ?? ''}
           options={CLUB_STATUS_OPTIONS}
           onChange={(e) =>
             setQuery({
               page: 1,
-              approvalStatus: (e.target.value || undefined) as ClubApprovalStatus | undefined,
+              approvalStatus: (e.target.value || undefined) as ApprovalStatus | undefined,
             })
           }
         />
@@ -58,9 +66,7 @@ export function AdminClubsPage() {
       <AsyncContent state={clubs}>
         {({ data, pagination }) =>
           pagination.total === 0 ? (
-            <p>
-              {query.approvalStatus ? 'Geen clubs met deze status.' : 'Er zijn nog geen clubs.'}
-            </p>
+            <p>{approvalStatus ? 'Geen clubs met deze status.' : 'Er zijn nog geen clubs.'}</p>
           ) : (
             <>
               <p>
@@ -76,7 +82,7 @@ export function AdminClubsPage() {
               </ul>
               <PaginationControls
                 pagination={pagination}
-                onPageChange={(page) => setQuery((current) => ({ ...current, page }))}
+                onPageChange={(next) => setQuery({ approvalStatus, page: next })}
               />
             </>
           )
@@ -88,13 +94,17 @@ export function AdminClubsPage() {
 
 /** One club: where it is, its status, and blocking as the card's small action. */
 function ClubCard({ club, onChanged }: { club: Club; onChanged: () => void }) {
+  // The club page goes back to this view of the list (filter and page).
+  const back = fromQueue(useLocation().search);
   return (
     <li>
       <hgroup>
         <Eyebrow>{club.address}</Eyebrow>
         {/* even-cards cuts a long name off after two lines; the full name shows on hover. */}
         <h3 title={club.name}>
-          <Link to={paths.adminClub(club.id)}>{club.name}</Link>
+          <Link to={paths.adminClub(club.id)} state={back}>
+            {club.name}
+          </Link>
         </h3>
       </hgroup>
       <dl>
@@ -108,7 +118,7 @@ function ClubCard({ club, onChanged }: { club: Club; onChanged: () => void }) {
         </dd>
       </dl>
       <Actions>
-        <ArrowLink to={paths.adminClub(club.id)} variant="brand">
+        <ArrowLink to={paths.adminClub(club.id)} state={back} variant="brand">
           Bekijken
         </ArrowLink>
       </Actions>

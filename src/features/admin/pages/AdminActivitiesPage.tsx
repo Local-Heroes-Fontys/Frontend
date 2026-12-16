@@ -89,7 +89,7 @@ export function AdminActivitiesPage() {
               {data.length === 0 ? (
                 <p>Geen activiteiten op deze pagina.</p>
               ) : (
-                <ActivityCardList>
+                <ActivityCardList even>
                   {data.map((activity) => (
                     <ReviewCard key={activity.id} activity={activity} />
                   ))}
@@ -117,7 +117,7 @@ function ReviewCard({ activity }: { activity: Activity }) {
         <Eyebrow>
           {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
         </Eyebrow>
-        <h3>
+        <h3 title={activity.name}>
           <Link to={paths.adminActivity(activity.id)} state={back}>
             {activity.name}
           </Link>

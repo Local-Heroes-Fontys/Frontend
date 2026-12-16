@@ -24,6 +24,8 @@ const EMPTY_FUND: FundInput = {
 export function AdminFundsPage() {
   const funds = useAsync(fundsApi.list, 'funds');
   const [editing, setEditing] = useState<Fund>();
+  // The fund that was just saved: the form empties itself again, so say that it worked.
+  const [savedName, setSavedName] = useState<string>();
   const remove = useSubmit(async (id: number) => {
     await fundsApi.remove(id);
     // A deleted fund can't be saved any more: the form goes back to "Nieuw fonds".
@@ -40,9 +42,15 @@ export function AdminFundsPage() {
     formTitle.current?.scrollIntoView({ block: 'start' }); // index.css's scroll-padding: below the header
   }, [editing]);
 
-  function saved() {
+  function saved(fund: Fund) {
     setEditing(undefined);
+    setSavedName(fund.name);
     funds.reload();
+  }
+
+  function edit(fund: Fund) {
+    setSavedName(undefined);
+    setEditing(fund);
   }
 
   return (
@@ -74,7 +82,7 @@ export function AdminFundsPage() {
                     </a>
                   </p>
                   <footer>
-                    <button type="button" onClick={() => setEditing(fund)}>
+                    <button type="button" onClick={() => edit(fund)}>
                       Wijzigen
                     </button>
                     <button
@@ -97,6 +105,7 @@ export function AdminFundsPage() {
       <h2 ref={formTitle} tabIndex={-1}>
         {editing ? `"${editing.name}" wijzigen` : 'Nieuw fonds'}
       </h2>
+      {savedName && <p role="status">„{savedName}” is opgeslagen. Ouders zien het meteen.</p>}
       {/* The key resets the form when another fund is picked. */}
       <FundForm
         key={editing?.id ?? 'new'}
@@ -110,7 +119,7 @@ export function AdminFundsPage() {
 
 interface FundFormProps {
   initial?: Fund;
-  onSaved: () => void;
+  onSaved: (fund: Fund) => void;
   onCancel?: () => void;
 }
 
@@ -133,9 +142,10 @@ function FundForm({ initial, onSaved, onCancel }: FundFormProps) {
 
   async function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    if (await submit(values)) {
+    const fund = await submit(values);
+    if (fund) {
       setValues(EMPTY_FUND);
-      onSaved();
+      onSaved(fund);
     }
   }
 

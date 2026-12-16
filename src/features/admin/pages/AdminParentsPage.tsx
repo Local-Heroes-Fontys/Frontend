@@ -1,5 +1,3 @@
-import { useState } from 'react';
-
 import { useAsync } from '../../../shared/hooks/useAsync';
 import { formatDate } from '../../../shared/lib/format';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
@@ -9,6 +7,7 @@ import { BlockedBadge } from '../../../shared/ui/StatusBadge';
 import type { AdminParent, AdminParentFilters } from '../api';
 import { adminApi } from '../api';
 import { BlockToggle } from '../components/BlockToggle';
+import { useParentFilters } from '../useParentFilters';
 
 // The same words as BlockedBadge on the cards.
 const BLOCKED_OPTIONS = [
@@ -19,11 +18,11 @@ const BLOCKED_OPTIONS = [
 
 /** Parent accounts, searchable by email, with blocking (e.g. after misuse). */
 export function AdminParentsPage() {
-  const [filters, setFilters] = useState<AdminParentFilters>({ page: 1 });
+  const [filters, setFilters] = useParentFilters();
   const parents = useAsync(() => adminApi.listParents(filters), JSON.stringify(filters));
   // Changing a filter starts again at page 1.
-  const update = (patch: AdminParentFilters) =>
-    setFilters((current) => ({ ...current, ...patch, page: 1 }));
+  const update = (patch: AdminParentFilters, options?: { typing?: boolean }) =>
+    setFilters({ ...filters, ...patch, page: 1 }, options);
 
   return (
     <section>
@@ -39,7 +38,7 @@ export function AdminParentsPage() {
           label="E-mail bevat"
           type="search"
           value={filters.email ?? ''}
-          onChange={(e) => update({ email: e.target.value || undefined })}
+          onChange={(e) => update({ email: e.target.value || undefined }, { typing: true })}
         />
         <SelectField
           label="Account"
@@ -81,7 +80,7 @@ export function AdminParentsPage() {
               </table>
               <PaginationControls
                 pagination={pagination}
-                onPageChange={(page) => setFilters((current) => ({ ...current, page }))}
+                onPageChange={(page) => setFilters({ ...filters, page })}
               />
             </>
           )

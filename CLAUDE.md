@@ -55,6 +55,10 @@ Last updated: 15 Dec 2026. `dev` is the stable branch; feature branches are comp
     footer; the review queue and the clubs show 12 per page), parents and sports as tables
     (`table` in brand.css; a block per row on a phone), a club's details and a new club or
     representative with a note on the temporary password, funds as cards as parents see them.
+    The filters and page of the clubs and parents lists live in the URL, like the review queue.
+  - Card lists whose cards have the same parts (review queue, clubs, the club's own activities)
+    keep every card the same size (`even-cards` in brand.css). The page buttons under every list
+    (`PaginationControls`) start the new page at the top.
   - The parent's account pages in the brand design: profile and children, adding and editing a
     child, saved activities, my interests (same cards as the activity list), and the password page
     (shared with every role).
