@@ -65,14 +65,16 @@ export function AdminClubPage() {
                 <dd>{loaded.contactEmail ?? '-'}</dd>
               </dl>
             </Card>
+            {/* Only for a club that exists: an unknown id shows the error above, not a form that
+                can't be sent. */}
+            <h2>Vertegenwoordiger toevoegen</h2>
+            <p>Een club kan meer vertegenwoordigers hebben. Ze beheren samen dezelfde club.</p>
+            <WithAside aside={<TemporaryPasswordInfo />}>
+              <AddRepresentativeForm clubId={id} />
+            </WithAside>
           </>
         )}
       </AsyncContent>
-      <h2>Vertegenwoordiger toevoegen</h2>
-      <p>Een club kan meer vertegenwoordigers hebben. Ze beheren samen dezelfde club.</p>
-      <WithAside aside={<TemporaryPasswordInfo />}>
-        <AddRepresentativeForm clubId={id} />
-      </WithAside>
     </section>
   );
 }

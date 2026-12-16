@@ -62,6 +62,9 @@ export function ClubInterestsPage() {
             )
           ) : (
             <>
+              <p>
+                <strong>{pagination.total} keer interesse</strong> gevonden
+              </p>
               {data.length === 0 ? (
                 <p>Geen interesse op deze pagina.</p>
               ) : (

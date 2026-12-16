@@ -1,4 +1,5 @@
 import { useAsync } from '../../../shared/hooks/useAsync';
+import { useDebouncedValue } from '../../../shared/hooks/useDebouncedValue';
 import { formatDate } from '../../../shared/lib/format';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { SelectField, TextField } from '../../../shared/ui/FormFields';
@@ -19,7 +20,11 @@ const BLOCKED_OPTIONS = [
 /** Parent accounts, searchable by email, with blocking (e.g. after misuse). */
 export function AdminParentsPage() {
   const [filters, setFilters] = useParentFilters();
-  const parents = useAsync(() => adminApi.listParents(filters), JSON.stringify(filters));
+  // The email field searches once typing pauses, not for every letter; the other filters and the
+  // page load at once.
+  const email = useDebouncedValue(filters.email);
+  const request = { ...filters, email };
+  const parents = useAsync(() => adminApi.listParents(request), JSON.stringify(request));
   // Changing a filter starts again at page 1.
   const update = (patch: AdminParentFilters, options?: { typing?: boolean }) =>
     setFilters({ ...filters, ...patch, page: 1 }, options);

@@ -30,6 +30,8 @@ export function ClubDashboardPage() {
     <section>
       <h1>Clubdashboard</h1>
       <p>Hier beheer je de activiteiten en de gegevens van je club.</p>
+      {/* A heading above the cards, so the headings go h1 → h2 → h3 (the card titles). */}
+      <h2>Wat wil je doen?</h2>
       {/* The titles are short and fixed, so no `even-cards`: the footers already line up. */}
       <ul className="md:grid-cols-3">
         <DashboardCard

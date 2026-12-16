@@ -71,6 +71,12 @@ export function OwnActivitiesPage() {
             </p>
           ) : (
             <>
+              <p>
+                <strong>
+                  {pagination.total} {pagination.total === 1 ? 'activiteit' : 'activiteiten'}
+                </strong>{' '}
+                gevonden
+              </p>
               {data.length === 0 ? (
                 <p>Geen activiteiten op deze pagina.</p>
               ) : (

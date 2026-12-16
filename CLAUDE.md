@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 15 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 16 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
@@ -120,7 +120,8 @@ src/
   shared/               Used by several features; knows nothing about any one feature
     api/                httpClient (the only fetch), ApiError/NetworkError, tokenStore, shared types
     config/env.ts       The only place that reads import.meta.env
-    hooks/              useAsync (load data), useSubmit (forms and buttons)
+    hooks/              useAsync (load data), useSubmit (forms and buttons), useDebouncedValue
+                        (a search field that loads once typing pauses)
     lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers),
                         format.ts (formatDate, formatEuro: how dates and amounts are shown)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,

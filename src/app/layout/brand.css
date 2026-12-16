@@ -289,9 +289,10 @@
   .brand :is(td > :is(a, button)):not(.landing *) {
     @apply mr-5 inline min-h-0 rounded border-0 bg-transparent p-0 text-base font-semibold text-brand underline decoration-2 underline-offset-4 last:mr-0 hover:bg-transparent hover:decoration-accent;
   }
-  /* The actions of a row on its right, so they line up under each other. */
+  /* The actions of a row on its right, so they line up under each other. Not on a phone, where
+     the cells stand under each other (see below) and line up on the left. */
   .brand :is(td:last-child:not(:first-child)):not(.landing *) {
-    @apply text-right whitespace-nowrap;
+    @apply md:text-right md:whitespace-nowrap;
   }
   /* A form in a row (renaming a sport) is already in the table's block. */
   .brand :is(td form):not(.landing *) {
@@ -316,7 +317,7 @@
       @apply border-b-0;
     }
     .brand :is(td, tbody th):not(.landing *) {
-      @apply border-0 px-0 py-1 text-left;
+      @apply border-0 px-0 py-1;
     }
     .brand :is(td[data-label]):not(.landing *)::before {
       @apply mr-2 font-semibold text-brand content-[attr(data-label)];
