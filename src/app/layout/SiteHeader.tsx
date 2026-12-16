@@ -185,8 +185,9 @@ function HeaderLink({ item, block = false }: { item: NavItem; block?: boolean })
   return (
     <NavLink
       to={item.to}
-      // `end` on Home, so "/" isn't marked active on every page.
-      end={item.to === paths.home}
+      // `end` on Home and the club dashboard, so "/" and "/club" aren't marked active on every page
+      // below them (e.g. "/club/activiteiten").
+      end={item.to === paths.home || item.to === paths.club}
       className={(state) => headerLinkClass(state, block)}
     >
       {item.label}

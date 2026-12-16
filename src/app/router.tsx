@@ -44,9 +44,8 @@ const club = (page: ReactNode) => only(['club_representative'], page);
 const admin = (page: ReactNode) => only(['administrator'], page);
 
 /**
- * The pages that already have the brand design: the parent's journey and the activity review
- * (the admin's queue and decision, the club's own activities and editor). Every other page
- * keeps the grey skeleton look until it is designed (see AppLayout).
+ * The pages with the brand design: every page. The home page needs no mark (its sections style
+ * themselves); a new page gets it too, or it falls back to the grey skeleton look (see AppLayout).
  */
 const BRAND: BrandHandle = { brand: true };
 
@@ -84,7 +83,7 @@ export const router = createBrowserRouter([
       },
       { path: paths.myInterests, element: parent(<MyInterestsPage />), handle: BRAND },
 
-      { path: paths.club, element: club(<ClubDashboardPage />) },
+      { path: paths.club, element: club(<ClubDashboardPage />), handle: BRAND },
       { path: paths.clubActivities, element: club(<OwnActivitiesPage />), handle: BRAND },
       { path: paths.newClubActivity, element: club(<ClubActivityEditorPage />), handle: BRAND },
       {
@@ -92,7 +91,7 @@ export const router = createBrowserRouter([
         element: club(<ClubActivityEditorPage />),
         handle: BRAND,
       },
-      { path: paths.clubInterests, element: club(<ClubInterestsPage />) },
+      { path: paths.clubInterests, element: club(<ClubInterestsPage />), handle: BRAND },
 
       { path: paths.adminActivities, element: admin(<AdminActivitiesPage />), handle: BRAND },
       {
@@ -100,14 +99,14 @@ export const router = createBrowserRouter([
         element: admin(<AdminActivityReviewPage />),
         handle: BRAND,
       },
-      { path: paths.adminClubs, element: admin(<AdminClubsPage />) },
-      { path: paths.adminNewClub, element: admin(<AdminNewClubPage />) },
-      { path: paths.adminClub(':id'), element: admin(<AdminClubPage />) },
-      { path: paths.adminParents, element: admin(<AdminParentsPage />) },
-      { path: paths.adminSports, element: admin(<AdminSportsPage />) },
-      { path: paths.adminFunds, element: admin(<AdminFundsPage />) },
+      { path: paths.adminClubs, element: admin(<AdminClubsPage />), handle: BRAND },
+      { path: paths.adminNewClub, element: admin(<AdminNewClubPage />), handle: BRAND },
+      { path: paths.adminClub(':id'), element: admin(<AdminClubPage />), handle: BRAND },
+      { path: paths.adminParents, element: admin(<AdminParentsPage />), handle: BRAND },
+      { path: paths.adminSports, element: admin(<AdminSportsPage />), handle: BRAND },
+      { path: paths.adminFunds, element: admin(<AdminFundsPage />), handle: BRAND },
 
-      { path: '*', element: <p>Deze pagina bestaat niet.</p> },
+      { path: '*', element: <p>Deze pagina bestaat niet.</p>, handle: BRAND },
     ],
   },
 ]);

@@ -34,14 +34,16 @@
     @apply flex flex-col gap-1;
   }
   /* Label and value side by side, e.g. "Waar", "Wanneer", "Kosten" on an activity card. */
+  /* `minmax(0, …)` and `break-words`: a long value (an email address) wraps instead of widening
+     the card. */
   .brand :is(dl):not(.landing *) {
-    @apply m-0 grid grid-cols-[6rem_1fr] gap-x-3 gap-y-1.5;
+    @apply m-0 grid grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5;
   }
   .brand :is(dt):not(.landing *) {
     @apply font-semibold text-brand;
   }
   .brand :is(dd):not(.landing *) {
-    @apply m-0;
+    @apply m-0 break-words;
   }
   .brand :is(strong):not(.landing *) {
     @apply font-semibold text-brand-dark;
@@ -74,7 +76,7 @@
   }
   .brand
     :is(section, article, aside, dialog, .panel, .panel-body, [role='status'])
-    > :is(ul, ol, dl, form, .actions, .panel, .with-aside):not(.landing *) {
+    > :is(ul, ol, dl, table, form, .actions, .panel, .with-aside):not(.landing *) {
     @apply my-6;
   }
   .brand
@@ -112,18 +114,40 @@
   }
   /*
    * The small secondary actions of a card (change, delete, withdraw): one footer style for every
-   * card in the app. The main action of a card stays a button above it; here links and buttons
-   * look the same, so they read as one group.
+   * card in the app. Here links and buttons look the same, so they read as one group. The main
+   * action of a card is a button above it, or (cards of one size, `even-cards`) an `ArrowLink` in
+   * the footer itself, on the right: then every card has its button in the same place.
    */
   .brand :is(li > footer):not(.landing *) {
     @apply mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-muted pt-3;
   }
-  .brand :is(li > footer :is(a, button)):not(.landing *) {
+  .brand :is(li > footer > .arrow-link):not(.landing *) {
+    @apply ml-auto;
+  }
+  .brand :is(li > footer :is(a:not(.arrow-link), button)):not(.landing *) {
     @apply inline min-h-0 rounded border-0 bg-transparent p-0 text-base font-semibold text-brand underline decoration-2 underline-offset-4 hover:bg-transparent hover:decoration-accent;
   }
-  /* A card's title and text are a size smaller than on the page. */
+  /*
+   * `even-cards` on a list: every card keeps the same room for its title (two lines) and the label
+   * above it (one line), so the cards in a row are the same size and their buttons line up. A
+   * longer title is cut off with "…"; give the h3 a `title` with the full text.
+   */
+  /* Only from `md`, where the cards stand side by side: in one column on a phone nothing has to
+     line up, so the whole name shows. */
+  .brand :is(.even-cards > li hgroup > p:first-child):not(.landing *) {
+    @apply md:truncate;
+  }
+  .brand :is(.even-cards > li h3):not(.landing *) {
+    @apply md:line-clamp-2 md:min-h-[2lh];
+  }
+  /* A field at the end of such a card (the status of an interest) sits at the bottom too. */
+  .brand :is(.even-cards > li > div:has(> label)):not(.landing *) {
+    @apply mt-auto;
+  }
+  /* A card's title and text are a size smaller than on the page. A long title without spaces (a
+     parent's email address) wraps inside the card. */
   .brand :is(li h3):not(.landing *) {
-    @apply text-card-title leading-tight;
+    @apply text-card-title leading-tight break-words;
   }
   .brand :is(li, form, fieldset) :is(p, dl):not(.landing *) {
     @apply text-base;
@@ -170,8 +194,9 @@
   .brand :is(fieldset.grid > legend):not(.landing *) {
     @apply col-span-full;
   }
-  /* A field (shared/ui/FormFields): the label above the control, the message below it. */
-  .brand :is(form, fieldset) > div:has(> label):not(.landing *) {
+  /* A field (shared/ui/FormFields): the label above the control, the message below it. Also a
+     field right in a card that saves on its own (the status of a club's interest). */
+  .brand :is(form, fieldset, li) > div:has(> label):not(.landing *) {
     @apply flex flex-col gap-1.5;
   }
   .brand :is(label):not(.landing *) {
@@ -238,6 +263,65 @@
      Both look like the heading itself, underlined on hover. */
   .brand :is(li h3 > a, li h3 > button):not(.landing *) {
     @apply m-0 inline min-h-0 rounded border-0 bg-transparent p-0 text-left text-[length:inherit] leading-[inherit] font-bold text-brand no-underline hover:bg-transparent hover:underline hover:decoration-accent focus-ring;
+  }
+
+  /*
+   * Tables, for short records that are scanned and acted on rather than read (the admin's parents
+   * and sports): one light blue block in the brand shape, a row per record. The small actions in
+   * the last cell look like a card's footer actions.
+   */
+  .brand :is(table):not(.landing *) {
+    @apply brand-shape w-full border-separate border-spacing-0 overflow-hidden bg-surface text-left;
+  }
+  .brand :is(th):not(.landing *) {
+    @apply border-b border-muted px-5 py-3 text-label font-semibold tracking-wide text-brand uppercase;
+  }
+  .brand :is(td):not(.landing *) {
+    @apply border-b border-muted px-5 py-4 align-middle break-words;
+  }
+  /* The cell that names the row (`<th scope="row">`, e.g. the parent's email). */
+  .brand :is(tbody th):not(.landing *) {
+    @apply py-4 align-middle text-base font-semibold tracking-normal break-words text-brand-dark normal-case;
+  }
+  .brand :is(tbody tr:last-child :is(th, td)):not(.landing *) {
+    @apply border-b-0;
+  }
+  .brand :is(td > :is(a, button)):not(.landing *) {
+    @apply mr-5 inline min-h-0 rounded border-0 bg-transparent p-0 text-base font-semibold text-brand underline decoration-2 underline-offset-4 last:mr-0 hover:bg-transparent hover:decoration-accent;
+  }
+  /* The actions of a row on its right, so they line up under each other. Not on a phone, where
+     the cells stand under each other (see below) and line up on the left. */
+  .brand :is(td:last-child:not(:first-child)):not(.landing *) {
+    @apply md:text-right md:whitespace-nowrap;
+  }
+  /* A form in a row (renaming a sport) is already in the table's block. */
+  .brand :is(td form):not(.landing *) {
+    @apply bg-transparent p-0;
+  }
+  .brand :is(:is(td, th) > [role='alert']):not(.landing *) {
+    @apply mt-2;
+  }
+  /* On a phone a row is a small block of its own: the cells under each other, each with the name
+     of its column (`data-label`) in front, as the header row is hidden there. */
+  @media (width < 48rem) {
+    .brand :is(table, tbody, tr, td, tbody th):not(.landing *) {
+      @apply block;
+    }
+    .brand :is(thead):not(.landing *) {
+      @apply sr-only;
+    }
+    .brand :is(tr):not(.landing *) {
+      @apply border-b border-muted px-5 py-4;
+    }
+    .brand :is(tbody tr:last-child):not(.landing *) {
+      @apply border-b-0;
+    }
+    .brand :is(td, tbody th):not(.landing *) {
+      @apply border-0 px-0 py-1;
+    }
+    .brand :is(td[data-label]):not(.landing *)::before {
+      @apply mr-2 font-semibold text-brand content-[attr(data-label)];
+    }
   }
 
   /* Errors keep red, softened to fit the brand. */

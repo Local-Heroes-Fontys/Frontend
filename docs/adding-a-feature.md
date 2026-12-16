@@ -125,7 +125,14 @@ export function ChildrenSection() {
 - **Every value the request uses goes in the key**: `useAsync(() => childrenApi.get(id), String(id))`,
   `useAsync(() => api.list(filters), JSON.stringify(filters))`.
 - Always handle the empty list with a sentence ("Nog geen ...").
-- A list of records is `<ul>` / `<li>`: the layout turns each item into a card.
+- A list of records is `<ul>` / `<li>`: the layout turns each item into a card. Small actions
+  (change, delete) go in the card's `<footer>`; a card's main button (`ArrowLink`) may go there
+  too and then sits on the right. Cards with the same parts get `even-cards` on the `<ul>`, so
+  they are the same size.
+- Short records that are scanned and acted on rather than read (the admin's parents and sports)
+  can be a `<table>` instead: the layout gives it the brand look, and on a phone each row becomes
+  a block (name the cells with `data-label`).
+- A search field: load with `useDebouncedValue(...)`, so the list loads once typing pauses.
 - Ask before deleting (`confirm(...)`), and say what else disappears.
 
 ## 4. A form (rules 5, 6)
@@ -211,11 +218,13 @@ export function ChildEditorPage() {
 }
 ```
 
-Then register it in `app/router.tsx`, wrapped for the role that may open it:
+Then register it in `app/router.tsx`, wrapped for the role that may open it, with
+`handle: BRAND` so it gets the brand look like every other page (without it, the page falls back
+to the grey skeleton look):
 
 ```tsx
-{ path: paths.newChild, element: parent(<ChildEditorPage />) },
-{ path: paths.editChild(':id'), element: parent(<ChildEditorPage />) },
+{ path: paths.newChild, element: parent(<ChildEditorPage />), handle: BRAND },
+{ path: paths.editChild(':id'), element: parent(<ChildEditorPage />), handle: BRAND },
 ```
 
 - Every page starts with one `<h1>`.

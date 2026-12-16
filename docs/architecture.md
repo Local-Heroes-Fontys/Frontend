@@ -187,14 +187,24 @@ to need one, the rule in `brand.css` is too broad; make it narrower there. (A pl
 already beats `brand.css`, because Tailwind's utilities layer comes after the components layer.)
 
 **Which look a page gets** is decided in one place: a route with `handle: BRAND` in `router.tsx`
-gets the brand look (`AppLayout` puts `.brand` around it); every other route keeps `.skeleton`.
+gets the brand look (`AppLayout` puts `.brand` around it). Every page has the mark, except the home
+page (its sections style themselves); a route without it falls back to `.skeleton`.
 `Card`, `Badge` and the form fields read the same mark with `useBrandLook()`. Both CSS files are
 imported from `index.css`, right after Tailwind: imported from a component, the production build
 put them before Tailwind's reset, which then removed their borders and margins.
 
 Pages therefore need almost no classes: write semantic HTML and use the shared components. A list
 of records is a `<ul>` with one `<li>` per record (each becomes a card); a form is a `<form>` with
-fields and one `<button type="submit">` (the primary button).
+fields and one `<button type="submit">` (the primary button). Within that:
+
+- A card's small actions go in its `<footer>` (text links). An `ArrowLink` in the footer keeps
+  its button look and sits on the right: then every card has its main button in the same place.
+- `even-cards` on a `<ul>`: from tablet width, every card keeps two lines for its title and one
+  for the label above it, so the cards in a row are the same size (review queue, clubs, own
+  activities, interests). Give the `h3` a `title`, as a longer name is cut off.
+- A `<table>` for short records that are scanned and acted on (the admin's parents and sports):
+  one block in the brand shape, the actions in the last cell on the right. On a phone every row
+  becomes a block; `data-label` on a cell names it there, as the header row is hidden.
 
 ## Configuration
 
