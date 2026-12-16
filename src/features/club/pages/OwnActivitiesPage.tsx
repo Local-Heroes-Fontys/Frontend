@@ -71,10 +71,17 @@ export function OwnActivitiesPage() {
             </p>
           ) : (
             <>
+              <p>
+                <strong>
+                  {pagination.total} {pagination.total === 1 ? 'activiteit' : 'activiteiten'}
+                </strong>{' '}
+                gevonden
+              </p>
               {data.length === 0 ? (
                 <p>Geen activiteiten op deze pagina.</p>
               ) : (
-                <ul className="md:grid-cols-2 xl:grid-cols-3">
+                // Cards of one size (brand.css), so their buttons line up.
+                <ul className="even-cards md:grid-cols-2 xl:grid-cols-3">
                   {data.map((activity) => (
                     <OwnActivityCard
                       key={activity.id}
@@ -115,7 +122,7 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
         <Eyebrow>
           {activity.sport.name} · {activity.minAge}-{activity.maxAge} jaar
         </Eyebrow>
-        <h3>
+        <h3 title={activity.name}>
           <Link to={editPath}>{activity.name}</Link>
         </h3>
       </hgroup>
@@ -132,17 +139,16 @@ function OwnActivityCard({ activity, removing, onRemove }: CardProps) {
           <strong>Opmerking van de beheerder:</strong> {activity.reviewNote}
         </p>
       )}
-      <Actions>
+      {/* Deleting on the left, the main action on the right (brand.css, `li > footer`). */}
+      <footer>
+        <button type="button" disabled={removing} onClick={onRemove}>
+          Verwijderen
+        </button>
         <ArrowLink to={editPath}>
           {activity.approvalStatus === 'NEEDS_CHANGES'
             ? 'Aanpassen en opnieuw versturen'
             : 'Wijzigen'}
         </ArrowLink>
-      </Actions>
-      <footer>
-        <button type="button" disabled={removing} onClick={onRemove}>
-          Verwijderen
-        </button>
       </footer>
     </li>
   );

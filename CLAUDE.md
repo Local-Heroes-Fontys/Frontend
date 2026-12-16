@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 15 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 16 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
@@ -51,18 +51,28 @@ Last updated: 15 Dec 2026. `dev` is the stable branch; feature branches are comp
     their review result and the activity editor (`/club/activiteiten`, `/nieuw`, `/:id`). The
     editor works in four steps: about the activity, where and when, costs, then a check of
     everything before it goes to the administrator.
+  - The other admin pages in the brand design: clubs as cards of one size (blocking in the card
+    footer; the review queue and the clubs show 12 per page), parents and sports as tables
+    (`table` in brand.css; a block per row on a phone), a club's details and a new club or
+    representative with a note on the temporary password, funds as cards as parents see them.
+    The filters and page of the clubs and parents lists live in the URL, like the review queue.
+  - Card lists whose cards have the same parts (review queue, clubs, the club's own activities)
+    keep every card the same size (`even-cards` in brand.css). The page buttons under every list
+    (`PaginationControls`) start the new page at the top.
   - The parent's account pages in the brand design: profile and children, adding and editing a
     child, saved activities, my interests (same cards as the activity list), and the password page
     (shared with every role).
   - The texts of the parent pages reviewed: one name per place (see docs/architecture.md, "Labels
     and text"), and every link and button goes where its text says.
-  - Temporary layout in greys (`src/app/layout/skeleton.css`, `Card`, badges) for the pages that
-    are not designed yet (club, admin).
+  - The club dashboard and the interests from parents in the brand design: the three ways in as
+    cards, with a badge for what waits (activities to change, new interests); the interests as
+    cards with the contact details and the status, filter and page in the URL.
+  - Every page now has the brand design (`BRAND` on every route but the home page, whose
+    sections style themselves). `skeleton.css` and the grey looks in `shared/ui` are left for a
+    page that is added without the mark; they can go once the team agrees.
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).
-  - The real design for the other pages: mark their routes `BRAND` in `router.tsx` (see
-    docs/architecture.md, "Styling"). The header and footer are done.
   - Backend error messages are in English (e.g. "Invalid email or password"); they are shown as
     they come.
   - Footer links from the design that have no page yet (sports clubs, FAQ, about, contact, privacy
@@ -110,7 +120,8 @@ src/
   shared/               Used by several features; knows nothing about any one feature
     api/                httpClient (the only fetch), ApiError/NetworkError, tokenStore, shared types
     config/env.ts       The only place that reads import.meta.env
-    hooks/              useAsync (load data), useSubmit (forms and buttons)
+    hooks/              useAsync (load data), useSubmit (forms and buttons), useDebouncedValue
+                        (a search field that loads once typing pauses)
     lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers),
                         format.ts (formatDate, formatEuro: how dates and amounts are shown)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,

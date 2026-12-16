@@ -3,19 +3,23 @@ import type { ActivityDecision } from './api';
 
 /**
  * The queue's filter and page (its `?status=…&page=…`), passed to the review page as navigation
- * state, so "Terug naar de lijst" and a saved decision go back to the same view of the queue.
+ * state, so "Terug naar de lijst" and a saved decision go back to the same view of the queue. The
+ * club list does the same for "Terug naar de clubs".
  */
 export function fromQueue(search: string): { queueSearch: string } {
   return { queueSearch: search };
 }
 
-/** The queue to go back to: with the filter it was opened from, or the plain queue. */
-export function queuePath(state: unknown): string {
+/**
+ * The list to go back to (the review queue unless another `list` is given): with the filter it
+ * was opened from, or the plain list.
+ */
+export function queuePath(state: unknown, list: string = paths.adminActivities): string {
   if (typeof state === 'object' && state !== null && 'queueSearch' in state) {
     const { queueSearch } = state as { queueSearch: unknown };
-    if (typeof queueSearch === 'string') return paths.adminActivities + queueSearch;
+    if (typeof queueSearch === 'string') return list + queueSearch;
   }
-  return paths.adminActivities;
+  return list;
 }
 
 /**
