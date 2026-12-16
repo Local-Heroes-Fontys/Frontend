@@ -5,6 +5,8 @@ export interface SubmitState<A extends unknown[], R> {
   submitting: boolean;
   /** The error of the last attempt, cleared when a new attempt starts. */
   error: unknown;
+  /** Clears the error, e.g. when the user moves on to another step of the form. */
+  reset: () => void;
 }
 
 /**
@@ -31,5 +33,9 @@ export function useSubmit<A extends unknown[], R>(
     }
   }
 
-  return { submit, submitting, error };
+  function reset() {
+    setError(undefined);
+  }
+
+  return { submit, submitting, error, reset };
 }

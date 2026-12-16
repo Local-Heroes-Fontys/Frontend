@@ -11,6 +11,8 @@ interface Props {
   variant?: 'accent' | 'brand';
   /** Stretches the button to the full width of its container (step cards, mobile menu). */
   fullWidth?: boolean;
+  /** Navigation state for the page it opens, as on React Router's Link. */
+  state?: unknown;
 }
 
 // The brand shape: small corners, with one big rounded corner at the bottom right.
@@ -25,10 +27,11 @@ const VARIANTS = {
  * A link that looks like a button, with an arrow. Brand guide: dark navy text on orange (white
  * text on orange is too hard to read); white is only used for the arrow inside the navy circle.
  */
-export function ArrowLink({ to, children, variant = 'accent', fullWidth = false }: Props) {
+export function ArrowLink({ to, children, variant = 'accent', fullWidth = false, state }: Props) {
   return (
     <Link
       to={to}
+      state={state}
       className={`arrow-link ${SHAPE} ${VARIANTS[variant]} ${fullWidth ? 'flex w-full' : 'inline-flex'} min-h-11 items-center justify-between gap-4 py-2 pr-2 pl-5 text-link font-semibold no-underline transition-colors focus-ring`}
     >
       {children}
