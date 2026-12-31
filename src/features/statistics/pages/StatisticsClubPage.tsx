@@ -80,7 +80,7 @@ export function StatisticsClubPage() {
                 <h2 className="text-xl">Proeflessen</h2>
                 <p>
                   <Badge>Nog niet gemeten</Badge> Dit is geen 0: proeflessen boeken kan nog niet in
-                  de app, dus we kunnen ze niet tellen (C3).
+                  de app, dus we kunnen ze niet tellen.
                 </p>
               </Panel>
 

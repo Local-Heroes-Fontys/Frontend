@@ -47,7 +47,7 @@ export function StatisticsReportsPage() {
         <ReportCard
           title="Impactrapport"
           audience="Voor fondsen en subsidieaanvragen"
-          description="De impactindicatoren L1 tot en met L9: wat al gemeten wordt en wat nog niet."
+          description="De impactindicatoren: wat al gemeten wordt en wat nog niet."
           to={withMonth(paths.adminImpactReport, month)}
         />
       </ul>

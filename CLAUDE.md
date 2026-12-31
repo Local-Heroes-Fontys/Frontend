@@ -74,8 +74,9 @@ Last updated: 31 Dec 2026. `dev` is the stable branch; feature branches are comp
   (Nov 2026) under `/beheer/statistieken`, with a side navigation (`StatisticsShell`): overview,
   demand, clubs (and one club, as a funnel from shown to opened to "Toon interesse"), financial
   help with the impact indicators L1-L9, today's offer, and four reports to print (or save as PDF)
-  and download as CSV. Tiles say what they count ("Uitleg" with the metric id, source and period),
-  "Niet gemeten" is never shown as 0, charts are SVG without a library (`WeeklyChart`, `BarList`).
+  and download as CSV. Tiles say what they count ("Uitleg" with the definition, source and
+  period; the plan's metric ids such as R1 stay in the code only), "Niet gemeten" is never shown
+  as 0, charts are SVG without a library (`WeeklyChart`, `BarList`).
   The activity list, details, Jeugdfonds page and fund links send anonymous events
   (`useRecordStatistic.ts`). Parents see no phone or email of a club: "Toon interesse" is the
   only contact, and the statistics count that. Locally the numbers can be demo data (Backend

@@ -23,10 +23,7 @@ export function ImpactIndicatorList() {
       <tbody>
         {IMPACT_INDICATORS.map((indicator) => (
           <tr key={indicator.id}>
-            <th scope="row">
-              {indicator.id} {indicator.title}
-              <span className="block text-sm font-normal">Metingen: {indicator.metrics}</span>
-            </th>
+            <th scope="row">{indicator.title}</th>
             <td data-label="Toelichting">{indicator.note}</td>
             <td data-label="Status">
               <Badge tone={indicator.status === 'MEASURED' ? 'solid' : 'light'}>

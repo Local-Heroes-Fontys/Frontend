@@ -103,8 +103,8 @@ export function StatisticsFundingPage() {
 
               <h2>Impactindicatoren</h2>
               <p>
-                Wat de app over de indicatoren L1 tot en met L9 kan laten zien. Een indicator die
-                niet gemeten wordt, is geen 0.
+                Wat de app over de impact van Local Heroes kan laten zien. Een indicator die niet
+                gemeten wordt, is geen 0.
               </p>
               <ImpactIndicatorList />
               <Panel

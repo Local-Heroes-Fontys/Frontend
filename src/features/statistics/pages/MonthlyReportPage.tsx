@@ -60,12 +60,12 @@ export function MonthlyReportPage() {
                 <ReportFigures>
                   <ReportFigure
                     value={overview.visits.value}
-                    label="bezoeken (R1)"
+                    label="bezoeken"
                     note={change(overview.visits)}
                   />
                   <ReportFigure
                     value={overview.newParentAccounts.value}
-                    label="nieuwe ouderaccounts (R3)"
+                    label="nieuwe ouderaccounts"
                     note={change(overview.newParentAccounts)}
                   />
                   <ReportFigure
@@ -83,16 +83,16 @@ export function MonthlyReportPage() {
                 <ReportFigures>
                   <ReportFigure
                     value={overview.interests.value}
-                    label='keer "Toon interesse" bij een club (C2)'
+                    label='keer "Toon interesse" bij een club'
                     note={change(overview.interests)}
                   />
                   <ReportFigure
                     value={overview.offerToday.liveActivities}
-                    label="live activiteiten vandaag (S2)"
+                    label="live activiteiten vandaag"
                   />
                   <ReportFigure
                     value={overview.offerToday.clubsWithLiveActivity}
-                    label="clubs met een live activiteit vandaag (S1)"
+                    label="clubs met een live activiteit vandaag"
                   />
                 </ReportFigures>
               </ReportPart>
@@ -100,17 +100,17 @@ export function MonthlyReportPage() {
                 <ReportFigures>
                   <ReportFigure
                     value={demand.searches.value}
-                    label="zoekopdrachten (D1-D5)"
+                    label="zoekopdrachten"
                     note={change(demand.searches)}
                   />
                   <ReportFigure
                     value={demand.searchesWithoutResults.value}
-                    label="zonder resultaat (D5)"
+                    label="zonder resultaat"
                     note={change(demand.searchesWithoutResults)}
                   />
                   <ReportFigure
                     value={demand.searchesWithFewResults.value}
-                    label="met maar 1 of 2 resultaten (D5)"
+                    label="met maar 1 of 2 resultaten"
                   />
                 </ReportFigures>
                 {demand.topSearchesWithoutResults.length > 0 && (
@@ -121,17 +121,17 @@ export function MonthlyReportPage() {
                 <ReportFigures>
                   <ReportFigure
                     value={funding.infoViews.value}
-                    label="keer de pagina over financiële hulp geopend (F1)"
+                    label="keer de pagina over financiële hulp geopend"
                     note={change(funding.infoViews)}
                   />
                   <ReportFigure
                     value={funding.fundLinkClicks.value}
-                    label="klikken naar een fonds (F4), geen aanvragen"
+                    label="klikken naar een fonds, geen aanvragen"
                     note={change(funding.fundLinkClicks)}
                   />
                   <ReportFigure
                     value={funding.questionnaireCompletions.value}
-                    label="keer de Jeugdfonds-check ingevuld (F3)"
+                    label="keer de Jeugdfonds-check ingevuld"
                   />
                 </ReportFigures>
               </ReportPart>
@@ -156,18 +156,18 @@ function downloadMonthlyReport({ overview, demand, funding }: MonthlyReport) {
     [generatedLabel(overview.generatedAt)],
     [],
     ['Meting', 'Deze periode', 'Periode ervoor'],
-    row('Bezoeken (R1)', overview.visits),
-    row('Nieuwe ouderaccounts (R3)', overview.newParentAccounts),
-    ['Ouderaccounts aan het eind van de periode (R3)', overview.parentAccounts.total, ''],
-    row('Interesse getoond (C2)', overview.interests),
-    ['Live activiteiten vandaag (S2)', overview.offerToday.liveActivities, ''],
-    ['Clubs met een live activiteit vandaag (S1)', overview.offerToday.clubsWithLiveActivity, ''],
-    row('Zoekopdrachten (D1-D5)', demand.searches),
-    row('Zoekopdrachten zonder resultaat (D5)', demand.searchesWithoutResults),
-    row('Zoekopdrachten met 1 of 2 resultaten (D5)', demand.searchesWithFewResults),
-    row('Pagina financiële hulp geopend (F1)', funding.infoViews),
-    row('Klikken naar een fonds (F4)', funding.fundLinkClicks),
-    row('Jeugdfonds-check ingevuld (F3)', funding.questionnaireCompletions),
+    row('Bezoeken', overview.visits),
+    row('Nieuwe ouderaccounts', overview.newParentAccounts),
+    ['Ouderaccounts aan het eind van de periode', overview.parentAccounts.total, ''],
+    row('Interesse getoond', overview.interests),
+    ['Live activiteiten vandaag', overview.offerToday.liveActivities, ''],
+    ['Clubs met een live activiteit vandaag', overview.offerToday.clubsWithLiveActivity, ''],
+    row('Zoekopdrachten', demand.searches),
+    row('Zoekopdrachten zonder resultaat', demand.searchesWithoutResults),
+    row('Zoekopdrachten met 1 of 2 resultaten', demand.searchesWithFewResults),
+    row('Pagina financiële hulp geopend', funding.infoViews),
+    row('Klikken naar een fonds', funding.fundLinkClicks),
+    row('Jeugdfonds-check ingevuld', funding.questionnaireCompletions),
     [],
     ['Week van', 'Bezoeken', 'Hele week'],
     ...overview.weeklyVisits.map((week) => [

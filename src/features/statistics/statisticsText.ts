@@ -7,7 +7,10 @@ import type { AgeGroup, Count, StatisticsMeta } from './api';
 // ID, definition, date range, filters, source and last refresh time").
 
 export interface MetricText {
-  /** The id in the business plan's metric catalogue. */
+  /**
+   * The id in the business plan's metric catalogue (R1, K2, ...). For developers only: users don't
+   * know these codes, so they are never shown.
+   */
   id: string;
   /** What exactly is counted, and what it doesn't prove. */
   definition: string;
@@ -264,9 +267,10 @@ export const IMPACT_STATUS_LABELS: Record<ImpactStatus, string> = {
 };
 
 export interface ImpactIndicator {
+  /** L1-L9 in the business plan. Like the metric ids, for developers only and never shown. */
   id: string;
   title: string;
-  /** The metrics of the catalogue it builds on. */
+  /** The metrics of the catalogue it builds on (never shown, see `id`). */
   metrics: string;
   status: ImpactStatus;
   /** Why it has this status, or what it still needs. */
@@ -280,14 +284,14 @@ export const IMPACT_INDICATORS: ImpactIndicator[] = [
     title: 'Clubs en activiteiten op Local Heroes, en hoeveel met volledige kosten en hulp',
     metrics: 'S1, S2, S4',
     status: 'PARTLY',
-    note: 'Clubs en live activiteiten tellen we, voor vandaag. Clubs worden niet geverifieerd en er is nog geen controlelijst voor volledige kosten en financiële hulp (S4).',
+    note: 'Clubs en live activiteiten tellen we, voor vandaag. Clubs worden niet geverifieerd en er is nog geen controlelijst voor volledige kosten en financiële hulp.',
   },
   {
     id: 'L2',
     title: 'Bezoekers en ouderaccounts uit Eindhoven per maand',
     metrics: 'R1, R3',
     status: 'PARTLY',
-    note: 'R1 telt bezoeken, geen unieke mensen. Of een ouder in Eindhoven woont, vragen we niet.',
+    note: 'We tellen bezoeken, geen unieke mensen. Of een ouder in Eindhoven woont, vragen we niet.',
   },
   {
     id: 'L3',

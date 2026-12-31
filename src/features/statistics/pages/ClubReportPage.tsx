@@ -140,9 +140,9 @@ function downloadClubReport(report: ClubReport) {
     ['Aantallen van 1 tot 4 zijn weggelaten ("minder dan 5").'],
     [],
     ['Meting', 'Aantal'],
-    ['Keer getoond in zoekresultaten (K1)', reportCountCell(report.impressions)],
-    ['Pagina van een activiteit geopend (K2)', reportCountCell(report.detailViews)],
-    ['Interesse getoond (C2)', reportCountCell(report.interests)],
+    ['Keer getoond in zoekresultaten', reportCountCell(report.impressions)],
+    ['Pagina van een activiteit geopend', reportCountCell(report.detailViews)],
+    ['Interesse getoond', reportCountCell(report.interests)],
     [],
     ['Activiteit', 'Getoond', 'Geopend', 'Interesse'],
     ...report.activities.map((row) => [

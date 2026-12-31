@@ -9,7 +9,8 @@ interface Props {
 }
 
 /**
- * "Uitleg (R1)" that opens what a number counts, its source and its period. The business plan asks
+ * "Uitleg" that opens what a number counts, its source and its period. Without the metric ids
+ * (R1, K2): users don't know them. The business plan asks
  * every number to carry them, so no one reads it as more than it is. Under every tile, chart and
  * list of the statistics.
  */
@@ -18,12 +19,9 @@ export function MetricExplanation({ metric, period }: Props) {
   const sources = [...new Set(metrics.map((item) => SOURCE_LABELS[item.source]))];
   return (
     <details className="text-sm print:hidden">
-      <summary className="cursor-pointer font-semibold text-brand">
-        Uitleg <span className="font-normal">({metrics.map((item) => item.id).join(', ')})</span>
-      </summary>
+      <summary className="cursor-pointer font-semibold text-brand">Uitleg</summary>
       {metrics.map((item) => (
-        <p key={item.id} className="mt-2 text-sm">
-          {metrics.length > 1 && <strong>{item.id}: </strong>}
+        <p key={item.definition} className="mt-2 text-sm">
           {item.definition}
         </p>
       ))}

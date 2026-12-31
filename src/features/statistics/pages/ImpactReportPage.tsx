@@ -59,23 +59,23 @@ export function ImpactReportPage() {
                 <ReportFigures>
                   <ReportFigure
                     value={offer.activities.live}
-                    label={`activiteiten vandaag op Local Heroes, bij ${offer.clubs.withLiveActivity} clubs (L1)`}
+                    label={`activiteiten vandaag op Local Heroes, bij ${offer.clubs.withLiveActivity} clubs`}
                   />
                   <ReportFigure
                     value={overview.visits.value}
-                    label="bezoeken, geen unieke mensen (L2)"
+                    label="bezoeken, geen unieke mensen"
                   />
                   <ReportFigure
                     value={overview.newParentAccounts.value}
-                    label="nieuwe ouderaccounts (L2)"
+                    label="nieuwe ouderaccounts"
                   />
                   <ReportFigure
                     value={funding.infoViews.value}
-                    label="keer de informatie over financiële hulp geopend (L3)"
+                    label="keer de informatie over financiële hulp geopend"
                   />
                   <ReportFigure
                     value={funding.fundLinkClicks.value}
-                    label="klikken naar een fonds, geen aanvragen (L3)"
+                    label="klikken naar een fonds, geen aanvragen"
                   />
                 </ReportFigures>
               </ReportPart>
@@ -101,16 +101,15 @@ function downloadImpactReport({ overview, funding, offer }: ImpactReport) {
     [generatedLabel(overview.generatedAt)],
     [],
     ['Meting', 'Aantal'],
-    ['Live activiteiten vandaag (L1, S2)', offer.activities.live],
-    ['Clubs met een live activiteit vandaag (L1, S1)', offer.clubs.withLiveActivity],
-    ['Bezoeken (L2, R1)', overview.visits.value],
-    ['Nieuwe ouderaccounts (L2, R3)', overview.newParentAccounts.value],
-    ['Pagina financiële hulp geopend (L3, F1)', funding.infoViews.value],
-    ['Klikken naar een fonds (L3, F4)', funding.fundLinkClicks.value],
+    ['Live activiteiten vandaag', offer.activities.live],
+    ['Clubs met een live activiteit vandaag', offer.clubs.withLiveActivity],
+    ['Bezoeken', overview.visits.value],
+    ['Nieuwe ouderaccounts', overview.newParentAccounts.value],
+    ['Pagina financiële hulp geopend', funding.infoViews.value],
+    ['Klikken naar een fonds', funding.fundLinkClicks.value],
     [],
-    ['Indicator', 'Omschrijving', 'Status', 'Toelichting'],
+    ['Indicator', 'Status', 'Toelichting'],
     ...IMPACT_INDICATORS.map((indicator) => [
-      indicator.id,
       indicator.title,
       IMPACT_STATUS_LABELS[indicator.status],
       indicator.note,
