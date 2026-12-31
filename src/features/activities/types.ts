@@ -36,10 +36,8 @@ export interface Activity {
   club: {
     id: number;
     name: string;
+    /** No contact details: parents reach a club only with "Toon interesse". */
     address: string;
-    contactName: string | null;
-    contactPhone: string | null;
-    contactEmail: string | null;
   };
   minAge: number;
   maxAge: number;
