@@ -41,6 +41,19 @@ export const paths = {
   adminParents: '/beheer/ouders',
   adminFunds: '/beheer/fondsen',
   adminSports: '/beheer/sporten',
+
+  // Administrator: statistics. The month is in the URL (`?maand=2026-11`, useStatisticsMonth).
+  adminStatistics: '/beheer/statistieken',
+  adminStatisticsDemand: '/beheer/statistieken/vraag',
+  adminStatisticsClubs: '/beheer/statistieken/clubs',
+  adminStatisticsClub: (id: number | string) => `/beheer/statistieken/clubs/${id}`,
+  adminStatisticsFunding: '/beheer/statistieken/financiele-hulp',
+  adminStatisticsOffer: '/beheer/statistieken/aanbod',
+  adminStatisticsReports: '/beheer/statistieken/rapporten',
+  adminMonthlyReport: '/beheer/statistieken/rapporten/maand',
+  adminClubReport: (id: number | string) => `/beheer/statistieken/rapporten/club/${id}`,
+  adminDemandReport: '/beheer/statistieken/rapporten/vraag',
+  adminImpactReport: '/beheer/statistieken/rapporten/impact',
 } as const;
 
 const REDIRECT_PARAM = 'terug';

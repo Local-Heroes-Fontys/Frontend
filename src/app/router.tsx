@@ -28,6 +28,17 @@ import { ClubInterestsPage } from '../features/interests/pages/ClubInterestsPage
 import { MyInterestsPage } from '../features/interests/pages/MyInterestsPage';
 import { ProfilePage } from '../features/profile/pages/ProfilePage';
 import { SavedActivitiesPage } from '../features/savedActivities/pages/SavedActivitiesPage';
+import { ClubReportPage } from '../features/statistics/pages/ClubReportPage';
+import { DemandReportPage } from '../features/statistics/pages/DemandReportPage';
+import { ImpactReportPage } from '../features/statistics/pages/ImpactReportPage';
+import { MonthlyReportPage } from '../features/statistics/pages/MonthlyReportPage';
+import { StatisticsClubPage } from '../features/statistics/pages/StatisticsClubPage';
+import { StatisticsClubsPage } from '../features/statistics/pages/StatisticsClubsPage';
+import { StatisticsDemandPage } from '../features/statistics/pages/StatisticsDemandPage';
+import { StatisticsFundingPage } from '../features/statistics/pages/StatisticsFundingPage';
+import { StatisticsOfferPage } from '../features/statistics/pages/StatisticsOfferPage';
+import { StatisticsOverviewPage } from '../features/statistics/pages/StatisticsOverviewPage';
+import { StatisticsReportsPage } from '../features/statistics/pages/StatisticsReportsPage';
 import type { BrandHandle } from '../shared/hooks/useBrandLook';
 import { AppLayout } from './layout/AppLayout';
 import { RouteErrorPage } from './layout/RouteErrorPage';
@@ -105,6 +116,34 @@ export const router = createBrowserRouter([
       { path: paths.adminParents, element: admin(<AdminParentsPage />), handle: BRAND },
       { path: paths.adminSports, element: admin(<AdminSportsPage />), handle: BRAND },
       { path: paths.adminFunds, element: admin(<AdminFundsPage />), handle: BRAND },
+
+      { path: paths.adminStatistics, element: admin(<StatisticsOverviewPage />), handle: BRAND },
+      {
+        path: paths.adminStatisticsDemand,
+        element: admin(<StatisticsDemandPage />),
+        handle: BRAND,
+      },
+      { path: paths.adminStatisticsClubs, element: admin(<StatisticsClubsPage />), handle: BRAND },
+      {
+        path: paths.adminStatisticsClub(':id'),
+        element: admin(<StatisticsClubPage />),
+        handle: BRAND,
+      },
+      {
+        path: paths.adminStatisticsFunding,
+        element: admin(<StatisticsFundingPage />),
+        handle: BRAND,
+      },
+      { path: paths.adminStatisticsOffer, element: admin(<StatisticsOfferPage />), handle: BRAND },
+      {
+        path: paths.adminStatisticsReports,
+        element: admin(<StatisticsReportsPage />),
+        handle: BRAND,
+      },
+      { path: paths.adminMonthlyReport, element: admin(<MonthlyReportPage />), handle: BRAND },
+      { path: paths.adminClubReport(':id'), element: admin(<ClubReportPage />), handle: BRAND },
+      { path: paths.adminDemandReport, element: admin(<DemandReportPage />), handle: BRAND },
+      { path: paths.adminImpactReport, element: admin(<ImpactReportPage />), handle: BRAND },
 
       { path: '*', element: <p>Deze pagina bestaat niet.</p>, handle: BRAND },
     ],

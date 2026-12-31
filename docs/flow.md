@@ -62,6 +62,26 @@ private, so the club gets the age (and the name, if shared) only.
 | Sports used by activities and children's favourites              | `/beheer/sporten`              | `admin/pages/AdminSportsPage.tsx`                                    | Admin |
 | Funds (financial help) shown on the Jeugdfonds page              | `/beheer/fondsen`              | `admin/pages/AdminFundsPage.tsx`                                     | Admin |
 
+## Administrators: statistics (not in the BPMN)
+
+From the business plan "Local Heroes Admin Statistics Dashboard" (Nov 2026). Every page has the
+month in the URL (`?maand=2026-11`). Files under `src/features/statistics/`.
+
+| Page                                                             | Route                                  | File                                                      | Who   |
+| ---------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------- | ----- |
+| Overview: visits, accounts, contact, funds, what needs attention | `/beheer/statistieken`                 | `pages/StatisticsOverviewPage.tsx`                        | Admin |
+| Demand: searches per sport and age, what found nothing           | `/beheer/statistieken/vraag`           | `pages/StatisticsDemandPage.tsx`                          | Admin |
+| Clubs: shown, opened, contacted; one club with its activities    | `/beheer/statistieken/clubs`, `/:id`   | `pages/StatisticsClubsPage.tsx`, `StatisticsClubPage.tsx` | Admin |
+| Financial help: page views, fund clicks, the check, L1-L9        | `/beheer/statistieken/financiele-hulp` | `pages/StatisticsFundingPage.tsx`                         | Admin |
+| Offer today: clubs, live activities, review queue                | `/beheer/statistieken/aanbod`          | `pages/StatisticsOfferPage.tsx`                           | Admin |
+| Reports (print/PDF and CSV): month, club, demand, impact         | `/beheer/statistieken/rapporten/...`   | `pages/StatisticsReportsPage.tsx`, `*ReportPage.tsx`      | Admin |
+
+What the pages count comes from what visitors and parents do: `useRecordStatistic.ts` sends a
+visit (`AppLayout`), a search and the shown activities (activity list), opening an activity
+(`fromResults` when it came from the list), a click on a club's phone or email (activity details),
+opening the Jeugdfonds page and a click on a fund's link. Nothing is sent for clubs and
+administrators, and no event names a person (Backend `docs/statistics.md`).
+
 ## Design screens
 
 Code comments refer to the screens of the design team's flow by their code (`flow screen M15`).

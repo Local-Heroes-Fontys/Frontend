@@ -1,0 +1,72 @@
+import { Link } from 'react-router';
+
+import { paths } from '../../../app/paths';
+import { useAsync } from '../../../shared/hooks/useAsync';
+import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Badge } from '../../../shared/ui/StatusBadge';
+import { statisticsApi } from '../api';
+import { ListingTiles } from '../components/ListingTiles';
+import { MetricExplanation } from '../components/MetricExplanation';
+import { StatisticsLayout, StatisticsNotes } from '../components/StatisticsLayout';
+import { countText, METRICS, periodLabel } from '../statisticsText';
+import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
+
+/** "Hoe vaak worden clubs gevonden en benaderd?": every club, most shown first. */
+export function StatisticsClubsPage() {
+  const [month] = useStatisticsMonth();
+  const clubs = useAsync(() => statisticsApi.clubs({ month }), month);
+
+  return (
+    <StatisticsLayout title="Clubs" question="Hoe vaak worden clubs gevonden, bekeken en benaderd?">
+      <AsyncContent state={clubs}>
+        {(data) => (
+          <>
+            <StatisticsNotes meta={data} />
+            <ListingTiles totals={data.totals} meta={data} />
+
+            <h2>Per club</h2>
+            {data.data.length === 0 ? (
+              <p>Er zijn nog geen clubs.</p>
+            ) : (
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Club</th>
+                    <th scope="col">Getoond</th>
+                    <th scope="col">Geopend</th>
+                    <th scope="col">Contactklikken</th>
+                    <th scope="col" className="md:text-right">
+                      Interesse
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.data.map((row) => (
+                    <tr key={row.club.id}>
+                      <th scope="row">
+                        <Link to={withMonth(paths.adminStatisticsClub(row.club.id), month)}>
+                          {row.club.name}
+                        </Link>
+                        {row.club.blocked && (
+                          <>
+                            {' '}
+                            <Badge tone="attention">Geblokkeerd</Badge>
+                          </>
+                        )}
+                      </th>
+                      <td data-label="Getoond">{countText(row.impressions)}</td>
+                      <td data-label="Geopend">{countText(row.detailViews)}</td>
+                      <td data-label="Contactklikken">{countText(row.contactClicks)}</td>
+                      <td data-label="Interesse">{countText(row.interests)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            <MetricExplanation metric={METRICS.impressions} period={periodLabel(data)} />
+          </>
+        )}
+      </AsyncContent>
+    </StatisticsLayout>
+  );
+}

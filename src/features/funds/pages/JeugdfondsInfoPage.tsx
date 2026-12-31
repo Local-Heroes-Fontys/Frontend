@@ -8,6 +8,7 @@ import { BrandCard } from '../../../shared/ui/BrandCard';
 import { Panel } from '../../../shared/ui/Panel';
 import { SignupDialog } from '../../auth/SignupDialog';
 import { useAuth } from '../../auth/useAuth';
+import { useRecordOnShow } from '../../statistics/useRecordStatistic';
 import { fundsApi } from '../api';
 import { FundList } from '../components/FundList';
 
@@ -32,6 +33,8 @@ const STEPS = [
 export function JeugdfondsInfoPage() {
   const { account } = useAuth();
   const [askToSignUp, setAskToSignUp] = useState(false);
+  // For the admin statistics (F1): the information about financial help was opened.
+  useRecordOnShow({ type: 'FUNDING_INFO_VIEW' }, 'funding-info');
 
   return (
     <section>

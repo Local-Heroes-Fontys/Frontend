@@ -10,11 +10,13 @@ import { SignupDialog } from '../../auth/SignupDialog';
 import { useAccountOfRole, useAuth } from '../../auth/useAuth';
 import { childrenApi } from '../../children/api';
 import { useSports } from '../../sports/api';
+import type { StatisticEvent } from '../../statistics/api';
+import { FROM_RESULTS, useRecordOnShow } from '../../statistics/useRecordStatistic';
 import { activitiesApi } from '../api';
 import { ActivityCard } from '../components/ActivityCard';
 import { ActivityCardList } from '../components/ActivityCardList';
 import { ActivityFiltersForm } from '../components/ActivityFiltersForm';
-import type { Activity, ActivityList } from '../types';
+import type { Activity, ActivityFilters, ActivityList } from '../types';
 import { useActivityFilters } from '../useActivityFilters';
 
 /**
@@ -35,6 +37,17 @@ export function ActivityListPage() {
     `children-${parent?.id ?? 'visitor'}`,
   );
   const activities = useAsync(() => activitiesApi.list(filters), JSON.stringify(filters));
+  // For the admin statistics: the search and the activities shown, once the list for these filters
+  // has loaded (`data` still holds the old list while a new one loads).
+  const loaded = activities.loading ? undefined : activities.data;
+  const { page: _page, ...searchFilters } = filters;
+  useRecordOnShow(loaded ? searchEvent(filters, loaded) : null, JSON.stringify(searchFilters));
+  useRecordOnShow(
+    loaded && loaded.data.length > 0
+      ? { type: 'LISTING_IMPRESSION', activityIds: loaded.data.map((activity) => activity.id) }
+      : null,
+    JSON.stringify(filters),
+  );
 
   return (
     <section>
@@ -67,6 +80,18 @@ export function ActivityListPage() {
       />
     </section>
   );
+}
+
+/**
+ * A search for the statistics: a sport, an age or a child in the filter (the Backend stores the
+ * child's age, never the child). Another page of the same filters is not a new search, and a list
+ * filtered on a club is not a search for a sport.
+ */
+function searchEvent(filters: ActivityFilters, list: ActivityList): StatisticEvent | null {
+  const { sportId, age, childId, clubId } = filters;
+  if (clubId !== undefined) return null;
+  if (sportId === undefined && age === undefined && childId === undefined) return null;
+  return { type: 'SEARCH', sportId, age, childId, resultCount: list.pagination.total };
 }
 
 interface ResultsProps {
@@ -142,7 +167,9 @@ function ActivityRow({
       {activity.name}
     </button>
   ) : (
-    <Link to={paths.activity(activity.id)}>{activity.name}</Link>
+    <Link to={paths.activity(activity.id)} state={FROM_RESULTS}>
+      {activity.name}
+    </Link>
   );
   return <ActivityCard activity={activity} title={title} />;
 }

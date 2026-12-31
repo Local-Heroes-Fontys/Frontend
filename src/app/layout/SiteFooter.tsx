@@ -53,14 +53,15 @@ function footerColumns(account: Account | null): FooterColumn[] {
 
 /**
  * The deep navy footer from the homepage design, on every page.
- * `landing` keeps the temporary skeleton styles (skeleton.css) off the footer.
+ * `landing` keeps the temporary skeleton styles (skeleton.css) off the footer; `print:hidden` keeps
+ * it off a printed statistics report.
  */
 export function SiteFooter() {
   const { account } = useAuth();
   const columns = footerColumns(account);
 
   return (
-    <footer className="landing bg-brand-dark text-white">
+    <footer className="landing bg-brand-dark text-white print:hidden">
       <div className="page-container pt-12 pb-8 lg:pt-14">
         <div className="grid gap-10 md:grid-cols-[1fr_auto]">
           <div>

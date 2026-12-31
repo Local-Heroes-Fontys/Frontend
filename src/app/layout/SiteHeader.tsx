@@ -37,6 +37,7 @@ const ROLE_LINKS: Record<Role, NavItem[]> = {
     { to: paths.adminParents, label: 'Ouders' },
     { to: paths.adminSports, label: 'Sporten' },
     { to: paths.adminFunds, label: 'Fondsen' },
+    { to: paths.adminStatistics, label: 'Statistieken' },
   ],
 };
 
@@ -52,7 +53,8 @@ const ROLE_NAMES: Record<Role, string> = {
  * second bar with the links for its role and, on the right, the account (email, password, log
  * out). Below 1024 px the links fold into a menu, so nothing overflows on a phone.
  *
- * `landing` keeps the temporary skeleton styles (skeleton.css) off the header.
+ * `landing` keeps the temporary skeleton styles (skeleton.css) off the header; `print:hidden` keeps
+ * it off paper, so a printed statistics report (PDF) shows only the report.
  */
 export function SiteHeader() {
   const { account, logout } = useAuth();
@@ -69,7 +71,7 @@ export function SiteHeader() {
   }
 
   return (
-    <header className="landing sticky top-0 z-20 border-b border-surface bg-white">
+    <header className="landing sticky top-0 z-20 border-b border-surface bg-white print:hidden">
       <div className="page-container flex h-20 items-center justify-between gap-6 lg:h-[102px]">
         <Link
           to={paths.home}

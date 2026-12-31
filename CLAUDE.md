@@ -29,7 +29,7 @@ It is a Fontys group project, so several developers work here, some new to the s
 
 ## Status
 
-Last updated: 16 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
+Last updated: 31 Dec 2026. `dev` is the stable branch; feature branches are compared against it.
 
 - **Done:** the functional skeleton of the whole BPMN v3 flow against the Backend:
   - Home page in the brand design (hero with the two ways in: activities and Jeugdfonds info;
@@ -70,6 +70,15 @@ Last updated: 16 Dec 2026. `dev` is the stable branch; feature branches are comp
   - Every page now has the brand design (`BRAND` on every route but the home page, whose
     sections style themselves). `skeleton.css` and the grey looks in `shared/ui` are left for a
     page that is added without the mark; they can go once the team agrees.
+- **In review (`Admin-Statistics`):** the admin statistics dashboard from the business plan
+  (Nov 2026) under `/beheer/statistieken`: overview, demand, clubs (and one club), financial help
+  with the impact indicators L1-L9, today's offer, and four reports to print (or save as PDF) and
+  download as CSV. Tiles say what they count ("Uitleg" with the metric id, source and period),
+  "Niet gemeten" is never shown as 0, charts are SVG without a library (`WeeklyChart`, `BarList`).
+  The activity list, details, Jeugdfonds page and fund links send anonymous events
+  (`useRecordStatistic.ts`); the club's phone and email on an activity are now links. In
+  development the pages say "Testomgeving: mogelijk gesimuleerd" (Backend `npm run
+statistics:demo`). See `docs/flow.md#administrators-statistics-not-in-the-bpmn`.
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).
@@ -123,7 +132,7 @@ src/
     hooks/              useAsync (load data), useSubmit (forms and buttons), useDebouncedValue
                         (a search field that loads once typing pauses)
     lib/                labels.ts (Dutch labels for API enums), forms.ts (form helpers),
-                        format.ts (formatDate, formatEuro: how dates and amounts are shown)
+                        format.ts (formatDate, formatEuro, formatCount, formatPercent)
     ui/                 Building blocks: FormFields, Card, StatusBadge, AsyncContent, ErrorMessage,
                         PaginationControls, ArrowLink (brand button link), ArrowTextLink (text
                         link with an arrow), BrandCard (card with the orange tab), Wordmark (logo),

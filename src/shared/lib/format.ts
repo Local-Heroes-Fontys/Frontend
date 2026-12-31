@@ -11,3 +11,14 @@ export function formatDate(iso: string): string {
 export function formatEuro(amount: string): string {
   return `€\u00A0${amount}`;
 }
+
+/** A count as the user reads it, with a dot for thousands: "4.812". */
+export function formatCount(value: number): string {
+  return value.toLocaleString('nl-NL');
+}
+
+/** A share from 0 to 1 as a percentage: "12%", or "2,6%" below 10%. */
+export function formatPercent(share: number): string {
+  const percent = share * 100;
+  return `${percent.toLocaleString('nl-NL', { maximumFractionDigits: percent < 10 ? 1 : 0 })}%`;
+}

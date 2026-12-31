@@ -1,5 +1,6 @@
 import { Outlet, useMatch } from 'react-router';
 
+import { useVisitTracking } from '../../features/statistics/useRecordStatistic';
 import { useBrandLook } from '../../shared/hooks/useBrandLook';
 import { paths } from '../paths';
 import { SiteFooter } from './SiteFooter';
@@ -12,10 +13,12 @@ import { SiteHeader } from './SiteHeader';
  * - Pages marked `BRAND` in the router (every page but the home) get the brand look from
  *   `brand.css`.
  * - A route without the mark falls back to the grey skeleton look from `skeleton.css`.
+ * It also counts the visits of visitors and parents for the admin statistics (no one is named).
  */
 export function AppLayout() {
   const isHome = useMatch({ path: paths.home, end: true }) !== null;
   const isBrand = useBrandLook();
+  useVisitTracking();
 
   if (isBrand) {
     return (

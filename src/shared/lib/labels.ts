@@ -41,6 +41,12 @@ export const FUND_APPLICANT_LABELS = {
   PARENT_DIGID: 'Ouder vraagt zelf aan (DigiD)',
 } as const;
 
+/** How a parent tried to reach a club (the admin statistics). */
+export const CONTACT_CHANNEL_LABELS = {
+  PHONE: 'Telefoon',
+  EMAIL: 'E-mail',
+} as const;
+
 export const MONTH_LABELS = [
   'Januari',
   'Februari',
