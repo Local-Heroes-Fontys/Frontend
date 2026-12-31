@@ -2,21 +2,29 @@ import { useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { CONTACT_CHANNEL_LABELS, INTEREST_STATUS_LABELS } from '../../../shared/lib/labels';
+import { INTEREST_STATUS_LABELS } from '../../../shared/lib/labels';
 import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Panel } from '../../../shared/ui/Panel';
 import { Badge } from '../../../shared/ui/StatusBadge';
 import { statisticsApi } from '../api';
 import { BarList } from '../components/BarList';
-import { ListingTiles } from '../components/ListingTiles';
+import { ListingFunnel } from '../components/ListingFunnel';
 import { MetricExplanation } from '../components/MetricExplanation';
-import { StatisticsLayout, StatisticsNotes } from '../components/StatisticsLayout';
+import {
+  StatisticsBox,
+  StatisticsGrid,
+  StatisticsLayout,
+  StatisticsNotes,
+} from '../components/StatisticsLayout';
 import { WeeklyChart } from '../components/WeeklyChart';
 import { countText, METRICS, periodLabel } from '../statisticsText';
 import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
 
-/** One club: how its activities were found and contacted, per channel and per activity. */
+/**
+ * One club: the three steps from being shown to "Toon interesse", the pages opened per week, what
+ * the club did with the interests, and the same per activity. Ends with the report for the club.
+ */
 export function StatisticsClubPage() {
   const id = Number(useParams().id);
   const [month] = useStatisticsMonth();
@@ -26,13 +34,8 @@ export function StatisticsClubPage() {
     <StatisticsLayout
       // The name comes with the numbers; until then the page is about "a club".
       title={club.data?.club.name ?? 'Club'}
-      question="Hoe vaak werd deze club gevonden, bekeken en benaderd?"
-      back={{ to: withMonth(paths.adminStatisticsClubs, month), label: 'Terug naar alle clubs' }}
-      action={
-        <ArrowLink to={withMonth(paths.adminClubReport(id), month)} variant="brand">
-          Clubrapport
-        </ArrowLink>
-      }
+      question="Hoe vinden ouders deze club, en tonen ze interesse?"
+      back={{ to: withMonth(paths.adminStatisticsClubs, month), label: 'Terug naar de clubs' }}
     >
       <AsyncContent state={club}>
         {(data) => {
@@ -46,46 +49,35 @@ export function StatisticsClubPage() {
                   club nu niet.
                 </p>
               )}
-              <ListingTiles totals={data} meta={data} />
+              <h2>Van getoond tot interesse</h2>
+              <ListingFunnel totals={data} meta={data} />
 
-              <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <StatisticsGrid wide>
                 <WeeklyChart
-                  title="Activiteitpagina's geopend per week"
+                  title="Pagina's geopend per week"
                   weeks={data.weeklyDetailViews}
                   unit="keer geopend"
                   metric={METRICS.detailViews}
                 />
-                <div className="flex flex-col">
-                  <div className="my-6 flex flex-col gap-4 brand-shape bg-surface p-6">
-                    <h2>Contactklikken per kanaal</h2>
-                    <BarList
-                      label="Contactklikken per kanaal"
-                      bars={data.contactClicksByChannel.map(({ channel, clicks }) => ({
-                        key: channel,
-                        label: CONTACT_CHANNEL_LABELS[channel],
-                        value: clicks,
-                      }))}
-                    />
-                    <MetricExplanation metric={METRICS.contactClicks} period={period} />
-                  </div>
-                  <div className="my-6 flex flex-col gap-4 brand-shape bg-surface p-6">
-                    <h2>Interesse per status</h2>
-                    <BarList
-                      label="Interesse per status"
-                      bars={data.interestsByStatus.map(({ status, interests }) => ({
-                        key: status,
-                        label: INTEREST_STATUS_LABELS[status],
-                        value: interests,
-                      }))}
-                      empty="Geen interesse in deze periode."
-                    />
+                <StatisticsBox
+                  title="Wat de club met de interesse deed"
+                  explanation={
                     <MetricExplanation metric={METRICS.interestsByStatus} period={period} />
-                  </div>
-                </div>
-              </div>
+                  }
+                >
+                  <BarList
+                    label="Interesse per status"
+                    bars={data.interestsByStatus.map(({ status, interests }) => ({
+                      key: status,
+                      label: INTEREST_STATUS_LABELS[status],
+                      value: interests,
+                    }))}
+                  />
+                </StatisticsBox>
+              </StatisticsGrid>
 
               <Panel tone="outline">
-                <h2>Proeflessen</h2>
+                <h2 className="text-xl">Proeflessen</h2>
                 <p>
                   <Badge>Nog niet gemeten</Badge> Dit is geen 0: proeflessen boeken kan nog niet in
                   de app, dus we kunnen ze niet tellen (C3).
@@ -102,7 +94,6 @@ export function StatisticsClubPage() {
                       <th scope="col">Activiteit</th>
                       <th scope="col">Getoond</th>
                       <th scope="col">Geopend</th>
-                      <th scope="col">Contactklikken</th>
                       <th scope="col" className="md:text-right">
                         Interesse
                       </th>
@@ -122,13 +113,25 @@ export function StatisticsClubPage() {
                         </th>
                         <td data-label="Getoond">{countText(row.impressions)}</td>
                         <td data-label="Geopend">{countText(row.detailViews)}</td>
-                        <td data-label="Contactklikken">{countText(row.contactClicks)}</td>
                         <td data-label="Interesse">{countText(row.interests)}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               )}
+
+              <Panel
+                action={
+                  <ArrowLink to={withMonth(paths.adminClubReport(id), month)} variant="brand">
+                    Clubrapport
+                  </ArrowLink>
+                }
+              >
+                <p>
+                  Het rapport voor de club zelf: dezelfde cijfers, zonder kleine aantallen en zonder
+                  gegevens over gezinnen.
+                </p>
+              </Panel>
             </>
           );
         }}

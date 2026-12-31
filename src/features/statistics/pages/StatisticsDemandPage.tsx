@@ -1,17 +1,26 @@
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
+import { ArrowLink } from '../../../shared/ui/ArrowLink';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
+import { Panel } from '../../../shared/ui/Panel';
 import { statisticsApi } from '../api';
 import { BarList } from '../components/BarList';
 import { MetricExplanation } from '../components/MetricExplanation';
 import { SearchesWithoutResultsTable } from '../components/SearchesWithoutResultsTable';
-import { StatisticsLayout, StatisticsNotes } from '../components/StatisticsLayout';
+import {
+  StatisticsBox,
+  StatisticsGrid,
+  StatisticsLayout,
+  StatisticsNotes,
+} from '../components/StatisticsLayout';
 import { StatTile, StatTiles } from '../components/StatTiles';
 import { ageGroupLabel, comparisonText, METRICS, periodLabel } from '../statisticsText';
 import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
 
-/** "Waar zoeken gezinnen naar?": searches per sport and age, and what found nothing. */
+/**
+ * "Waar zoeken gezinnen naar?": how often they searched and how often that found nothing, then
+ * per sport and age, then where an activity is missing.
+ */
 export function StatisticsDemandPage() {
   const [month] = useStatisticsMonth();
   const demand = useAsync(() => statisticsApi.demand({ month }), month);
@@ -20,9 +29,6 @@ export function StatisticsDemandPage() {
     <StatisticsLayout
       title="Vraag van gezinnen"
       question="Waar zoeken gezinnen naar, en wat vinden ze niet?"
-      action={
-        <ArrowTextLink to={withMonth(paths.adminDemandReport, month)}>Vraagrapport</ArrowTextLink>
-      }
     >
       <AsyncContent state={demand}>
         {(data) => {
@@ -54,9 +60,13 @@ export function StatisticsDemandPage() {
                 />
               </StatTiles>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] gap-x-6 lg:grid-cols-2">
-                <div className="my-6 flex flex-col gap-4 brand-shape bg-surface p-6">
-                  <h2>Gezochte sporten</h2>
+              <StatisticsGrid>
+                <StatisticsBox
+                  title="Gezochte sporten"
+                  explanation={
+                    <MetricExplanation metric={METRICS.sportsSearched} period={period} />
+                  }
+                >
                   <BarList
                     label="Zoekopdrachten per sport"
                     bars={data.sports.map(({ sport, searches }) => ({
@@ -68,10 +78,11 @@ export function StatisticsDemandPage() {
                       data.searches.value === null ? 'Niet gemeten.' : 'Niet op sport gezocht.'
                     }
                   />
-                  <MetricExplanation metric={METRICS.sportsSearched} period={period} />
-                </div>
-                <div className="my-6 flex flex-col gap-4 brand-shape bg-surface p-6">
-                  <h2>Gezochte leeftijden</h2>
+                </StatisticsBox>
+                <StatisticsBox
+                  title="Gezochte leeftijden"
+                  explanation={<MetricExplanation metric={METRICS.agesSearched} period={period} />}
+                >
                   <BarList
                     label="Zoekopdrachten per leeftijdsgroep"
                     bars={data.ageGroups.map(({ ageGroup, searches }) => ({
@@ -81,11 +92,14 @@ export function StatisticsDemandPage() {
                     }))}
                     empty="Niet gemeten."
                   />
-                  <MetricExplanation metric={METRICS.agesSearched} period={period} />
-                </div>
-              </div>
+                </StatisticsBox>
+              </StatisticsGrid>
 
-              <h2>Zoekopdrachten zonder resultaat</h2>
+              <h2>Wat gezinnen niet vonden</h2>
+              <p>
+                De sporten en leeftijden waarop het vaakst zonder resultaat is gezocht, met wat er
+                vandaag wel voor is.
+              </p>
               {data.topSearchesWithoutResults.length === 0 ? (
                 <p>
                   {data.searchesWithoutResults.value === null
@@ -96,6 +110,19 @@ export function StatisticsDemandPage() {
                 <SearchesWithoutResultsTable rows={data.topSearchesWithoutResults} />
               )}
               <MetricExplanation metric={METRICS.topSearchesWithoutResults} period={period} />
+
+              <Panel
+                action={
+                  <ArrowLink to={withMonth(paths.adminDemandReport, month)} variant="brand">
+                    Vraagrapport
+                  </ArrowLink>
+                }
+              >
+                <p>
+                  Voor gesprekken met clubs en de gemeente: dezelfde cijfers als rapport, zonder
+                  kleine aantallen.
+                </p>
+              </Panel>
             </>
           );
         }}

@@ -46,17 +46,11 @@ export const METRICS = {
     definition:
       'Ouderaccounts die er aan het eind van de periode waren (verwijderde accounts tellen niet). Geblokkeerd: zoals het vandaag is.',
   },
-  contactClicks: {
-    id: 'C2',
-    source: 'events',
-    definition:
-      'Klikken op het telefoonnummer of e-mailadres van een club bij een activiteit. Een klik laat interesse zien; of er echt contact was, weten we niet.',
-  },
   interests: {
     id: 'C2',
     source: 'records',
     definition:
-      'Keren dat een ouder op "Toon interesse" drukte en zijn gegevens naar de club stuurde. Ingetrokken interesse telt niet meer mee.',
+      'Keren dat een ouder op "Toon interesse" drukte. Zo benadert een ouder een club: de club krijgt de gegevens die de ouder deelt (ouders zien geen telefoonnummer of e-mailadres van de club). Ingetrokken interesse telt niet meer mee.',
   },
   fundLinkClicks: {
     id: 'F4',
@@ -144,6 +138,12 @@ export const METRICS = {
     source: 'events',
     definition:
       'Het deel van de keren getoond waarna de activiteit vanuit de resultaten werd geopend.',
+  },
+  detailsToInterestRate: {
+    id: 'C2/K2',
+    source: 'events',
+    definition:
+      'Het deel van de keren dat een activiteitpagina werd geopend waarna een ouder interesse toonde. Interesse kan alleen op die pagina, maar één ouder kan een pagina vaker openen.',
   },
   interestsByStatus: {
     id: 'C2',
@@ -339,3 +339,8 @@ export const IMPACT_INDICATORS: ImpactIndicator[] = [
     note: 'Een jaarcijfer van buiten, met jaar en bron. Context, geen resultaat van Local Heroes.',
   },
 ];
+
+/** A number from a report for outside the team: "minder dan 5" when it is hidden. */
+export function reportCountText(count: { value: number | null; hidden: boolean }): string {
+  return count.hidden ? 'minder dan 5' : countText(count.value);
+}

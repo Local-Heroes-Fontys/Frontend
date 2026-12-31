@@ -2,7 +2,8 @@ import type { MetricText } from '../statisticsText';
 import { SOURCE_LABELS } from '../statisticsText';
 
 interface Props {
-  metric: MetricText;
+  /** One metric, or more when a number builds on another (an opened page and its share, C1). */
+  metric: MetricText | MetricText[];
   /** The period in words, e.g. from `periodLabel(meta)`, "de laatste 12 weken" or "vandaag". */
   period: string;
 }
@@ -13,14 +14,21 @@ interface Props {
  * list of the statistics.
  */
 export function MetricExplanation({ metric, period }: Props) {
+  const metrics = Array.isArray(metric) ? metric : [metric];
+  const sources = [...new Set(metrics.map((item) => SOURCE_LABELS[item.source]))];
   return (
     <details className="text-sm print:hidden">
       <summary className="cursor-pointer font-semibold text-brand">
-        Uitleg <span className="font-normal">({metric.id})</span>
+        Uitleg <span className="font-normal">({metrics.map((item) => item.id).join(', ')})</span>
       </summary>
-      <p className="mt-2 text-sm">{metric.definition}</p>
+      {metrics.map((item) => (
+        <p key={item.id} className="mt-2 text-sm">
+          {metrics.length > 1 && <strong>{item.id}: </strong>}
+          {item.definition}
+        </p>
+      ))}
       <p className="mt-2 text-sm">
-        Bron: {SOURCE_LABELS[metric.source]}. Periode: {period}.
+        Bron: {sources.join('; ')}. Periode: {period}.
       </p>
     </details>
   );

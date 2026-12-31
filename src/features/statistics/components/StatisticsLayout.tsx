@@ -1,12 +1,9 @@
 import type { ReactNode } from 'react';
-import { NavLink } from 'react-router';
+import { Link, NavLink } from 'react-router';
 
 import { paths } from '../../../app/paths';
-import { IS_DEVELOPMENT } from '../../../shared/config/env';
 import { formatDate } from '../../../shared/lib/format';
-import { ArrowTextLink } from '../../../shared/ui/ArrowTextLink';
 import { SelectField } from '../../../shared/ui/FormFields';
-import { Badge } from '../../../shared/ui/StatusBadge';
 import type { StatisticsMeta } from '../api';
 import {
   collectionNote,
@@ -17,6 +14,8 @@ import {
 } from '../statisticsText';
 import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
 
+// The parts of the statistics in the order an administrator goes through them: the whole picture,
+// what families look for, how clubs are found, financial help, what is on offer, and the reports.
 const SECTIONS = [
   { to: paths.adminStatistics, label: 'Overzicht' },
   { to: paths.adminStatisticsDemand, label: 'Vraag van gezinnen' },
@@ -26,49 +25,102 @@ const SECTIONS = [
   { to: paths.adminStatisticsReports, label: 'Rapporten' },
 ];
 
+/**
+ * The side navigation next to every statistics page and report (above it on a phone). Only the
+ * page itself goes on paper (`print:hidden`), so a printed report has no navigation.
+ */
+export function StatisticsShell({ children }: { children: ReactNode }) {
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start print:block">
+      <StatisticsNav />
+      <div>{children}</div>
+    </div>
+  );
+}
+
+function StatisticsNav() {
+  const [month] = useStatisticsMonth();
+  return (
+    <nav
+      aria-label="Statistieken"
+      className="flex flex-col gap-3 brand-shape bg-brand-dark p-4 lg:sticky lg:top-44 print:hidden"
+    >
+      <p className="px-3 pt-1 text-label font-semibold tracking-wide text-white/80 uppercase">
+        Statistieken
+      </p>
+      <div className="flex flex-wrap gap-1 lg:flex-col">
+        {SECTIONS.map((section) => (
+          <NavLink
+            key={section.to}
+            // The month goes along, so every part shows the same month.
+            to={withMonth(section.to, month)}
+            // Only the overview needs `end`: a club's page still belongs to "Clubs".
+            end={section.to === paths.adminStatistics}
+            className={({ isActive }) =>
+              `flex min-h-11 items-center rounded-md px-3 font-semibold no-underline focus-ring ${
+                isActive ? 'bg-brand text-white' : 'text-white hover:bg-white/10'
+              }`
+            }
+          >
+            {section.label}
+          </NavLink>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
 interface Props {
   title: string;
   /** The question the page answers, under the title ("Hoe wordt Local Heroes gebruikt?"). */
   question: string;
   /** False on a page about today (Aanbod): then there is no month to choose. */
   hasMonth?: boolean;
-  /** A link back above the title, e.g. to all clubs. */
+  /** A link back above the title, as on the other admin pages ("Terug naar de clubs"). */
   back?: { to: string; label: string };
-  /** A link or button next to the month, e.g. to the club report. */
-  action?: ReactNode;
   children: ReactNode;
 }
 
 /**
- * The frame of every statistics page: the title with its question, the month to show (in the URL,
- * so the other pages keep it) and the links between the six parts. The pages only add their
- * numbers. Not on the reports themselves (ReportFrame), which have to print cleanly.
+ * A statistics page: the side navigation, the title with its question and the month to show (in
+ * the URL, so the other parts keep it). The pages only add their numbers.
  */
-export function StatisticsLayout({
-  title,
-  question,
-  hasMonth = true,
-  back,
-  action,
-  children,
-}: Props) {
+export function StatisticsLayout({ title, question, hasMonth = true, back, children }: Props) {
   return (
-    <section>
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          {back && <ArrowTextLink to={back.to}>{back.label}</ArrowTextLink>}
-          <h1>{title}</h1>
-          <p>{question}</p>
-        </div>
-        <div className="flex flex-wrap items-end gap-4">
-          {IS_DEVELOPMENT && <SimulatedBadge />}
+    <StatisticsShell>
+      <section>
+        {back && (
+          <p>
+            <Link to={back.to}>{back.label}</Link>
+          </p>
+        )}
+        <PageHeader title={title} intro={question}>
           {hasMonth && <MonthSelect />}
-          {action}
-        </div>
+        </PageHeader>
+        {children}
+      </section>
+    </StatisticsShell>
+  );
+}
+
+/** The title and its question on the left, the choices (the month) on the right. */
+export function PageHeader({
+  title,
+  intro,
+  children,
+}: {
+  title: string;
+  intro: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h1>{title}</h1>
+        <p>{intro}</p>
       </div>
-      <StatisticsNav />
-      {children}
-    </section>
+      {children && <div className="flex flex-wrap items-end gap-4">{children}</div>}
+    </div>
   );
 }
 
@@ -89,59 +141,70 @@ export function MonthSelect() {
 }
 
 /**
- * A local or test database may hold demo numbers (`npm run statistics:demo` in the Backend), and
- * the business plan asks to mark simulated data as such. Only in development: production has none.
- */
-export function SimulatedBadge() {
-  return (
-    <span title="In de testomgeving kunnen de cijfers gesimuleerd zijn.">
-      <Badge tone="attention">Testomgeving: mogelijk gesimuleerd</Badge>
-    </span>
-  );
-}
-
-/** The six parts of the statistics, as tabs. The chosen month goes along. */
-function StatisticsNav() {
-  const [month] = useStatisticsMonth();
-  return (
-    <nav aria-label="Onderdelen van de statistieken" className="my-8 flex flex-wrap gap-2">
-      {SECTIONS.map((section) => (
-        <NavLink
-          key={section.to}
-          to={withMonth(section.to, month)}
-          // Only the overview needs `end`: a club's page still belongs to "Clubs".
-          end={section.to === paths.adminStatistics}
-          className={({ isActive }) =>
-            `inline-flex min-h-11 items-center rounded-full px-4 font-semibold no-underline focus-ring ${
-              isActive ? 'bg-brand text-white' : 'bg-surface text-brand hover:underline'
-            }`
-          }
-        >
-          {section.label}
-        </NavLink>
-      ))}
-    </nav>
-  );
-}
-
-/**
  * Which period the numbers cover, when they were worked out and how much of the period was
- * recorded: on every page with numbers, so no number is read without its period.
+ * recorded: at the top of every page with numbers, so no number is read without its period.
  */
 export function StatisticsNotes({ meta }: { meta: StatisticsMeta }) {
   const note = collectionNote(meta);
   const last = new Date(new Date(meta.period.to).getTime() - 1).toISOString();
   return (
-    <div className="mb-8 flex flex-col gap-1 text-sm">
+    <div className="mb-8 flex flex-col gap-2">
       <p className="text-sm">
-        <strong>Periode:</strong> {periodLabel(meta)}, {formatDate(meta.period.from)} t/m{' '}
-        {formatDate(last)}. {generatedLabel(meta.generatedAt)}.
+        <span>
+          <strong>Periode:</strong> {periodLabel(meta)}, {formatDate(meta.period.from)} t/m{' '}
+          {formatDate(last)}. {generatedLabel(meta.generatedAt)}.
+        </span>
       </p>
       {note && (
         <p className="text-sm">
           <strong>Let op:</strong> {note}
         </p>
       )}
+    </div>
+  );
+}
+
+/**
+ * A titled block of the dashboard (a chart, a list of bars), in the light blue of the cards, with
+ * its explanation at the bottom.
+ */
+export function StatisticsBox({
+  title,
+  explanation,
+  children,
+}: {
+  title: string;
+  /** Usually a MetricExplanation. */
+  explanation?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex h-full flex-col gap-4 brand-shape bg-surface p-6 [print-color-adjust:exact]">
+      <h2 className="text-xl">{title}</h2>
+      {children}
+      {explanation && <div className="mt-auto pt-2">{explanation}</div>}
+    </div>
+  );
+}
+
+/**
+ * Boxes side by side on a laptop, under each other on a phone. `wide`: the first one twice as wide
+ * (a chart next to a short list). The boxes in a row are the same height.
+ */
+export function StatisticsGrid({
+  wide = false,
+  children,
+}: {
+  wide?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      className={`my-8 grid grid-cols-[minmax(0,1fr)] gap-6 ${
+        wide ? 'xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]' : 'xl:grid-cols-2'
+      }`}
+    >
+      {children}
     </div>
   );
 }

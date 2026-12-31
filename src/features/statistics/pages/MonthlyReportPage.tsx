@@ -82,18 +82,17 @@ export function MonthlyReportPage() {
               <ReportPart title="Naar een club">
                 <ReportFigures>
                   <ReportFigure
-                    value={overview.contactClicks.value}
-                    label="klikken op contactgegevens (C2)"
-                    note={change(overview.contactClicks)}
-                  />
-                  <ReportFigure
                     value={overview.interests.value}
-                    label="keer interesse getoond (C2)"
+                    label='keer "Toon interesse" bij een club (C2)'
                     note={change(overview.interests)}
                   />
                   <ReportFigure
                     value={overview.offerToday.liveActivities}
-                    label={`live activiteiten vandaag, bij ${overview.offerToday.clubsWithLiveActivity} clubs (S2)`}
+                    label="live activiteiten vandaag (S2)"
+                  />
+                  <ReportFigure
+                    value={overview.offerToday.clubsWithLiveActivity}
+                    label="clubs met een live activiteit vandaag (S1)"
                   />
                 </ReportFigures>
               </ReportPart>
@@ -160,7 +159,6 @@ function downloadMonthlyReport({ overview, demand, funding }: MonthlyReport) {
     row('Bezoeken (R1)', overview.visits),
     row('Nieuwe ouderaccounts (R3)', overview.newParentAccounts),
     ['Ouderaccounts aan het eind van de periode (R3)', overview.parentAccounts.total, ''],
-    row('Klikken op contactgegevens (C2)', overview.contactClicks),
     row('Interesse getoond (C2)', overview.interests),
     ['Live activiteiten vandaag (S2)', overview.offerToday.liveActivities, ''],
     ['Clubs met een live activiteit vandaag (S1)', overview.offerToday.clubsWithLiveActivity, ''],

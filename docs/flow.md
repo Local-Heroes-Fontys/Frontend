@@ -78,8 +78,7 @@ month in the URL (`?maand=2026-11`). Files under `src/features/statistics/`.
 
 What the pages count comes from what visitors and parents do: `useRecordStatistic.ts` sends a
 visit (`AppLayout`), a search and the shown activities (activity list), opening an activity
-(`fromResults` when it came from the list), a click on a club's phone or email (activity details),
-opening the Jeugdfonds page and a click on a fund's link. Nothing is sent for clubs and
+(`fromResults` when it came from the list), opening the Jeugdfonds page and a click on a fund's link. Nothing is sent for clubs and
 administrators, and no event names a person (Backend `docs/statistics.md`).
 
 ## Design screens

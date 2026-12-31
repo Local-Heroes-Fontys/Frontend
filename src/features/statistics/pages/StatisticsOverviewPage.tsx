@@ -4,26 +4,36 @@ import { formatCount } from '../../../shared/lib/format';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { statisticsApi } from '../api';
 import { AttentionLink } from '../components/AttentionLink';
-import { StatisticsLayout, StatisticsNotes } from '../components/StatisticsLayout';
+import {
+  StatisticsBox,
+  StatisticsGrid,
+  StatisticsLayout,
+  StatisticsNotes,
+} from '../components/StatisticsLayout';
 import { StatTile, StatTiles } from '../components/StatTiles';
 import { WeeklyChart } from '../components/WeeklyChart';
 import { comparisonText, METRICS, monthLabel, periodLabel } from '../statisticsText';
 import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
 
-/** "Hoe wordt Local Heroes gebruikt?": the headline numbers of one month, and what needs action. */
+/**
+ * "Hoe wordt Local Heroes gebruikt?": the headline numbers of one month in the order of a family's
+ * way (visit, account, interest in a club, financial help), the visits per week, and what needs
+ * action.
+ */
 export function StatisticsOverviewPage() {
   const [month] = useStatisticsMonth();
   const overview = useAsync(() => statisticsApi.overview({ month }), month);
 
   return (
-    <StatisticsLayout title="Statistieken" question="Hoe wordt Local Heroes gebruikt deze maand?">
+    <StatisticsLayout title="Overzicht" question="Hoe wordt Local Heroes deze maand gebruikt?">
       <AsyncContent state={overview}>
         {(data) => {
           const period = periodLabel(data);
+          const monthName = monthLabel(data.period.month).toLowerCase();
           return (
             <>
               <StatisticsNotes meta={data} />
-              <StatTiles>
+              <StatTiles columns={4}>
                 <StatTile
                   label="Bezoeken"
                   value={data.visits.value}
@@ -35,22 +45,15 @@ export function StatisticsOverviewPage() {
                   label="Nieuwe ouderaccounts"
                   value={data.newParentAccounts.value}
                   comparison={comparisonText(data.newParentAccounts, data)}
-                  detail={`${formatCount(data.parentAccounts.total)} accounts in totaal, ${formatCount(data.parentAccounts.blockedNow)} geblokkeerd`}
+                  detail={`${formatCount(data.parentAccounts.total)} accounts in totaal`}
                   metric={METRICS.newParentAccounts}
-                  period={period}
-                />
-                <StatTile
-                  label="Klikken op contactgegevens"
-                  value={data.contactClicks.value}
-                  comparison={comparisonText(data.contactClicks, data)}
-                  detail="naar clubs, telefoon en e-mail samen"
-                  metric={METRICS.contactClicks}
                   period={period}
                 />
                 <StatTile
                   label="Interesse getoond"
                   value={data.interests.value}
                   comparison={comparisonText(data.interests, data)}
+                  detail="bij clubs, met Toon interesse"
                   metric={METRICS.interests}
                   period={period}
                 />
@@ -61,40 +64,35 @@ export function StatisticsOverviewPage() {
                   metric={METRICS.fundLinkClicks}
                   period={period}
                 />
-                <StatTile
-                  label="Live activiteiten"
-                  value={data.offerToday.liveActivities}
-                  detail={`vandaag, bij ${formatCount(data.offerToday.clubsWithLiveActivity)} clubs`}
-                  metric={METRICS.liveActivities}
-                  period="vandaag"
-                />
               </StatTiles>
 
-              <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-x-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+              <StatisticsGrid wide>
                 <WeeklyChart
                   title="Bezoeken per week"
                   weeks={data.weeklyVisits}
                   unit="bezoeken"
                   metric={METRICS.visits}
                 />
-                <div className="my-6 flex flex-col gap-3 brand-shape border-2 border-surface p-6">
-                  <h2>Vraagt aandacht</h2>
+                <StatisticsBox title="Vraagt aandacht">
                   <AttentionLink
                     to={withMonth(paths.adminStatisticsDemand, month)}
                     value={data.attention.searchesWithoutResults}
-                    text={`zoekopdrachten vonden niets in ${monthLabel(data.period.month).toLowerCase()}`}
+                    text="zoekopdrachten vonden niets"
+                    detail={`in ${monthName}`}
                   />
                   <AttentionLink
                     to={paths.adminActivities}
                     value={data.attention.activitiesWaitingForReview}
                     text="activiteiten wachten op beoordeling"
+                    detail="vandaag"
                   />
                   <AttentionLink
                     to={withMonth(paths.adminMonthlyReport, month)}
-                    text={`Maandrapport ${monthLabel(data.period.month).toLowerCase()}${data.period.complete ? '' : ' (tot nu)'}`}
+                    text={`Maandoverzicht ${monthName}${data.period.complete ? '' : ' (tot nu)'}`}
+                    detail="om te printen of te bewaren"
                   />
-                </div>
-              </div>
+                </StatisticsBox>
+              </StatisticsGrid>
             </>
           );
         }}

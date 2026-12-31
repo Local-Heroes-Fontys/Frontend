@@ -71,14 +71,16 @@ Last updated: 31 Dec 2026. `dev` is the stable branch; feature branches are comp
     sections style themselves). `skeleton.css` and the grey looks in `shared/ui` are left for a
     page that is added without the mark; they can go once the team agrees.
 - **In review (`Admin-Statistics`):** the admin statistics dashboard from the business plan
-  (Nov 2026) under `/beheer/statistieken`: overview, demand, clubs (and one club), financial help
-  with the impact indicators L1-L9, today's offer, and four reports to print (or save as PDF) and
-  download as CSV. Tiles say what they count ("Uitleg" with the metric id, source and period),
+  (Nov 2026) under `/beheer/statistieken`, with a side navigation (`StatisticsShell`): overview,
+  demand, clubs (and one club, as a funnel from shown to opened to "Toon interesse"), financial
+  help with the impact indicators L1-L9, today's offer, and four reports to print (or save as PDF)
+  and download as CSV. Tiles say what they count ("Uitleg" with the metric id, source and period),
   "Niet gemeten" is never shown as 0, charts are SVG without a library (`WeeklyChart`, `BarList`).
   The activity list, details, Jeugdfonds page and fund links send anonymous events
-  (`useRecordStatistic.ts`); the club's phone and email on an activity are now links. In
-  development the pages say "Testomgeving: mogelijk gesimuleerd" (Backend `npm run
-statistics:demo`). See `docs/flow.md#administrators-statistics-not-in-the-bpmn`.
+  (`useRecordStatistic.ts`). Parents see no phone or email of a club: "Toon interesse" is the
+  only contact, and the statistics count that. Locally the numbers can be demo data (Backend
+  `npm run statistics:demo`); the pages don't mark them. See
+  `docs/flow.md#administrators-statistics-not-in-the-bpmn`.
 - **Not built yet / known gaps:**
   - **No automated tests** (no Vitest yet). Verify by hand in the browser; see
     [docs/contributing.md](docs/contributing.md#testing-your-change).

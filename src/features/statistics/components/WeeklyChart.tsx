@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { formatCount } from '../../../shared/lib/format';
 import type { MetricText } from '../statisticsText';
 import { MetricExplanation } from './MetricExplanation';
+import { StatisticsBox } from './StatisticsLayout';
 
 /** One week of a chart. `hidden`: 1 to 4 in a report, left out for privacy. */
 export interface ChartWeek {
@@ -54,8 +55,10 @@ export function WeeklyChart({ title, weeks, unit, metric }: Props) {
   const hovered = active === null ? undefined : weeks[active];
 
   return (
-    <div className="my-6 flex flex-col gap-3 brand-shape bg-surface p-6 [print-color-adjust:exact]">
-      <h2>{title}</h2>
+    <StatisticsBox
+      title={title}
+      explanation={metric && <MetricExplanation metric={metric} period="de laatste 12 weken" />}
+    >
       <div ref={box} className="relative" onMouseLeave={() => setActive(null)}>
         <svg
           width={width}
@@ -195,7 +198,6 @@ export function WeeklyChart({ title, weeks, unit, metric }: Props) {
           Open punt: niet de hele week (de maand loopt nog, of de meting begon in die week).
         </p>
       )}
-      {metric && <MetricExplanation metric={metric} period="de laatste 12 weken" />}
       <details className="text-sm print:hidden">
         <summary className="cursor-pointer font-semibold text-brand">Als tabel</summary>
         <table className="mt-3 bg-white">
@@ -215,7 +217,7 @@ export function WeeklyChart({ title, weeks, unit, metric }: Props) {
           </tbody>
         </table>
       </details>
-    </div>
+    </StatisticsBox>
   );
 }
 

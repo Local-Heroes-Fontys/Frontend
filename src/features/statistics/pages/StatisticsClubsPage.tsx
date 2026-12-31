@@ -5,24 +5,28 @@ import { useAsync } from '../../../shared/hooks/useAsync';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { Badge } from '../../../shared/ui/StatusBadge';
 import { statisticsApi } from '../api';
-import { ListingTiles } from '../components/ListingTiles';
+import { ListingFunnel } from '../components/ListingFunnel';
 import { MetricExplanation } from '../components/MetricExplanation';
 import { StatisticsLayout, StatisticsNotes } from '../components/StatisticsLayout';
 import { countText, METRICS, periodLabel } from '../statisticsText';
 import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
 
-/** "Hoe vaak worden clubs gevonden en benaderd?": every club, most shown first. */
+/**
+ * "Hoe vinden ouders een club?": the three steps from being shown to "Toon interesse" for all
+ * clubs together, then every club (most shown first), each with its own page.
+ */
 export function StatisticsClubsPage() {
   const [month] = useStatisticsMonth();
   const clubs = useAsync(() => statisticsApi.clubs({ month }), month);
 
   return (
-    <StatisticsLayout title="Clubs" question="Hoe vaak worden clubs gevonden, bekeken en benaderd?">
+    <StatisticsLayout title="Clubs" question="Hoe vinden ouders een club, en tonen ze interesse?">
       <AsyncContent state={clubs}>
         {(data) => (
           <>
             <StatisticsNotes meta={data} />
-            <ListingTiles totals={data.totals} meta={data} />
+            <h2>Van getoond tot interesse, alle clubs</h2>
+            <ListingFunnel totals={data.totals} meta={data} />
 
             <h2>Per club</h2>
             {data.data.length === 0 ? (
@@ -34,7 +38,6 @@ export function StatisticsClubsPage() {
                     <th scope="col">Club</th>
                     <th scope="col">Getoond</th>
                     <th scope="col">Geopend</th>
-                    <th scope="col">Contactklikken</th>
                     <th scope="col" className="md:text-right">
                       Interesse
                     </th>
@@ -56,14 +59,16 @@ export function StatisticsClubsPage() {
                       </th>
                       <td data-label="Getoond">{countText(row.impressions)}</td>
                       <td data-label="Geopend">{countText(row.detailViews)}</td>
-                      <td data-label="Contactklikken">{countText(row.contactClicks)}</td>
                       <td data-label="Interesse">{countText(row.interests)}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
             )}
-            <MetricExplanation metric={METRICS.impressions} period={periodLabel(data)} />
+            <MetricExplanation
+              metric={[METRICS.impressions, METRICS.detailViews, METRICS.interests]}
+              period={periodLabel(data)}
+            />
           </>
         )}
       </AsyncContent>

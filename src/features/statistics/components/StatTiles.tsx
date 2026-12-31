@@ -1,21 +1,42 @@
 import type { ReactNode } from 'react';
 
 import { formatCount } from '../../../shared/lib/format';
+import { Eyebrow } from '../../../shared/ui/Eyebrow';
 import type { MetricText } from '../statisticsText';
 import { MetricExplanation } from './MetricExplanation';
 
-/** A row of tiles: three side by side on a laptop, two on a tablet, one on a phone. */
-export function StatTiles({ children }: { children: ReactNode }) {
-  return <ul className="my-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{children}</ul>;
+const COLUMNS = {
+  3: 'sm:grid-cols-2 xl:grid-cols-3',
+  4: 'sm:grid-cols-2 xl:grid-cols-4',
+};
+
+/**
+ * A row of tiles: side by side on a laptop, two on a tablet, one on a phone. `ordered`: the tiles
+ * are the steps of one way (shown, opened, interest), so a screen reader hears them as a list in
+ * that order.
+ */
+export function StatTiles({
+  columns = 3,
+  ordered = false,
+  children,
+}: {
+  columns?: keyof typeof COLUMNS;
+  ordered?: boolean;
+  children: ReactNode;
+}) {
+  const List = ordered ? 'ol' : 'ul';
+  return <List className={`my-6 grid gap-4 ${COLUMNS[columns]}`}>{children}</List>;
 }
 
 interface StatTileProps {
   label: string;
   /** Null: not measured. Shown as such, never as 0 (business plan). */
   value: number | null;
-  metric: MetricText;
+  metric: MetricText | MetricText[];
   /** The period in words, e.g. from `periodLabel(meta)`, or "vandaag". */
   period: string;
+  /** "Stap 1 van 3" above the label, for the steps of one way. */
+  step?: string;
   /** The change from the earlier period (`comparisonText`). */
   comparison?: string | null;
   /** A line of context under the number, e.g. "bij 24 clubs". */
@@ -32,6 +53,7 @@ export function StatTile({
   value,
   metric,
   period,
+  step,
   comparison,
   detail,
   format = formatCount,
@@ -39,7 +61,10 @@ export function StatTile({
 }: StatTileProps) {
   return (
     <li>
-      <p className="font-semibold text-brand">{label}</p>
+      <div className="flex flex-col gap-1">
+        {step && <Eyebrow>{step}</Eyebrow>}
+        <p className="font-semibold text-brand">{label}</p>
+      </div>
       {value === null ? (
         <p className="text-2xl font-bold text-body">{empty}</p>
       ) : (

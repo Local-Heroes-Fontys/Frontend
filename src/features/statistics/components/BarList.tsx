@@ -25,19 +25,25 @@ export function BarList({ bars, label, empty = 'Nog niets gemeten.' }: Props) {
   if (bars.length === 0) return <p className="text-base">{empty}</p>;
   const max = Math.max(1, ...bars.map((bar) => (bar.hidden ? 0 : (bar.value ?? 0))));
   return (
-    <div role="list" aria-label={label} className="flex flex-col gap-3 [print-color-adjust:exact]">
+    <div
+      role="list"
+      aria-label={label}
+      // A container query, not a screen breakpoint: in a narrow box (half a grid) the label goes
+      // above its bar, so the bar keeps room to show the difference.
+      className="@container flex flex-col gap-3 [print-color-adjust:exact]"
+    >
       {bars.map((bar) => (
         <div
           key={bar.key}
           role="listitem"
-          className="grid grid-cols-[minmax(0,9rem)_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[minmax(0,12rem)_minmax(0,1fr)]"
+          className="grid gap-1 @lg:grid-cols-[minmax(0,12rem)_minmax(0,1fr)] @lg:items-center @lg:gap-3"
         >
           <span className="truncate font-medium text-brand-dark" title={bar.label}>
             {bar.label}
           </span>
           {/* The padding keeps room for the number at the tip of the longest bar; a bar's width is
               a share of the rest, so the bars stay in proportion. */}
-          <span className="flex min-w-0 items-center gap-2 pr-28">
+          <span className="flex min-w-0 items-center gap-2 pr-24">
             {!bar.hidden && bar.value !== null && bar.value > 0 && (
               <span
                 aria-hidden="true"

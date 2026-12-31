@@ -2,22 +2,22 @@ import { useNavigate, useParams } from 'react-router';
 
 import { paths } from '../../../app/paths';
 import { useAsync } from '../../../shared/hooks/useAsync';
-import { CONTACT_CHANNEL_LABELS } from '../../../shared/lib/labels';
 import { AsyncContent } from '../../../shared/ui/AsyncContent';
 import { SelectField } from '../../../shared/ui/FormFields';
 import { Panel } from '../../../shared/ui/Panel';
+import { Badge } from '../../../shared/ui/StatusBadge';
 import type { ClubReport } from '../api';
 import { statisticsApi } from '../api';
-import { BarList } from '../components/BarList';
 import { ReportFigure, ReportFigures, ReportFrame, ReportPart } from '../components/ReportFrame';
 import { WeeklyChart } from '../components/WeeklyChart';
 import { csvFileName, downloadCsv, reportCountCell } from '../csv';
-import { generatedLabel, monthLabel, periodTitle } from '../statisticsText';
+import { generatedLabel, monthLabel, periodTitle, reportCountText } from '../statisticsText';
 import { useStatisticsMonth, withMonth } from '../useStatisticsMonth';
 
 /**
- * The report to send to one club: how often its activities were shown, opened and contacted. No
- * data about families, and numbers from 1 to 4 are left out by the Backend.
+ * The report to send to one club: how often its activities were shown and opened, and how often
+ * parents showed interest. No data about families, and numbers from 1 to 4 are left out by the
+ * Backend (also an activity's number that the total would give away).
  */
 export function ClubReportPage() {
   const id = Number(useParams().id);
@@ -46,7 +46,10 @@ export function ClubReportPage() {
                 value={report.detailViews}
                 label="keer dat de pagina van een activiteit werd geopend"
               />
-              <ReportFigure value={report.contactClicks} label="klikken om contact op te nemen" />
+              <ReportFigure
+                value={report.interests}
+                label='keer dat een ouder "Toon interesse" koos'
+              />
             </ReportFigures>
             <WeeklyChart
               title="Pagina van een activiteit geopend, per week"
@@ -58,33 +61,46 @@ export function ClubReportPage() {
               }))}
               unit="keer geopend"
             />
-            <ReportPart title="Hoe gezinnen contact zochten">
-              <BarList
-                label="Contactklikken per kanaal"
-                bars={report.contactClicksByChannel.map(({ channel, clicks }) => ({
-                  key: channel,
-                  label: CONTACT_CHANNEL_LABELS[channel],
-                  value: clicks.value,
-                  hidden: clicks.hidden,
-                }))}
-              />
-              <p className="text-base">
-                Daarnaast toonden ouders{' '}
-                <strong>
-                  {report.interests.hidden
-                    ? 'minder dan 5 keer'
-                    : `${report.interests.value ?? 0} keer`}
-                </strong>{' '}
-                interesse met "Toon interesse". Die ouders staan bij Interesse van ouders in het
-                clubdashboard.
-              </p>
-            </ReportPart>
+            {report.activities.length > 0 && (
+              <ReportPart title="Per activiteit">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Activiteit</th>
+                      <th scope="col">Getoond</th>
+                      <th scope="col">Geopend</th>
+                      <th scope="col" className="md:text-right">
+                        Interesse
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {report.activities.map((row) => (
+                      <tr key={row.activity.id}>
+                        <th scope="row">
+                          {row.activity.name}
+                          {!row.activity.live && (
+                            <>
+                              {' '}
+                              <Badge>Niet live</Badge>
+                            </>
+                          )}
+                        </th>
+                        <td data-label="Getoond">{reportCountText(row.impressions)}</td>
+                        <td data-label="Geopend">{reportCountText(row.detailViews)}</td>
+                        <td data-label="Interesse">{reportCountText(row.interests)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </ReportPart>
+            )}
             <Panel>
               <h3>Wat deze cijfers betekenen</h3>
               <p>
-                We tellen keren en klikken, geen mensen: één gezin kan een pagina vaker openen. Een
-                klik op een telefoonnummer of e-mailadres betekent dat iemand contact probeerde op
-                te nemen, niet dat het kind lid werd.
+                We tellen keren, geen mensen: één gezin kan een pagina vaker openen. Interesse is
+                wanneer een ouder op "Toon interesse" drukt; u vindt die ouders onder Interesse van
+                ouders in uw clubdashboard. Of een kind lid werd, weten we niet.
               </p>
             </Panel>
           </>
@@ -126,12 +142,15 @@ function downloadClubReport(report: ClubReport) {
     ['Meting', 'Aantal'],
     ['Keer getoond in zoekresultaten (K1)', reportCountCell(report.impressions)],
     ['Pagina van een activiteit geopend (K2)', reportCountCell(report.detailViews)],
-    ['Klikken om contact op te nemen (C2)', reportCountCell(report.contactClicks)],
-    ...report.contactClicksByChannel.map(({ channel, clicks }) => [
-      `  waarvan ${CONTACT_CHANNEL_LABELS[channel].toLowerCase()}`,
-      reportCountCell(clicks),
-    ]),
     ['Interesse getoond (C2)', reportCountCell(report.interests)],
+    [],
+    ['Activiteit', 'Getoond', 'Geopend', 'Interesse'],
+    ...report.activities.map((row) => [
+      row.activity.name,
+      reportCountCell(row.impressions),
+      reportCountCell(row.detailViews),
+      reportCountCell(row.interests),
+    ]),
     [],
     ['Week van', 'Pagina geopend', 'Hele week'],
     ...report.weeklyDetailViews.map((week) => [

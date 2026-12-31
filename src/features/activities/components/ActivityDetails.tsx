@@ -9,7 +9,6 @@ import {
 } from '../../../shared/lib/labels';
 import { Card } from '../../../shared/ui/Card';
 import { ApprovalBadge, Badge } from '../../../shared/ui/StatusBadge';
-import { useRecordStatistic } from '../../statistics/useRecordStatistic';
 import type { Activity } from '../types';
 
 interface Props {
@@ -24,11 +23,6 @@ interface Props {
  */
 export function ActivityDetails({ activity, showReview = false }: Props) {
   const { club } = activity;
-  // The phone number and email are links, so a parent can call or write at once. A click is
-  // counted for the admin statistics (C2); for the club and administrators nothing is sent.
-  const record = useRecordStatistic();
-  const contactClick = (channel: 'PHONE' | 'EMAIL') => () =>
-    record({ type: 'CONTACT_CLICK', activityId: activity.id, channel });
   return (
     <article>
       <h1>{activity.name}</h1>
@@ -75,36 +69,8 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
           <br />
           {club.address}
         </p>
-        {(club.contactName || club.contactPhone || club.contactEmail) && (
-          <dl>
-            {club.contactName && (
-              <>
-                <dt>Contact</dt>
-                <dd>{club.contactName}</dd>
-              </>
-            )}
-            {club.contactPhone && (
-              <>
-                <dt>Telefoon</dt>
-                <dd>
-                  <a href={phoneLink(club.contactPhone)} onClick={contactClick('PHONE')}>
-                    {club.contactPhone}
-                  </a>
-                </dd>
-              </>
-            )}
-            {club.contactEmail && (
-              <>
-                <dt>E-mail</dt>
-                <dd>
-                  <a href={`mailto:${club.contactEmail}`} onClick={contactClick('EMAIL')}>
-                    {club.contactEmail}
-                  </a>
-                </dd>
-              </>
-            )}
-          </dl>
-        )}
+        {/* No phone number or email: parents reach a club with "Toon interesse"
+            (ParentActivityActions), which sends the club the details the parent chose to share. */}
       </Card>
 
       <Card title="Kosten">
@@ -136,9 +102,4 @@ export function ActivityDetails({ activity, showReview = false }: Props) {
       </Card>
     </article>
   );
-}
-
-/** "040 123 4567" as a link that calls: only the digits and a leading "+". */
-function phoneLink(phone: string): string {
-  return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }

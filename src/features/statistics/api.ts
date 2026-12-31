@@ -1,12 +1,11 @@
 import { http } from '../../shared/api/httpClient';
-import type { CONTACT_CHANNEL_LABELS, INTEREST_STATUS_LABELS } from '../../shared/lib/labels';
+import type { INTEREST_STATUS_LABELS } from '../../shared/lib/labels';
 import type { Sport } from '../sports/api';
 
 // Mirrors Backend src/types/statistics.types.ts and src/validators/statistics.validator.ts
 // (Backend docs/statistics.md). The metric ids in the comments (R1, D5, ...) are the ids of the
 // business plan's metric catalogue.
 
-export type ContactChannel = keyof typeof CONTACT_CHANNEL_LABELS;
 type InterestStatus = keyof typeof INTEREST_STATUS_LABELS;
 
 // ---------------------------------------------------------------------------
@@ -19,7 +18,6 @@ export type StatisticEvent =
   | { type: 'SEARCH'; sportId?: number; age?: number; childId?: number; resultCount: number }
   | { type: 'LISTING_IMPRESSION'; activityIds: number[] }
   | { type: 'DETAIL_VIEW'; activityId: number; fromResults: boolean }
-  | { type: 'CONTACT_CLICK'; activityId: number; channel: ContactChannel }
   | { type: 'FUNDING_INFO_VIEW' }
   | { type: 'FUND_LINK_CLICK'; fundId: number };
 
@@ -82,7 +80,7 @@ export interface OverviewStatistics extends StatisticsMeta {
   newParentAccounts: Count;
   /** At the end of the period; blocked: today. */
   parentAccounts: { total: number; blockedNow: number };
-  contactClicks: Count;
+  /** C2: "Toon interesse", the only way a parent reaches a club in the app. */
   interests: Count;
   fundLinkClicks: Count;
   offerToday: { liveActivities: number; clubsWithLiveActivity: number };
@@ -108,7 +106,6 @@ export interface DemandStatistics extends StatisticsMeta {
 export interface ListingCounts {
   impressions: number | null;
   detailViews: number | null;
-  contactClicks: number | null;
   interests: number;
 }
 
@@ -118,8 +115,10 @@ export interface ListingTotals {
   detailViewsFromResults: Count;
   /** C1, 0 to 1; null without impressions. */
   resultsToDetailsRate: number | null;
-  contactClicks: Count;
+  /** C2: "Toon interesse" sent to the club. */
   interests: Count;
+  /** interests / detailViews, 0 to 1; null without views. */
+  detailsToInterestRate: number | null;
 }
 
 export interface ClubsStatistics extends StatisticsMeta {
@@ -129,7 +128,6 @@ export interface ClubsStatistics extends StatisticsMeta {
 
 export interface ClubStatistics extends StatisticsMeta, ListingTotals {
   club: ClubSummary;
-  contactClicksByChannel: { channel: ContactChannel; clicks: number | null }[];
   interestsByStatus: { status: InterestStatus; interests: number }[];
   weeklyDetailViews: WeekCount[];
   activities: (ListingCounts & { activity: { id: number; name: string; live: boolean } })[];
@@ -165,10 +163,15 @@ export interface ClubReport extends StatisticsMeta {
   club: { id: number; name: string };
   impressions: ReportCount;
   detailViews: ReportCount;
-  contactClicks: ReportCount;
-  contactClicksByChannel: { channel: ContactChannel; clicks: ReportCount }[];
   interests: ReportCount;
   weeklyDetailViews: (Omit<WeekCount, 'value'> & { value: ReportCount })[];
+  /** A part that the shown total would give away is hidden too. */
+  activities: {
+    activity: { id: number; name: string; live: boolean };
+    impressions: ReportCount;
+    detailViews: ReportCount;
+    interests: ReportCount;
+  }[];
 }
 
 export interface DemandReport extends StatisticsMeta {

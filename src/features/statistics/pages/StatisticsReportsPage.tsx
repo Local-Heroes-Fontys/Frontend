@@ -28,7 +28,7 @@ export function StatisticsReportsPage() {
         <ReportCard
           title="Maandoverzicht"
           audience="Voor het team"
-          description="Bezoeken, nieuwe accounts, contactklikken, zoekopdrachten en klikken naar een fonds in één maand."
+          description="Bezoeken, nieuwe accounts, interesse, zoekopdrachten en klikken naar een fonds in één maand."
           to={withMonth(paths.adminMonthlyReport, month)}
         />
         <ReportCard
